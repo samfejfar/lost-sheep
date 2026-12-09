@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lost Sheep</title>
+<meta name="claude:search" content="A Bible and church-history trivia game where rare answers score more than obvious ones. Players get seven open-ended prompts, 25 seconds each, and earn points by answer rarity from The Flock up to The One. Includes a Daily Walk shared by everyone and an unlimited Endless Pasture mode. Similar to Krillion or Pointless.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4ecdc;
+    --paper: #fbf6ec;
+    --ink: #2f2a22;
+    --muted: #7a6e5c;
+    --line: #e2d6bf;
+    --accent: #6b4f2a;
+    --good: #4d7a3a;
+    --bad: #a8442f;
+    --flock: #b9ad97;
+    --fold: #9a8a63;
+    --field: #b08d2f;
+    --hills: #5f8a5a;
+    --wilderness: #b5652d;
+    --one: #7a4fa8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #f2c792;
+    color: var(--ink);
+    font-family: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: clip;
+  }
+  h1, .prompt, .score-big, .reveal .big, .mode-btn strong { font-family: "Fraunces", "Iowan Old Style", Georgia, serif; }
+
+  /* Golden-hour pasture behind everything */
+  .backdrop {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background: linear-gradient(180deg, #9ec8dc 0%, #cfe2dc 30%, #f5e2b4 56%, #f3cf98 72%, #eebd85 100%);
+  }
+  .backdrop svg { position: absolute; left: 0; width: 100%; display: block; }
+  .backdrop .sky { top: 0; height: 46vh; }
+  .backdrop .land-bg { bottom: 0; height: 44vh; min-height: 230px; }
+  .backdrop .clouds { animation: drift 90s linear infinite alternate; }
+  @keyframes drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+  .wrap { width: 100%; max-width: 560px; padding: 24px 18px 48px; }
+  header { text-align: center; margin: 10px 0 20px; }
+  header h1 { font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1.05; margin: 0; color: #3b2a16; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+  header h1 .mark { display: inline-block; vertical-align: -0.12em; margin-right: 6px; }
+  header .sub { color: #5e4b30; font-style: italic; margin-top: 6px; font-size: 1.02rem; }
+  .card {
+    background: rgba(251, 246, 236, 0.97);
+    border: 1px solid rgba(160, 130, 90, 0.25);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 12px 34px rgba(70, 45, 15, 0.16), 0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+  .hidden { display: none !important; }
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 18px;
+  }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .modes { display: grid; gap: 12px; margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .mode-btn { text-align: left; padding: 16px; display: flex; gap: 12px; align-items: flex-start; min-height: 44px; transition: transform 0.15s, box-shadow 0.15s; }
+  .mode-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(70,45,15,0.18); }
+  .mode-btn:focus-visible, button:focus-visible { outline: 3px solid #e0a948; outline-offset: 2px; }
+  .mode-btn .icon { flex: none; width: 34px; height: 34px; }
+  .mode-btn strong { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+  .mode-btn span { font-size: 0.9rem; opacity: 0.9; line-height: 1.35; }
+  .mode-btn.ghost { background: #fffaf0; }
+
+  /* Home demo trail */
+  .demo { margin-bottom: 4px; }
+  .demo .shepherd { animation: demoWalk 9s ease-in-out infinite alternate; }
+  .demo .shepherd svg { animation: step 0.42s ease-in-out infinite; }
+  @keyframes demoWalk { 0%, 8% { left: 3%; } 92%, 100% { left: 87%; } }
+  .demo-labels span b { display: block; color: var(--ink); font-size: 0.78rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; margin: 6px 0 4px; }
+  details.how { margin-top: 14px; font-size: 0.95rem; line-height: 1.5; }
+  details.how summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 32px; }
+  .rules { font-size: 0.95rem; line-height: 1.5; }
+  .rules ul { padding-left: 20px; margin: 8px 0; }
+  .tier-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  .tier-table td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
+  .tier-table td:last-child { text-align: right; color: var(--muted); }
+  .chip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    color: #fff; font-size: 0.85rem; white-space: nowrap;
+  }
+  .t-flock { background: var(--flock); }
+  .t-fold { background: var(--fold); }
+  .t-field { background: var(--field); }
+  .t-hills { background: var(--hills); }
+  .t-wilderness { background: var(--wilderness); }
+  .t-one { background: var(--one); }
+  .t-miss { background: #8c857a; }
+
+  /* Game screen */
+  .topbar { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+  .category { text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.75rem; color: var(--muted); }
+  .prompt { font-size: 1.5rem; margin: 6px 0 16px; line-height: 1.25; }
+  .timer { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .timer > div { height: 100%; background: var(--good); width: 100%; transition: width 0.25s linear, background 0.3s; }
+  .timer-text { text-align: right; font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+  .answer-row { display: flex; gap: 8px; }
+  .answer-row input {
+    flex: 1; font-family: inherit; font-size: 1.1rem; padding: 12px;
+    border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  }
+  .answer-row input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .feedback { min-height: 1.4em; margin-top: 10px; font-size: 0.95rem; }
+  .feedback.bad { color: var(--bad); }
+  .reveal { text-align: center; padding: 10px 0 4px; }
+  .reveal .big { font-size: 1.6rem; margin: 8px 0 4px; }
+  .reveal .pts { font-size: 1.1rem; color: var(--muted); }
+  .reveal .chip { font-size: 1rem; padding: 4px 14px; }
+  .reveal .gotaway { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+
+
+  /* Shepherd trail animation */
+  .trail { position: relative; height: 116px; border-radius: 12px; overflow: hidden; margin: 2px 0 0; border: 1px solid var(--line); }
+  .trail .land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .trail .prop { position: absolute; bottom: 22px; transform: translateX(-50%); line-height: 0; }
+  .trail .prop svg { display: block; }
+  .trail .lost { position: absolute; bottom: 24px; left: 93%; transform: translateX(-50%); line-height: 0; }
+  .trail .lost.found svg { animation: hop 0.5s ease-in-out 3; }
+  .trail .glow {
+    position: absolute; bottom: 14px; left: 93%; width: 70px; height: 70px; transform: translate(-50%, 0) scale(0.3);
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,240,170,0.95), rgba(255,240,170,0) 70%);
+    opacity: 0; transition: opacity 0.4s, transform 0.6s;
+  }
+  .trail .glow.on { opacity: 1; transform: translate(-50%, 0) scale(1.4); }
+  .shepherd { position: absolute; bottom: 20px; left: 3%; transform: translateX(-50%); line-height: 0; z-index: 2; }
+  .shepherd.walking svg { animation: step 0.42s ease-in-out infinite; }
+  .shepherd.lost-turn svg { transform: scaleX(-1); }
+  @keyframes step { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+  @keyframes hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .trail-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 0.72rem; color: var(--muted); text-align: center; margin: 4px 0 10px; }
+  .trail-labels span { transition: color 0.3s; }
+  .trail-labels span.here { color: var(--ink); font-weight: bold; }
+  .reveal .after { opacity: 0; transform: translateY(6px); transition: opacity 0.35s, transform 0.35s; }
+  .reveal .after.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .trail .glow { transition: none !important; }
+    .demo .shepherd { animation: none !important; left: 50%; }
+    .backdrop .clouds { animation: none !important; }
+    .shepherd.walking svg, .trail .lost.found svg { animation: none !important; }
+  }
+
+  /* Path progress */
+  .path { display: flex; gap: 6px; justify-content: center; margin: 14px 0 4px; }
+  .path .step {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem; background: #fff;
+  }
+
+  /* Results */
+  .score-big { text-align: center; font-size: 2.6rem; margin: 6px 0 0; }
+  .score-sub { text-align: center; color: var(--muted); margin-bottom: 8px; }
+  .verdict { text-align: center; font-style: italic; margin-bottom: 14px; }
+  .meter { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .meter > div { height: 100%; background: linear-gradient(90deg, var(--flock), var(--field), var(--hills), var(--wilderness), var(--one)); }
+  .meter-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin: 4px 0 16px; }
+  .result-list { list-style: none; padding: 0; margin: 0; }
+  .result-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .result-list .q { font-size: 0.85rem; color: var(--muted); }
+  .result-list .a { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; }
+  .result-list .rare { font-size: 0.82rem; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .actions { display: grid; gap: 10px; margin-top: 18px; }
+  .share-box { width: 100%; font-family: inherit; font-size: 0.95rem; padding: 10px; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; resize: none; }
+  .note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 22px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <svg class="sky" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMin slice">
+    <g class="clouds" fill="#ffffff">
+      <g opacity="0.75"><ellipse cx="200" cy="90" rx="90" ry="22"/><ellipse cx="250" cy="74" rx="55" ry="26"/><ellipse cx="170" cy="80" rx="40" ry="18"/></g>
+      <g opacity="0.6"><ellipse cx="760" cy="60" rx="110" ry="20"/><ellipse cx="820" cy="46" rx="60" ry="24"/></g>
+      <g opacity="0.7"><ellipse cx="1250" cy="120" rx="95" ry="20"/><ellipse cx="1300" cy="104" rx="50" ry="22"/></g>
+    </g>
+    <g fill="none" stroke="#5b5a56" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      <path d="M520 150 q7 -7 14 0 q7 -7 14 0"/><path d="M560 128 q5 -5 10 0 q5 -5 10 0"/><path d="M590 160 q6 -6 12 0 q6 -6 12 0"/>
+    </g>
+  </svg>
+  <svg class="land-bg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+    <defs><symbol id="bgSheep" viewBox="0 0 30 24"><g fill="#3a332b"><rect x="8" y="15" width="2.4" height="8" rx="1"/><rect x="18" y="15" width="2.4" height="8" rx="1"/></g><g fill="#fffdf6"><circle cx="9" cy="11" r="5"/><circle cx="15" cy="9" r="6"/><circle cx="20" cy="12" r="5"/><circle cx="13" cy="14" r="5"/></g><ellipse cx="25" cy="10" rx="3.6" ry="3" fill="#3a332b"/></symbol>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff6d6" stop-opacity="0.95"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lostGlow"><stop offset="0" stop-color="#fff1b0" stop-opacity="0.9"/><stop offset="1" stop-color="#fff1b0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="980" cy="140" r="150" fill="url(#sunGlow)"/>
+    <circle cx="980" cy="140" r="52" fill="#fff4cf"/>
+    <path d="M0 200 C180 150 360 168 560 186 C760 204 900 138 1100 146 C1260 152 1360 182 1440 172 V360 H0 Z" fill="#b8c99a"/>
+    <circle cx="884" cy="168" r="34" fill="url(#lostGlow)"/>
+    <use href="#bgSheep" x="871" y="156" width="26" height="21"/>
+    <path d="M0 248 C200 198 420 226 640 246 C860 266 1040 214 1240 226 C1340 232 1400 246 1440 244 V360 H0 Z" fill="#94b46f"/>
+    <g>
+      <use href="#bgSheep" x="640" y="214" width="30" height="24"/><use href="#bgSheep" x="680" y="222" width="28" height="22"/>
+      <use href="#bgSheep" x="720" y="216" width="30" height="24"/><use href="#bgSheep" x="762" y="226" width="26" height="21"/>
+      <use href="#bgSheep" x="800" y="222" width="30" height="24"/><use href="#bgSheep" x="690" y="236" width="30" height="24"/>
+      <use href="#bgSheep" x="740" y="240" width="28" height="22"/><use href="#bgSheep" x="840" y="234" width="28" height="22"/>
+      <use href="#bgSheep" x="605" y="232" width="28" height="22"/>
+    </g>
+    <g transform="translate(548 200)" fill="#4b3a28">
+      <path d="M8 46 L12 16 Q15 13 18 16 L22 46 Z"/><circle cx="15" cy="10" r="5"/>
+      <path d="M28 4 Q28 -2 23 -2 Q19 -2 19 3" stroke="#4b3a28" stroke-width="2.4" fill="none"/><rect x="26.8" y="3" width="2.4" height="44"/>
+    </g>
+    <path d="M0 300 C240 268 520 298 760 308 C1000 318 1200 284 1440 292 V360 H0 Z" fill="#729755"/>
+    <g stroke="#6b4c2c" stroke-width="5" stroke-linecap="round">
+      <line x1="70" y1="262" x2="70" y2="308"/><line x1="140" y1="258" x2="140" y2="304"/><line x1="210" y1="262" x2="210" y2="306"/>
+      <line x1="58" y1="274" x2="222" y2="270"/><line x1="58" y1="292" x2="222" y2="288"/>
+    </g>
+    <g stroke="#5c8344" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M900 330 l-6 -14 M906 330 l0 -16 M912 330 l6 -13"/><path d="M1180 320 l-5 -12 M1185 320 l0 -14 M1190 320 l5 -12"/><path d="M420 340 l-5 -12 M425 340 l0 -15 M430 340 l5 -12"/>
+    </g>
+  </svg>
+</div>
+<div class="wrap">
+  <header>
+    <h1><svg class="mark" width="46" height="37" viewBox="0 0 30 24" aria-hidden="true"><use href="#bgSheep"/></svg>The Lost Sheep</h1>
+    <div class="sub">Leave the ninety-nine. Find the rare answer.</div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="card">
+    <div id="demoSlot" class="demo"></div>
+    <div class="trail-labels demo-labels"><span>Fold<b>5–15</b></span><span>Field<b>30</b></span><span>Hills<b>50</b></span><span>Wilderness<b>75</b></span><span>The One<b>100</b></span></div>
+    <p class="lede">Seven prompts. Many right answers. The more obscure your answer, the farther the shepherd walks to find the lost sheep.</p>
+    <div class="modes">
+      <button class="mode-btn" id="dailyBtn">
+        <svg class="icon" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="19" r="7" fill="#f6d27a"/><g stroke="#f6d27a" stroke-width="2.4" stroke-linecap="round"><line x1="17" y1="4" x2="17" y2="8"/><line x1="5" y1="11" x2="8" y2="13"/><line x1="29" y1="11" x2="26" y2="13"/><line x1="3" y1="22" x2="7" y2="22"/><line x1="31" y1="22" x2="27" y2="22"/></g><rect x="2" y="26" width="30" height="3" rx="1.5" fill="#f6d27a"/></svg>
+        <div><strong>Daily Walk</strong>
+        <span id="dailyLabel">Today's 7 prompts. Same for everyone. One try.</span></div>
+      </button>
+      <button class="mode-btn ghost" id="endlessBtn">
+        <svg class="icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 26 C9 16 16 18 22 22 C26 19 30 19 32 21 V30 H2 Z" fill="#94b46f"/><use href="#bgSheep" x="4" y="3" width="26" height="21"/></svg>
+        <div><strong>Endless Pasture</strong>
+        <span>Random prompts. Play as many rounds as you like.</span></div>
+      </button>
+    </div>
+    <details class="how">
+      <summary>How to play</summary>
+      <ul>
+        <li>Each round has 7 prompts. You get 25 seconds for each one.</li>
+        <li>Obvious answers keep you near the flock. Rare answers take you into the wilderness.</li>
+        <li>If your answer isn't on the list, keep trying until time runs out.</li>
+        <li>If the timer runs out, that prompt scores 0.</li>
+      </ul>
+      <table class="tier-table" id="tierTable"></table>
+    </details>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="card hidden">
+    <div class="topbar">
+      <span id="modeLabel"></span>
+      <span id="progressLabel"></span>
+    </div>
+    <div id="askView">
+      <div class="category" id="category"></div>
+      <div class="prompt" id="promptText"></div>
+      <div class="timer"><div id="timerBar"></div></div>
+      <div class="timer-text" id="timerText"></div>
+      <form class="answer-row" id="answerForm" autocomplete="off">
+        <input id="answerInput" type="text" placeholder="Type your answer" autocapitalize="off" spellcheck="false">
+        <button type="submit">Go</button>
+      </form>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div id="revealView" class="reveal hidden">
+      <div class="trail" id="trail" aria-hidden="true">
+        <svg class="land" viewBox="0 0 500 116" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#cfe3ea"/><stop offset="0.55" stop-color="#f3e2bd"/><stop offset="1" stop-color="#e9c9a8"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="116" fill="url(#sky)"/>
+          <path d="M200 96 C230 40 260 40 280 70 C300 46 320 52 335 96 Z" fill="#7d9c6a"/>
+          <path d="M235 96 C255 62 280 60 300 96 Z" fill="#6b8a59"/>
+          <rect x="0" y="92" width="100" height="24" fill="#86ad63"/>
+          <rect x="100" y="92" width="100" height="24" fill="#d6b257"/>
+          <rect x="200" y="92" width="100" height="24" fill="#6f9558"/>
+          <rect x="300" y="92" width="100" height="24" fill="#d4b083"/>
+          <rect x="400" y="92" width="100" height="24" fill="#c9a37a"/>
+          <path d="M0 96 Q125 90 250 96 T500 96" stroke="#efe3c8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+        </svg>
+        <div class="prop" style="left:7%"><svg width="56" height="30" viewBox="0 0 56 30"><g stroke="#7a5a33" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="8" x2="3" y2="29"/><line x1="19" y1="8" x2="19" y2="29"/><line x1="35" y1="8" x2="35" y2="29"/><line x1="51" y1="8" x2="51" y2="29"/><line x1="1" y1="13" x2="54" y2="13"/><line x1="1" y1="22" x2="54" y2="22"/></g><g fill="#fffdf6"><circle cx="12" cy="20" r="4"/><circle cx="16" cy="19" r="4"/><circle cx="40" cy="20" r="4"/><circle cx="44" cy="19" r="4"/></g></svg></div>
+        <div class="prop" style="left:27%"><svg width="20" height="30" viewBox="0 0 20 30"><g stroke="#a8862f" stroke-width="1.6" fill="#e3c26a"><line x1="5" y1="30" x2="6" y2="9"/><ellipse cx="6" cy="7" rx="2.4" ry="5"/><line x1="14" y1="30" x2="13" y2="11"/><ellipse cx="13" cy="9" rx="2.4" ry="5"/></g></svg></div>
+        <div class="prop" style="left:35%"><svg width="20" height="26" viewBox="0 0 20 30"><g stroke="#a8862f" stroke-width="1.6" fill="#e3c26a"><line x1="10" y1="30" x2="10" y2="9"/><ellipse cx="10" cy="7" rx="2.4" ry="5"/></g></svg></div>
+        <div class="prop" style="left:66%"><svg width="18" height="34" viewBox="0 0 18 34"><g fill="#6f8f4e"><rect x="6" y="4" width="6" height="30" rx="3"/><rect x="0" y="12" width="5" height="11" rx="2.5"/><rect x="2" y="20" width="6" height="4"/><rect x="13" y="8" width="5" height="11" rx="2.5"/><rect x="10" y="16" width="6" height="4"/></g></svg></div>
+        <div class="prop" style="left:75%"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M1 14 Q4 2 12 3 Q22 2 25 14 Z" fill="#a08566"/></svg></div>
+        <div class="glow" id="trailGlow"></div>
+        <div class="lost" id="lostSheep"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g fill="#3a332b"><rect x="8" y="15" width="2.4" height="8" rx="1"/><rect x="18" y="15" width="2.4" height="8" rx="1"/></g><g fill="#fffdf6" stroke="#cfc3ab" stroke-width="0.8"><circle cx="9" cy="11" r="5"/><circle cx="15" cy="9" r="6"/><circle cx="20" cy="12" r="5"/><circle cx="13" cy="14" r="5"/></g><ellipse cx="25" cy="10" rx="3.6" ry="3" fill="#3a332b"/><circle cx="26.2" cy="9.3" r="0.6" fill="#fff"/></svg></div>
+        <div class="shepherd" id="shepherd"><svg width="30" height="48" viewBox="0 0 30 48"><path d="M24 6 Q24 1 20 1 Q16 1 16 5" stroke="#6b4a26" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="24" y1="5" x2="24" y2="47" stroke="#6b4a26" stroke-width="2.2" stroke-linecap="round"/><path d="M5 46 L9 17 Q12 14 15 17 L19 46 Z" fill="#8c5a3c"/><path d="M9 26 L15 26" stroke="#e8d6a8" stroke-width="2"/><circle cx="12" cy="11" r="4.6" fill="#c99a72"/><path d="M6.8 12 Q7 4 12 4.6 Q17 4 17.2 12 L18 18 L15 14 L9 14 L6 18 Z" fill="#e8d6a8"/><path d="M17 20 L23 24" stroke="#c99a72" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="trail-labels" id="trailLabels"><span>Fold</span><span>Field</span><span>Hills</span><span>Wilderness</span><span>The One</span></div>
+      <div class="after" id="revealAfter">
+        <div id="revealChip"></div>
+        <div class="big" id="revealAnswer"></div>
+        <div class="pts" id="revealPts"></div>
+        <div class="gotaway" id="revealRare"></div>
+      </div>
+      <div style="margin-top:16px"><button id="nextBtn">Next</button></div>
+    </div>
+    <div class="path" id="path"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <div class="category" id="resultsMode" style="text-align:center"></div>
+    <div class="score-big" id="scoreBig"></div>
+    <div class="score-sub" id="scoreSub"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="meter"><div id="meterFill"></div></div>
+    <div class="meter-labels"><span>The Fold</span><span>The Hills</span><span>The One</span></div>
+    <ul class="result-list" id="resultList"></ul>
+    <div class="actions">
+      <button id="shareBtn">Copy my result</button>
+      <textarea id="shareBox" class="share-box hidden" rows="3" readonly></textarea>
+      <button class="ghost" id="againBtn">Play Endless Pasture</button>
+      <button class="ghost" id="homeBtn">Home</button>
+    </div>
+    <div class="note" id="dailyNote"></div>
+  </section>
+
+  <footer>"…until he finds it." Luke 15:4</footer>
+</div>
+
+<script src="prompts.js"></script>
+<script>
+// =============================================================
+// Settings
+// =============================================================
+const ROUND_SIZE = 7;
+const SECONDS_PER_PROMPT = 25;
+const LAUNCH_DATE = "2026-12-09"; // Daily Walk #1
+
+const TIERS = {
+  flock:      { label: "The Flock",      points: 5,   emoji: "🐑", blurb: "Everyone says it" },
+  fold:       { label: "The Fold",       points: 15,  emoji: "🏡", blurb: "Very familiar" },
+  field:      { label: "The Field",      points: 30,  emoji: "🌾", blurb: "Known to regular readers" },
+  hills:      { label: "The Hills",      points: 50,  emoji: "⛰️", blurb: "Takes some thought" },
+  wilderness: { label: "The Wilderness", points: 75,  emoji: "🌵", blurb: "Deep cut" },
+  one:        { label: "The One",        points: 100, emoji: "✨", blurb: "Almost nobody says it" },
+};
+const TIER_ORDER = ["flock", "fold", "field", "hills", "wilderness", "one"];
+// How far the shepherd walks (percent across the trail) and which label lights up
+const TRAIL = {
+  start:      { pos: 3,  zone: 0 },
+  flock:      { pos: 9,  zone: 0 },
+  fold:       { pos: 16, zone: 0 },
+  field:      { pos: 31, zone: 1 },
+  hills:      { pos: 50, zone: 2 },
+  wilderness: { pos: 71, zone: 3 },
+  one:        { pos: 87, zone: 4 },
+};
+const MISS_EMOJI = "⬛";
+
+// =============================================================
+// Safe storage (works even where the browser blocks it)
+// =============================================================
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } },
+  set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} },
+};
+
+// =============================================================
+// Answer matching
+// =============================================================
+const NUMBER_WORDS = {
+  "first": "1", "1st": "1", "i": "1",
+  "second": "2", "2nd": "2", "ii": "2",
+  "third": "3", "3rd": "3", "iii": "3",
+};
+
+const LEADING_FILLERS = /^(the gospel according to|the book of|book of|the gospel of|gospel of|the parable of|parable of|saint|st|king|queen|prophet|prophetess|apostle|mount|mt|river|brook|the|a|an)\s+(?=\S)/;
+const TRAILING_FILLERS = /\s+(river|brook|mountain)$/;
+
+function normalize(text) {
+  let s = String(text).toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")  // strip accents
+    .replace(/[’']/g, "")                          // apostrophes
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]/g, " ")                         // punctuation -> space
+    .replace(/\s+/g, " ").trim();
+  // Leading filler words, repeated: "the parable of the sower" -> "sower"
+  let before;
+  do {
+    before = s;
+    s = s.replace(LEADING_FILLERS, "").replace(TRAILING_FILLERS, "");
+  } while (s !== before);
+  // Leading ordinal: "first samuel", "ii kings", "1st john"
+  const parts = s.split(" ");
+  if (parts.length > 1 && NUMBER_WORDS[parts[0]]) parts[0] = NUMBER_WORDS[parts[0]];
+  return parts.join(" ");
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  const prev = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const temp = prev[j];
+      prev[j] = Math.min(
+        prev[j] + 1,
+        prev[j - 1] + 1,
+        diag + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      diag = temp;
+    }
+  }
+  return prev[b.length];
+}
+
+function allowedTypos(length) {
+  if (length < 5) return 0;   // short names must be exact (Asa vs Ada)
+  if (length < 9) return 1;
+  return 2;
+}
+
+// Build a lookup table for each prompt once.
+// Each entry: { key, kind: "answer" | "reject", target }
+function buildIndex(prompt) {
+  const entries = [];
+  const add = (text, kind, target) => {
+    const key = normalize(text);
+    if (key && !entries.some(e => e.key === key)) entries.push({ key, kind, target });
+  };
+  for (const ans of prompt.answers) {
+    for (const k of [ans.name, ...ans.aliases]) add(k, "answer", ans);
+  }
+  for (const rej of (prompt.reject || [])) {
+    for (const k of [rej.name, ...(rej.aliases || [])]) add(k, "reject", rej);
+  }
+  return entries;
+}
+
+// Returns one of:
+//   { kind: "answer", answer }    a valid answer
+//   { kind: "reject", reason }    a known wrong answer
+//   { kind: "ambiguous" }         a typo close to two different answers
+//   null                          not on the list
+function matchAnswer(input, index) {
+  const guess = normalize(input);
+  if (!guess) return null;
+  const result = e => e.kind === "answer"
+    ? { kind: "answer", answer: e.target }
+    : { kind: "reject", reason: e.target.reason || "" };
+  // 1. Exact match wins
+  const exact = index.find(e => e.key === guess);
+  if (exact) return result(exact);
+  // 2. Typo match, but only if it points to exactly one thing
+  let best = Infinity;
+  let hits = [];
+  for (const e of index) {
+    const limit = Math.min(allowedTypos(e.key.length), allowedTypos(guess.length));
+    if (limit === 0) continue;
+    if (Math.abs(e.key.length - guess.length) > limit) continue;
+    const d = editDistance(guess, e.key);
+    if (d > limit) continue;
+    if (d < best) { best = d; hits = [e]; }
+    else if (d === best && !hits.some(h => h.target === e.target)) hits.push(e);
+  }
+  if (hits.length === 1) return result(hits[0]);
+  if (hits.length > 1) return { kind: "ambiguous" };
+  return null;
+}
+
+// =============================================================
+// Daily seed (same prompts for everyone on the same date)
+// =============================================================
+function todayString() {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+function dayNumber(dateStr) {
+  const a = new Date(LAUNCH_DATE + "T00:00:00");
+  const b = new Date(dateStr + "T00:00:00");
+  return Math.round((b - a) / 86400000) + 1;
+}
+function seededRandom(seed) {
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) {
+    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function () {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+function shuffle(list, rand) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pickPrompts(rand) {
+  return shuffle(PROMPTS, rand).slice(0, Math.min(ROUND_SIZE, PROMPTS.length));
+}
+
+// =============================================================
+// Game state
+// =============================================================
+let state = null;
+let timerHandle = null;
+
+const $ = id => document.getElementById(id);
+
+function show(section) {
+  for (const id of ["home", "game", "results"]) $(id).classList.toggle("hidden", id !== section);
+}
+
+function startGame(mode) {
+  const date = todayString();
+  if (mode === "daily") {
+    const saved = store.get("lostsheep-daily");
+    if (saved && saved.date === date) { showResults(saved.state); return; }
+  }
+  const rand = mode === "daily" ? seededRandom("lost-sheep-" + date) : Math.random;
+  const prompts = pickPrompts(rand);
+  state = {
+    mode, date,
+    day: dayNumber(date),
+    prompts: prompts.map(p => p.id),
+    current: 0,
+    results: [], // { answerName, typed, tier, points }
+  };
+  show("game");
+  $("modeLabel").textContent = mode === "daily" ? `Daily Walk #${state.day}` : "Endless Pasture";
+  askPrompt();
+}
+
+function promptById(id) { return PROMPTS.find(p => p.id === id); }
+
+function renderPath() {
+  const steps = [];
+  for (let i = 0; i < state.prompts.length; i++) {
+    const r = state.results[i];
+    const emoji = r ? (r.tier ? TIERS[r.tier].emoji : MISS_EMOJI) : "";
+    steps.push(`<div class="step">${emoji}</div>`);
+  }
+  $("path").innerHTML = steps.join("");
+}
+
+function askPrompt() {
+  const prompt = promptById(state.prompts[state.current]);
+  state.index = buildIndex(prompt);
+  $("askView").classList.remove("hidden");
+  $("revealView").classList.add("hidden");
+  $("category").textContent = prompt.category;
+  $("promptText").textContent = prompt.text;
+  $("progressLabel").textContent = `${state.current + 1} of ${state.prompts.length}`;
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("answerInput").value = "";
+  $("answerInput").disabled = false;
+  $("answerInput").focus();
+  renderPath();
+
+  const deadline = Date.now() + SECONDS_PER_PROMPT * 1000;
+  clearInterval(timerHandle);
+  const tick = () => {
+    const left = Math.max(0, deadline - Date.now());
+    const frac = left / (SECONDS_PER_PROMPT * 1000);
+    $("timerBar").style.width = (frac * 100) + "%";
+    $("timerBar").style.background = frac > 0.4 ? "var(--good)" : frac > 0.2 ? "var(--field)" : "var(--bad)";
+    $("timerText").textContent = Math.ceil(left / 1000) + "s";
+    if (left <= 0) { clearInterval(timerHandle); finishPrompt(null, ""); }
+  };
+  tick();
+  timerHandle = setInterval(tick, 200);
+}
+
+function submitAnswer(e) {
+  e.preventDefault();
+  const typed = $("answerInput").value.trim();
+  if (!typed) return;
+  const match = matchAnswer(typed, state.index);
+  if (!match || match.kind !== "answer") {
+    let msg = `"${typed}" isn't on the list. Try again.`;
+    if (match && match.kind === "ambiguous") msg = `"${typed}" is close to more than one answer. Be more specific.`;
+    if (match && match.kind === "reject") msg = (match.reason ? match.reason + " " : `"${typed}" doesn't count. `) + "Try again.";
+    $("feedback").textContent = msg;
+    $("feedback").className = "feedback bad";
+    $("answerInput").select();
+    return;
+  }
+  clearInterval(timerHandle);
+  finishPrompt(match.answer, typed);
+}
+
+function rarestAnswers(prompt) {
+  for (let i = TIER_ORDER.length - 1; i >= 0; i--) {
+    const list = prompt.answers.filter(a => a.tier === TIER_ORDER[i]);
+    if (list.length) return list;
+  }
+  return [];
+}
+
+function finishPrompt(answer, typed) {
+  const prompt = promptById(state.prompts[state.current]);
+  const result = answer
+    ? { answerName: answer.name, typed, tier: answer.tier, points: TIERS[answer.tier].points }
+    : { answerName: null, typed: "", tier: null, points: 0 };
+  // A rare answer to show off (different from what they gave)
+  const rare = rarestAnswers(prompt).filter(a => a.name !== result.answerName);
+  result.rareExample = rare.length ? rare[Math.floor(Math.random() * rare.length)].name : null;
+  result.rareTier = rare.length ? rare[0].tier : null;
+  state.results.push(result);
+
+  $("answerInput").disabled = true;
+  $("askView").classList.add("hidden");
+  $("revealView").classList.remove("hidden");
+  if (answer) {
+    $("revealChip").innerHTML = `<span class="chip t-${answer.tier}">${TIERS[answer.tier].emoji} ${TIERS[answer.tier].label}</span>`;
+    $("revealAnswer").textContent = answer.name;
+    $("revealPts").textContent = `+${result.points} steps`;
+  } else {
+    $("revealChip").innerHTML = `<span class="chip t-miss">${MISS_EMOJI} Time's up</span>`;
+    $("revealAnswer").textContent = "No answer";
+    $("revealPts").textContent = "+0 steps";
+  }
+  $("revealRare").textContent = rareLine(result);
+  $("nextBtn").textContent = state.current + 1 < state.prompts.length ? "Next" : "See results";
+  walkShepherd(answer ? answer.tier : null);
+  renderPath();
+  $("nextBtn").focus();
+}
+
+// Walk the shepherd out to the answer's tier, then show the result
+let walkTimer = null;
+function walkShepherd(tier) {
+  const shep = $("shepherd");
+  const target = tier ? TRAIL[tier] : TRAIL.start;
+  const after = $("revealAfter");
+  clearTimeout(walkTimer);
+  // Reset to the fold instantly
+  shep.style.transition = "none";
+  shep.style.left = TRAIL.start.pos + "%";
+  shep.className = "shepherd";
+  $("lostSheep").className = "lost";
+  $("trailGlow").className = "glow";
+  after.className = "after";
+  [...$("trailLabels").children].forEach(el => el.classList.remove("here"));
+  void shep.offsetWidth; // let the browser register the reset
+
+  const distance = target.pos - TRAIL.start.pos;
+  const ms = tier ? 500 + distance * 26 : 600;
+  const arrive = () => {
+    shep.classList.remove("walking");
+    $("trailLabels").children[target.zone].classList.add("here");
+    if (tier === "one") { $("lostSheep").classList.add("found"); $("trailGlow").classList.add("on"); }
+    if (!tier) shep.classList.add("lost-turn");
+    after.classList.add("show");
+  };
+  if (ms === 0) { shep.style.left = target.pos + "%"; arrive(); return; }
+  if (tier) {
+    shep.classList.add("walking");
+    shep.style.transition = `left ${ms}ms ease-in-out`;
+    shep.style.left = target.pos + "%";
+  }
+  walkTimer = setTimeout(arrive, ms);
+}
+
+// Skip straight to the end of the walk (when the player taps Next early)
+function finishWalk() {
+  clearTimeout(walkTimer);
+  const shep = $("shepherd");
+  shep.style.transition = "none";
+  shep.classList.remove("walking");
+  $("revealAfter").classList.add("show");
+}
+
+// Text for the "one that got away" line
+function rareLine(r) {
+  if (!r.rareExample) return "You found the rarest answer there is.";
+  const sameTier = r.tier === r.rareTier;
+  return sameTier
+    ? `Just as rare: ${r.rareExample}`
+    : `The rarest answers include ${r.rareExample} (${TIERS[r.rareTier].label})`;
+}
+
+function nextPrompt() {
+  finishWalk();
+  state.current++;
+  if (state.current < state.prompts.length) askPrompt();
+  else endGame();
+}
+
+function endGame() {
+  const snapshot = {
+    mode: state.mode, date: state.date, day: state.day,
+    prompts: state.prompts, results: state.results,
+  };
+  if (state.mode === "daily") store.set("lostsheep-daily", { date: state.date, state: snapshot });
+  const best = store.get("lostsheep-best") || 0;
+  const total = snapshot.results.reduce((s, r) => s + r.points, 0);
+  if (total > best) store.set("lostsheep-best", total);
+  showResults(snapshot);
+}
+
+function verdictFor(total, max) {
+  const f = total / max;
+  if (f >= 0.8) return "You found the one. The shepherd rejoices.";
+  if (f >= 0.55) return "Deep in the wilderness. Well walked.";
+  if (f >= 0.35) return "Out in the hills. A respectable wander.";
+  if (f >= 0.2) return "Still within sight of the fold.";
+  return "Safe with the ninety-nine. Wander farther next time.";
+}
+
+function shareText(snap) {
+  const total = snap.results.reduce((s, r) => s + r.points, 0);
+  const max = snap.prompts.length * 100;
+  const grid = snap.results.map(r => r.tier ? TIERS[r.tier].emoji : MISS_EMOJI).join("");
+  const title = snap.mode === "daily" ? `The Lost Sheep #${snap.day}` : "The Lost Sheep (Endless)";
+  return `${title}\n${grid}\n${total}/${max} steps`;
+}
+
+function showResults(snap) {
+  clearInterval(timerHandle);
+  state = null;
+  show("results");
+  const total = snap.results.reduce((s, r) => s + r.points, 0);
+  const max = snap.prompts.length * 100;
+  $("resultsMode").textContent = snap.mode === "daily" ? `Daily Walk #${snap.day}` : "Endless Pasture";
+  $("scoreBig").textContent = total;
+  $("scoreSub").textContent = `You walked ${total} of ${max} steps`;
+  $("verdict").textContent = verdictFor(total, max);
+  $("meterFill").style.width = Math.round(total / max * 100) + "%";
+
+  $("resultList").innerHTML = snap.results.map((r, i) => {
+    const p = promptById(snap.prompts[i]);
+    const chip = r.tier
+      ? `<span class="chip t-${r.tier}">${TIERS[r.tier].emoji} ${r.points}</span>`
+      : `<span class="chip t-miss">${MISS_EMOJI} 0</span>`;
+    const rare = r.rareExample ? `<div class="rare">${escapeHtml(rareLine(r))}</div>` : "";
+    return `<li><div class="q">${escapeHtml(p ? p.text : "")}</div>
+      <div class="a"><span>${r.answerName ? escapeHtml(r.answerName) : "<em>No answer</em>"}</span>${chip}</div>${rare}</li>`;
+  }).join("");
+
+  $("shareBox").classList.add("hidden");
+  $("shareBtn").textContent = "Copy my result";
+  $("shareBtn").onclick = () => {
+    const text = shareText(snap);
+    const fallback = () => {
+      $("shareBox").value = text;
+      $("shareBox").classList.remove("hidden");
+      $("shareBox").select();
+      $("shareBtn").textContent = "Copy the text below";
+    };
+    try {
+      navigator.clipboard.writeText(text).then(() => { $("shareBtn").textContent = "Copied!"; }, fallback);
+    } catch (e) { fallback(); }
+  };
+  $("dailyNote").textContent = snap.mode === "daily" ? "Come back tomorrow for a new Daily Walk." : "";
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// =============================================================
+// Home screen setup
+// =============================================================
+function setupDemo() {
+  const slot = $("demoSlot");
+  if (slot.firstChild) return;
+  const copy = $("trail").cloneNode(true);
+  copy.removeAttribute("id");
+  copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  slot.appendChild(copy);
+}
+
+function setupHome() {
+  setupDemo();
+  $("tierTable").innerHTML = TIER_ORDER.map(t =>
+    `<tr><td><span class="chip t-${t}">${TIERS[t].emoji} ${TIERS[t].label}</span></td><td>${TIERS[t].blurb}</td><td>${TIERS[t].points}</td></tr>`
+  ).join("");
+  const saved = store.get("lostsheep-daily");
+  const date = todayString();
+  if (saved && saved.date === date) {
+    $("dailyLabel").textContent = `Already walked today (#${dayNumber(date)}). Tap to see your result.`;
+  } else {
+    $("dailyLabel").textContent = `Daily Walk #${dayNumber(date)}: today's 7 prompts. Same for everyone. One try.`;
+  }
+  show("home");
+}
+
+$("dailyBtn").onclick = () => startGame("daily");
+$("endlessBtn").onclick = () => startGame("endless");
+$("againBtn").onclick = () => startGame("endless");
+$("homeBtn").onclick = setupHome;
+$("answerForm").addEventListener("submit", submitAnswer);
+$("nextBtn").onclick = nextPrompt;
+
+// Exposed for the checker script
+window.LostSheep = { normalize, matchAnswer, buildIndex };
+
+setupHome();
+</script>
+</body>
+</html>

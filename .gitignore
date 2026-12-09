@@ -1,0 +1,4 @@
+# Files the scripts create. No need to upload them.
+answer_key.txt
+__pycache__/
+*.pyc
