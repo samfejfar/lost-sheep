@@ -351,6 +351,7 @@
 const ROUND_SIZE = 7;
 const SECONDS_PER_PROMPT = 25;
 const LAUNCH_DATE = "2026-12-09"; // Daily Walk #1
+const GAME_URL = "samfejfar.github.io/lost-sheep"; // shown at the end of shared results
 
 const TIERS = {
   flock:      { label: "The Flock",      points: 5,   emoji: "🐑", blurb: "Everyone says it" },
@@ -753,7 +754,7 @@ function shareText(snap) {
   const max = snap.prompts.length * 100;
   const grid = snap.results.map(r => r.tier ? TIERS[r.tier].emoji : MISS_EMOJI).join("");
   const title = snap.mode === "daily" ? `The Lost Sheep #${snap.day}` : "The Lost Sheep (Endless)";
-  return `${title}\n${grid}\n${total}/${max} steps`;
+  return `${title}\n${grid}\n${total}/${max} steps\n${GAME_URL}`;
 }
 
 function showResults(snap) {
