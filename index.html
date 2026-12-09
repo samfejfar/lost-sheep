@@ -343,6 +343,7 @@
 </div>
 
 <script src="prompts.js"></script>
+<script src="schedule.js"></script>
 <script>
 // =============================================================
 // Settings
@@ -494,8 +495,11 @@ function todayString() {
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${m}-${day}`;
 }
+function scheduleStart() {
+  return (typeof SCHEDULE !== "undefined" && SCHEDULE.start) ? SCHEDULE.start : LAUNCH_DATE;
+}
 function dayNumber(dateStr) {
-  const a = new Date(LAUNCH_DATE + "T00:00:00");
+  const a = new Date(scheduleStart() + "T00:00:00");
   const b = new Date(dateStr + "T00:00:00");
   return Math.round((b - a) / 86400000) + 1;
 }
@@ -520,6 +524,17 @@ function shuffle(list, rand) {
   }
   return a;
 }
+// Today's Daily Walk: from schedule.js if the day is scheduled,
+// otherwise a backup pick that is still the same for everyone that day.
+function dailyPrompts(date) {
+  const n = dayNumber(date);
+  if (typeof SCHEDULE !== "undefined" && Array.isArray(SCHEDULE.days) && n >= 1 && n <= SCHEDULE.days.length) {
+    const list = SCHEDULE.days[n - 1].map(promptById).filter(Boolean);
+    if (list.length === SCHEDULE.days[n - 1].length) return list;
+  }
+  return pickPrompts(seededRandom("lost-sheep-" + date));
+}
+
 function pickPrompts(rand) {
   return shuffle(PROMPTS, rand).slice(0, Math.min(ROUND_SIZE, PROMPTS.length));
 }
@@ -542,8 +557,7 @@ function startGame(mode) {
     const saved = store.get("lostsheep-daily");
     if (saved && saved.date === date) { showResults(saved.state); return; }
   }
-  const rand = mode === "daily" ? seededRandom("lost-sheep-" + date) : Math.random;
-  const prompts = pickPrompts(rand);
+  const prompts = mode === "daily" ? dailyPrompts(date) : pickPrompts(Math.random);
   state = {
     mode, date,
     day: dayNumber(date),
