@@ -59,5 +59,26 @@ const PACKS = [
       "christmas-story",
       "passion-week-places"
     ]
+  },
+  {
+    "id": "church-history",
+    "title": "Church History & Restoration",
+    "description": "Councils, Reformers, martyrs, revivals, and the Stone-Campbell story.",
+    "premium": false,
+    "prompts": [
+      "church-councils",
+      "restoration-places",
+      "restoration-journals",
+      "reformation-places",
+      "reformation-events",
+      "movement-founders",
+      "reformation-martyrs",
+      "protestant-reformers",
+      "restoration-movement",
+      "church-fathers",
+      "great-awakening",
+      "early-martyrs",
+      "creeds-confessions"
+    ]
   }
 ];
