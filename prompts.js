@@ -15,6 +15,9 @@
 //   "reject":  common WRONG answers, with a short reason shown
 //              to the player. These also stop typo-matching
 //              from accepting a near-miss (Hosea vs Hoshea).
+//   "learn":   a short explainer shown after the player answers
+//              ("Learn more"), with optional Scripture references:
+//              {"text": "...", "refs": ["John 3:16"]}
 //
 // Tier keys (points):
 //   flock = 5, fold = 15, field = 30,
@@ -23,7 +26,7 @@
 // Matching notes (handled automatically by the game):
 //   - Capital letters, punctuation, and a leading "the", "a",
 //     "an", "book of", "gospel of", "parable of", "king",
-//     "queen", "prophet", "apostle", "mount",
+//     "queen", "prophet", "mount",
 //     "river", or "brook" are ignored
 //   - "First / 1st / I Samuel" all become "1 Samuel"
 //   - Small typos are allowed on longer names
@@ -117,15 +120,16 @@ const PROMPTS = [
       {"name": "Samuel", "aliases": [], "reason": "Which one? Add a 1 or 2."},
       {"name": "Kings", "aliases": [], "reason": "Which one? Add a 1 or 2."},
       {"name": "Chronicles", "aliases": [], "reason": "Which one? Add a 1 or 2."}
-    ]
+    ],
+    "learn": {"text": "Protestant Bibles have 66 books: 39 in the Old Testament and 27 in the New. 3 John is the shortest book by word count, and Obadiah is the shortest in the Old Testament. English Bibles follow the order of the Latin Vulgate rather than the Hebrew Bible's grouping of Law, Prophets, and Writings.", "refs": ["2 Timothy 3:16-17"]}
   },
   {
     "id": "twelve-apostles",
     "category": "Bible: People",
     "text": "Name one of the Twelve apostles (Matthias counts)",
     "answers": [
-      {"name": "Peter", "tier": "flock", "aliases": ["Simon Peter", "Cephas", "Simon", "Saint Peter"]},
-      {"name": "John", "tier": "flock", "aliases": ["John son of Zebedee", "Saint John", "John the Apostle"]},
+      {"name": "Peter", "tier": "flock", "aliases": ["Simon Peter", "Cephas", "Simon", "Saint Peter", "Apostle Peter"]},
+      {"name": "John", "tier": "flock", "aliases": ["John son of Zebedee", "Saint John", "John the Apostle", "Apostle John"]},
       {"name": "Judas Iscariot", "tier": "flock", "aliases": ["Judas", "Iscariot"]},
       {"name": "Andrew", "tier": "fold", "aliases": []},
       {"name": "James son of Zebedee", "tier": "fold", "aliases": ["James", "James the Greater", "James the Great"]},
@@ -139,11 +143,12 @@ const PROMPTS = [
       {"name": "James son of Alphaeus", "tier": "one", "aliases": ["James the Less", "James the Younger", "James of Alphaeus"]}
     ],
     "reject": [
-      {"name": "Paul", "aliases": ["Saul"], "reason": "Paul was an apostle, but not one of the Twelve."},
+      {"name": "Paul", "aliases": ["Saul", "Apostle Paul"], "reason": "Paul was an apostle, but not one of the Twelve."},
       {"name": "Barnabas", "aliases": [], "reason": "Barnabas was called an apostle, but not one of the Twelve."},
       {"name": "Mark", "aliases": [], "reason": "Mark wrote a Gospel but wasn't one of the Twelve."},
       {"name": "Luke", "aliases": [], "reason": "Luke wrote a Gospel but wasn't one of the Twelve."}
-    ]
+    ],
+    "learn": {"text": "Jesus chose twelve apostles, listed in Matthew, Mark, Luke, and Acts. The lists don't match perfectly: Thaddaeus in Matthew and Mark is likely the same person as \"Judas son of James\" in Luke and Acts. After Judas Iscariot's death, the remaining apostles chose Matthias to replace him.", "refs": ["Matthew 10:2-4", "Mark 3:16-19", "Luke 6:13-16", "Acts 1:13-26"]}
   },
   {
     "id": "sons-of-jacob",
@@ -164,7 +169,8 @@ const PROMPTS = [
       {"name": "Zebulun", "tier": "wilderness", "aliases": ["Zebulon"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "Jacob, renamed Israel, had twelve sons by four women: Leah, Rachel, and their servants Bilhah and Zilpah. Their families became the twelve tribes of Israel. Joseph's share later passed to his two sons, Ephraim and Manasseh.", "refs": ["Genesis 29:31-30:24", "Genesis 35:16-26", "Genesis 48:5"]}
   },
   {
     "id": "judges-of-israel",
@@ -189,7 +195,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Barak", "aliases": [], "reason": "Barak led with Deborah but isn't called a judge."},
       {"name": "Abimelech", "aliases": [], "reason": "Abimelech made himself king; he wasn't a judge."}
-    ]
+    ],
+    "learn": {"text": "Between Joshua and the first king, God raised up judges to rescue Israel from its oppressors. Some, like Gideon and Samson, get long stories, while the \"minor judges\" Tola, Jair, Ibzan, Elon, and Abdon get only a few verses. Shamgar gets one verse: he struck down 600 Philistines with an ox goad.", "refs": ["Judges 2:16-19", "Judges 3:31", "Judges 10:1-5", "Judges 12:8-15", "1 Samuel 7:15"]}
   },
   {
     "id": "plagues-of-egypt",
@@ -208,7 +215,8 @@ const PROMPTS = [
       {"name": "Death of livestock", "tier": "hills", "aliases": ["Livestock", "Dead livestock", "Death of cattle", "Cattle", "Pestilence", "Murrain", "Diseased livestock"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "God sent ten plagues on Egypt when Pharaoh refused to let Israel go: blood, frogs, gnats, flies, livestock disease, boils, hail, locusts, darkness, and the death of the firstborn. The last plague came with the first Passover, and Pharaoh finally let the people leave.", "refs": ["Exodus 7:14-12:32"]}
   },
   {
     "id": "fruit-of-the-spirit",
@@ -226,7 +234,8 @@ const PROMPTS = [
       {"name": "Gentleness", "tier": "hills", "aliases": ["Meekness"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "Paul lists the fruit of the Spirit right after the \"works of the flesh.\" Notice it's \"fruit,\" singular: one harvest with nine qualities. Older translations use words like longsuffering, meekness, and temperance.", "refs": ["Galatians 5:16-26"]}
   },
   {
     "id": "seven-churches",
@@ -242,7 +251,8 @@ const PROMPTS = [
       {"name": "Pergamum", "tier": "hills", "aliases": ["Pergamos", "Pergamon"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "Revelation 2-3 contains Jesus' messages to seven churches in the Roman province of Asia, in what is now western Turkey. Laodicea is famous for being \"lukewarm.\" Smyrna and Philadelphia are the only two that receive no rebuke.", "refs": ["Revelation 1:11", "Revelation 2-3"]}
   },
   {
     "id": "minor-prophets",
@@ -267,7 +277,8 @@ const PROMPTS = [
       {"name": "Jeremiah", "aliases": [], "reason": "Jeremiah is a major prophet."},
       {"name": "Ezekiel", "aliases": [], "reason": "Ezekiel is a major prophet."},
       {"name": "Daniel", "aliases": [], "reason": "Daniel is grouped with the major prophets."}
-    ]
+    ],
+    "learn": {"text": "The twelve \"minor\" prophets are minor because their books are short, not because they matter less. In the Hebrew Bible they form a single book called The Twelve. Obadiah, at just 21 verses, is the shortest book in the Old Testament.", "refs": []}
   },
   {
     "id": "five-solas",
@@ -281,7 +292,8 @@ const PROMPTS = [
       {"name": "Soli Deo Gloria", "tier": "field", "aliases": ["Glory to God alone", "Glory of God alone", "For the glory of God alone", "To God alone be the glory"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "The five solas summarize Reformation teaching: Scripture alone, faith alone, grace alone, Christ alone, and the glory of God alone. Each phrase appears in the Reformers' writings, but listing them together as a set of five became common much later, in the 20th century.", "refs": ["Romans 3:28", "Ephesians 2:8-9"]}
   },
   {
     "id": "systematic-theology",
@@ -302,7 +314,8 @@ const PROMPTS = [
       {"name": "Paterology", "tier": "one", "aliases": []}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "Systematic theology organizes what the whole Bible teaches, topic by topic. Many branch names come from Greek: soteriology (soteria, salvation), eschatology (eschatos, last), hamartiology (hamartia, sin), and pneumatology (pneuma, spirit). \"Theology proper\" is the study of God himself.", "refs": []}
   },
   {
     "id": "narnia-books",
@@ -318,7 +331,8 @@ const PROMPTS = [
       {"name": "The Horse and His Boy", "tier": "hills", "aliases": ["Horse and His Boy"]}
     ],
     "reject": [
-    ]
+    ],
+    "learn": {"text": "C.S. Lewis published the seven Narnia books between 1950 and 1956. The Lion, the Witch and the Wardrobe came first, but The Magician's Nephew, published sixth, tells how Narnia began. Readers still debate whether to read them in publication order or story order.", "refs": []}
   },
   {
     "id": "protestant-reformers",
@@ -353,7 +367,8 @@ const PROMPTS = [
       {"name": "John Wycliffe", "aliases": ["Wycliffe", "Wyclif"], "reason": "Wycliffe was a forerunner from the 1300s, before the Reformation."},
       {"name": "Jan Hus", "aliases": ["John Hus", "Hus", "Huss"], "reason": "Hus was a forerunner from the 1400s, before the Reformation."},
       {"name": "John Wesley", "aliases": ["Wesley"], "reason": "Wesley came in the 1700s."}
-    ]
+    ],
+    "learn": {"text": "The Reformation is usually dated to 1517, when Martin Luther posted his 95 Theses in Wittenberg. Zwingli and Bullinger led reform in Zurich, Calvin and Beza in Geneva, and Cranmer in England. Anabaptists like Grebel, Manz, and Menno Simons pressed further for believer's baptism, and Felix Manz was drowned for it in 1527.", "refs": []}
   },
   {
     "id": "kings-israel-judah",
@@ -404,7 +419,8 @@ const PROMPTS = [
       {"name": "Jezebel", "aliases": [], "reason": "Jezebel was Ahab's queen, but she never ruled."},
       {"name": "Herod", "aliases": ["Herod the Great"], "reason": "Herod ruled Judea much later, under Rome."},
       {"name": "Tibni", "aliases": [], "reason": "Tibni was a rival claimant who never fully reigned."}
-    ]
+    ],
+    "learn": {"text": "Saul, David, and Solomon ruled a united kingdom. After Solomon it split in two: the northern kingdom of Israel had 19 kings before Assyria conquered it in 722 BC, and the southern kingdom of Judah had 20 rulers, including Queen Athaliah, before Babylon took Jerusalem in 586 BC. Some reigns were tiny. Zimri ruled for seven days.", "refs": ["1 Kings 12:16-20", "1 Kings 16:15", "2 Kings 17:6", "2 Kings 25:1-21"]}
   },
   {
     "id": "women-of-genesis",
@@ -445,7 +461,8 @@ const PROMPTS = [
       {"name": "Potiphar's wife", "aliases": ["Potiphars wife"], "reason": "She's in Genesis, but she's never named."},
       {"name": "Mary", "aliases": [], "reason": "Mary is in the New Testament."},
       {"name": "Ruth", "aliases": [], "reason": "Ruth has her own book."}
-    ]
+    ],
+    "learn": {"text": "Genesis names more than two dozen women. Some are the famous matriarchs: Sarah, Rebekah, Rachel, and Leah. Others appear in a single genealogy line, like Iscah, Abraham's niece, or Mehetabel, wife of an Edomite king.", "refs": ["Genesis 11:29", "Genesis 36:39"]}
   },
   {
     "id": "parables-of-jesus",
@@ -497,7 +514,8 @@ const PROMPTS = [
     ],
     "reject": [
       {"name": "Fig Tree", "aliases": [], "reason": "Which one? The barren fig tree or the budding fig tree?"}
-    ]
+    ],
+    "learn": {"text": "Jesus often taught in parables, short stories with a spiritual point. Matthew 13 gathers several parables about the kingdom, and Luke 15 puts the lost sheep, lost coin, and lost son side by side. That chapter is where this game's name comes from.", "refs": ["Matthew 13", "Mark 4:33-34", "Luke 15"]}
   },
   {
     "id": "places-paul-went",
@@ -577,7 +595,8 @@ const PROMPTS = [
       {"name": "Laodicea", "aliases": [], "reason": "Paul wrote about Laodicea, but there's no record he went."},
       {"name": "Nazareth", "aliases": [], "reason": "Nazareth was Jesus' hometown, not one of Paul's stops."},
       {"name": "Bethlehem", "aliases": [], "reason": "Bethlehem isn't one of Paul's recorded stops."}
-    ]
+    ],
+    "learn": {"text": "Acts follows Paul on three missionary journeys and a final voyage to Rome as a prisoner, which ended in a shipwreck on Malta. Many rare answers are ports from that voyage, like Myra, Fair Havens, Rhegium, and Puteoli. Paul hoped to visit Spain, but Scripture doesn't record the trip.", "refs": ["Acts 13-14", "Acts 15:36-18:22", "Acts 18:23-21:16", "Acts 27-28", "Romans 15:24"]}
   },
   {
     "id": "miracles-of-jesus",
@@ -623,7 +642,8 @@ const PROMPTS = [
     ],
     "reject": [
       {"name": "Resurrection", "aliases": [], "reason": "The resurrection is the Father raising Jesus. Try a miracle Jesus performed."}
-    ]
+    ],
+    "learn": {"text": "The Gospels record about three dozen specific miracles of Jesus. John calls them \"signs\" because they point to who Jesus is. Apart from the resurrection, the feeding of the 5,000 is the only miracle recorded in all four Gospels.", "refs": ["Matthew 14:13-21", "Mark 6:30-44", "Luke 9:10-17", "John 6:1-14", "John 20:30-31"]}
   },
   {
     "id": "ot-prophets",
@@ -683,7 +703,8 @@ const PROMPTS = [
       {"name": "John the Baptist", "aliases": [], "reason": "He's a prophet, but in the New Testament."},
       {"name": "Agabus", "aliases": [], "reason": "Agabus is a New Testament prophet."},
       {"name": "Anna", "aliases": [], "reason": "Anna is a New Testament prophetess."}
-    ]
+    ],
+    "learn": {"text": "Prophets spoke God's word to his people. Some wrote books, from Isaiah to Malachi, but many never did. Nathan confronted David, Elijah and Elisha worked miracles, and Huldah the prophetess confirmed the Book of the Law found in Josiah's day. Scripture also calls Abraham, Moses, Miriam, and Deborah prophets.", "refs": ["Genesis 20:7", "Exodus 15:20", "Judges 4:4", "2 Samuel 12:1-7", "2 Kings 22:14-20"]}
   },
   {
     "id": "short-books",
@@ -722,7 +743,8 @@ const PROMPTS = [
       {"name": "Ephesians", "aliases": [], "reason": "Ephesians has 6 chapters."},
       {"name": "1 Timothy", "aliases": [], "reason": "1 Timothy has 6 chapters."},
       {"name": "John", "aliases": [], "reason": "Which John? The Gospel has 21 chapters, but 2 John and 3 John count."}
-    ]
+    ],
+    "learn": {"text": "Five books have only one chapter: Obadiah, Philemon, 2 John, 3 John, and Jude. Chapter divisions weren't part of the original writings. The system used today comes from Stephen Langton in the early 1200s, and numbering can differ slightly: Malachi has four chapters in English Bibles but three in Hebrew ones.", "refs": []}
   },
   {
     "id": "mountains",
@@ -769,7 +791,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Mount of the Beatitudes", "aliases": [], "reason": "That's a traditional name. Scripture just says a mountain."},
       {"name": "Everest", "aliases": [], "reason": "Not in the Bible."}
-    ]
+    ],
+    "learn": {"text": "Mountains mark key moments in Scripture. The ark rests on the mountains of Ararat, Abraham offers Isaac on Moriah, God gives the law on Sinai (also called Horeb), and Elijah faces the prophets of Baal on Carmel. Israel recited blessings from Mount Gerizim and curses from Mount Ebal, and Jesus ascended from the Mount of Olives.", "refs": ["Genesis 8:4", "Genesis 22:2", "Exodus 19", "1 Kings 18:19-40", "Deuteronomy 27:12-13", "Acts 1:9-12"]}
   },
   {
     "id": "rivers",
@@ -805,7 +828,8 @@ const PROMPTS = [
     ],
     "reject": [
       {"name": "Red Sea", "aliases": [], "reason": "That's a sea, not a river."}
-    ]
+    ],
+    "learn": {"text": "Genesis names four rivers flowing out of Eden: the Pishon, Gihon, Tigris, and Euphrates. The Jordan is the river at the center of Israel's story, crossed under Joshua and the place of Jesus' baptism. Naaman complained that Damascus's rivers, the Abana and Pharpar, were better than the Jordan.", "refs": ["Genesis 2:10-14", "Joshua 3", "2 Kings 5:12", "Matthew 3:13-17"]}
   },
   {
     "id": "instruments",
@@ -838,7 +862,8 @@ const PROMPTS = [
       {"name": "Piano", "aliases": [], "reason": "Not in the Bible."},
       {"name": "Violin", "aliases": [], "reason": "Not in the Bible."},
       {"name": "Saxophone", "aliases": [], "reason": "Not in the Bible."}
-    ]
+    ],
+    "learn": {"text": "Psalm 150 calls for praise with trumpet, harp, lyre, tambourine, strings, pipe, and cymbals. The shofar, a ram's horn trumpet, sounded at Jericho and is still blown in synagogues today. Daniel 3 lists the instruments played at Nebuchadnezzar's statue, which older translations call the sackbut and dulcimer.", "refs": ["Psalm 150", "Joshua 6:4-20", "Daniel 3:5"]}
   },
   {
     "id": "genealogy-women",
@@ -857,7 +882,8 @@ const PROMPTS = [
       {"name": "Eve", "aliases": [], "reason": "Eve isn't named in Matthew 1."},
       {"name": "Naomi", "aliases": [], "reason": "Naomi isn't named in Matthew 1."},
       {"name": "Elizabeth", "aliases": [], "reason": "Elizabeth isn't named in Matthew 1."}
-    ]
+    ],
+    "learn": {"text": "Matthew's genealogy of Jesus breaks custom by naming five women: Tamar, Rahab, Ruth, Bathsheba, and Mary. Rahab and Ruth weren't Israelites, and several of the women have surprising stories. Matthew never actually names Bathsheba; he calls her \"Uriah's wife.\"", "refs": ["Matthew 1:1-16", "Genesis 38", "Joshua 2", "Ruth 4:13-22"]}
   },
   {
     "id": "spiritual-gifts",
@@ -892,7 +918,8 @@ const PROMPTS = [
       {"name": "Love", "aliases": [], "reason": "Love is a fruit of the Spirit, not one of the listed gifts."},
       {"name": "Joy", "aliases": [], "reason": "Joy is a fruit of the Spirit, not one of the listed gifts."},
       {"name": "Peace", "aliases": [], "reason": "Peace is a fruit of the Spirit, not one of the listed gifts."}
-    ]
+    ],
+    "learn": {"text": "Paul lists gifts of the Spirit in Romans 12, 1 Corinthians 12, and Ephesians 4, and Peter adds a short list in 1 Peter 4. No two lists match, which suggests they're examples rather than one complete catalog. Paul's main point is that every gift is given to build up the church.", "refs": ["Romans 12:6-8", "1 Corinthians 12:4-11", "1 Corinthians 12:28", "Ephesians 4:11-12", "1 Peter 4:10-11"]}
   },
   {
     "id": "restoration-movement",
@@ -931,7 +958,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Martin Luther", "aliases": ["Luther"], "reason": "Luther was a 1500s Reformer."},
       {"name": "John Wesley", "aliases": ["Wesley"], "reason": "Wesley founded Methodism."}
-    ]
+    ],
+    "learn": {"text": "The Stone-Campbell Restoration Movement began in early-1800s America, aiming to unite Christians by returning to the New Testament pattern. Barton W. Stone's followers and Thomas and Alexander Campbell's reformers joined in 1832. Today's Churches of Christ, Christian Churches, and Disciples of Christ trace back to it, as does Johnson University, founded by Ashley S. Johnson in 1893.", "refs": []}
   },
   {
     "id": "cs-lewis-books",
@@ -998,7 +1026,8 @@ const PROMPTS = [
       {"name": "The Chronicles of Narnia", "aliases": ["Chronicles of Narnia", "Narnia"], "reason": "That's the series. Name one of the books."},
       {"name": "The Space Trilogy", "aliases": ["Space Trilogy", "Cosmic Trilogy"], "reason": "That's the series. Name one of the books."},
       {"name": "The Hobbit", "aliases": ["Lord of the Rings"], "reason": "That's Tolkien, Lewis's friend."}
-    ]
+    ],
+    "learn": {"text": "C.S. Lewis wrote fiction, apologetics, literary scholarship, poetry, and letters. Mere Christianity began as BBC radio talks during World War II and was first published as three short books: Broadcast Talks, Christian Behaviour, and Beyond Personality. Till We Have Faces, a retelling of the Cupid and Psyche myth, is often called his finest novel.", "refs": []}
   },
   {
     "id": "foster-disciplines",
@@ -1022,7 +1051,8 @@ const PROMPTS = [
       {"name": "Sabbath", "aliases": [], "reason": "Sabbath isn't one of Foster's twelve."},
       {"name": "Journaling", "aliases": [], "reason": "Journaling isn't one of Foster's twelve."},
       {"name": "Silence", "aliases": [], "reason": "Foster pairs silence with solitude. Try Solitude."}
-    ]
+    ],
+    "learn": {"text": "Richard Foster's Celebration of Discipline (1978) groups twelve disciplines into three sets. The inward disciplines are meditation, prayer, fasting, and study. The outward ones are simplicity, solitude, submission, and service, and the corporate ones are confession, worship, guidance, and celebration.", "refs": []}
   },
   {
     "id": "tulip",
@@ -1039,7 +1069,8 @@ const PROMPTS = [
       {"name": "Sola Fide", "aliases": [], "reason": "That's one of the five solas."},
       {"name": "Prevenient Grace", "aliases": [], "reason": "That's an Arminian idea."},
       {"name": "Eternal Security", "aliases": ["Once Saved Always Saved"], "reason": "Close, but the Calvinist point is Perseverance of the Saints."}
-    ]
+    ],
+    "learn": {"text": "TULIP summarizes the five points of Calvinism set out at the Synod of Dort (1618-19), which answered the followers of Jacobus Arminius. The TULIP acronym itself came much later, around the early 1900s. Other traditions, such as Wesleyan and Arminian churches, reject some or all of the five points.", "refs": []}
   },
   {
     "id": "pauline-letters",
@@ -1067,7 +1098,8 @@ const PROMPTS = [
       {"name": "Thessalonians", "aliases": [], "reason": "Which one? Add a 1 or 2."},
       {"name": "Timothy", "aliases": [], "reason": "Which one? Add a 1 or 2."},
       {"name": "Acts", "aliases": [], "reason": "Acts was written by Luke."}
-    ]
+    ],
+    "learn": {"text": "Thirteen New Testament letters name Paul as their author, from Romans to Philemon. They're arranged roughly from longest to shortest: letters to churches first, then letters to individuals. Hebrews doesn't name its author, and Peter mentions Paul's letters as Scripture.", "refs": ["2 Peter 3:15-16"]}
   },
   {
     "id": "raised-from-dead",
@@ -1091,7 +1123,8 @@ const PROMPTS = [
       {"name": "Samuel", "aliases": [], "reason": "Samuel appeared to Saul at Endor, but he wasn't raised to life."},
       {"name": "Elijah", "aliases": [], "reason": "Elijah was taken up alive, not raised from the dead."},
       {"name": "Enoch", "aliases": [], "reason": "Enoch was taken by God without dying."}
-    ]
+    ],
+    "learn": {"text": "Scripture records people brought back to life through Elijah, Elisha (once just by touching his bones), Jesus, Peter, and Paul. Matthew adds that at Jesus' death, tombs opened and many saints were raised. Jesus' resurrection is different: the others died again, but he rose never to die again.", "refs": ["1 Kings 17:17-24", "2 Kings 4:32-37", "2 Kings 13:20-21", "Matthew 27:52-53", "Acts 9:36-42", "Acts 20:9-12", "Romans 6:9"]}
   },
   {
     "id": "sons-of-david",
@@ -1122,7 +1155,8 @@ const PROMPTS = [
       {"name": "Jonathan", "aliases": [], "reason": "Jonathan was Saul's son and David's friend."},
       {"name": "Tamar", "aliases": [], "reason": "Tamar was David's daughter."},
       {"name": "Jesse", "aliases": [], "reason": "Jesse was David's father."}
-    ]
+    ],
+    "learn": {"text": "David had nineteen sons by his wives, plus sons by concubines. Six were born in Hebron, including Amnon, Absalom, and Adonijah, and the rest in Jerusalem, including Solomon and Nathan. Jesus' genealogy in Matthew runs through Solomon, while Luke's runs through Nathan.", "refs": ["2 Samuel 3:2-5", "2 Samuel 5:13-16", "1 Chronicles 3:1-9", "Matthew 1:6", "Luke 3:31"]}
   },
   {
     "id": "i-am-statements",
@@ -1141,7 +1175,8 @@ const PROMPTS = [
     "reject": [
       {"name": "I am the Alpha and the Omega", "aliases": ["Alpha and Omega"], "reason": "That's in Revelation, not John."},
       {"name": "I am the vine and you are the branches", "aliases": [], "reason": "Close! Try I am the true vine."}
-    ]
+    ],
+    "learn": {"text": "John's Gospel records seven \"I am\" statements with a picture attached: bread, light, door, good shepherd, resurrection, way, and vine. Jesus also says simply, \"Before Abraham was, I am,\" echoing God's name in Exodus 3. His hearers picked up stones to throw at him.", "refs": ["John 6:35", "John 8:12", "John 8:58-59", "John 10:9-11", "John 11:25", "John 14:6", "John 15:1", "Exodus 3:14"]}
   },
   {
     "id": "ten-commandments",
@@ -1163,7 +1198,8 @@ const PROMPTS = [
       {"name": "Love your neighbor", "aliases": ["Love your neighbor as yourself", "Love thy neighbor"], "reason": "That's the second greatest commandment, not one of the Ten."},
       {"name": "Love God", "aliases": ["Love the Lord your God"], "reason": "That's the greatest commandment, but it isn't worded that way in the Ten."},
       {"name": "Do not eat the fruit", "aliases": [], "reason": "That was Eden's command, not one of the Ten."}
-    ]
+    ],
+    "learn": {"text": "God gave the Ten Commandments at Mount Sinai, written on two stone tablets. They appear twice in Scripture, in Exodus 20 and Deuteronomy 5. Traditions number them slightly differently, and this game follows the common Protestant numbering.", "refs": ["Exodus 20:1-17", "Deuteronomy 5:6-21", "Matthew 22:36-40"]}
   },
   {
     "id": "nt-women",
@@ -1215,7 +1251,8 @@ const PROMPTS = [
       {"name": "Eve", "aliases": [], "reason": "Eve lived long before the New Testament."},
       {"name": "Rahab", "aliases": [], "reason": "Rahab lived in Old Testament times."},
       {"name": "Claudia Procula", "aliases": ["Pilate's wife"], "reason": "Pilate's wife is in Matthew 27, but she's never named."}
-    ]
+    ],
+    "learn": {"text": "Women are central to the New Testament story: Mary and Elizabeth in the birth accounts, Mary Magdalene as the first witness of the resurrection, and Lydia, Priscilla, and Phoebe in the early church. Romans 16 greets several women by name, including Junia, whom Paul calls \"outstanding among the apostles.\"", "refs": ["Luke 1", "John 20:11-18", "Acts 16:13-15", "Acts 18:24-26", "Romans 16:1-15"]}
   },
   {
     "id": "ot-history-books",
@@ -1247,7 +1284,8 @@ const PROMPTS = [
       {"name": "Chronicles", "aliases": [], "reason": "Which one? Add a 1 or 2."},
       {"name": "Daniel", "aliases": [], "reason": "Daniel is grouped with the prophets."},
       {"name": "Job", "aliases": [], "reason": "Job is grouped with the poetry and wisdom books."}
-    ]
+    ],
+    "learn": {"text": "English Bibles place twelve history books right after the Law: Joshua through Esther. Together they follow Israel from entering Canaan, through the judges and kings, into exile, and back home under Ezra and Nehemiah. In the Hebrew Bible, Joshua through Kings are called the Former Prophets.", "refs": []}
   },
   {
     "id": "names-of-god",
@@ -1285,7 +1323,8 @@ const PROMPTS = [
       {"name": "Abba", "aliases": ["Abba Father"], "reason": "Abba is Aramaic, from the New Testament."},
       {"name": "Jesus", "aliases": [], "reason": "That's the Son's name. This prompt is about Hebrew names of God."},
       {"name": "Ancient of Days", "aliases": [], "reason": "Close! That title is from Daniel's Aramaic chapters, not Hebrew."}
-    ]
+    ],
+    "learn": {"text": "God's personal name, YHWH, is usually printed \"LORD\" in small capitals in English Bibles, and Jehovah is an older English form of the same name. Many compound names come from a moment in someone's story. Hagar named God El Roi, \"the God who sees me,\" and Abraham named the place on Moriah \"The LORD Will Provide.\"", "refs": ["Exodus 3:14-15", "Genesis 16:13", "Genesis 22:14", "Exodus 17:15", "Judges 6:24"]}
   },
   {
     "id": "paul-companions",
@@ -1355,7 +1394,8 @@ const PROMPTS = [
       {"name": "Alexander", "aliases": ["Alexander the coppersmith"], "reason": "Alexander the coppersmith did Paul much harm (2 Tim 4:14)."},
       {"name": "Hymenaeus", "aliases": [], "reason": "Paul names Hymenaeus as someone who wandered from the faith."},
       {"name": "Peter", "aliases": [], "reason": "Peter was a fellow apostle, but not one of Paul's traveling coworkers."}
-    ]
+    ],
+    "learn": {"text": "Paul rarely traveled or worked alone. Barnabas, Silas, Timothy, Luke, and Titus traveled with him, and his letters end with greetings to and from dozens of coworkers. Romans 16 is the longest of those lists. One coworker, the runaway slave Onesimus, is the reason Paul wrote Philemon.", "refs": ["Acts 13:2", "Acts 15:40", "Acts 16:1-3", "Romans 16", "Colossians 4:7-17", "Philemon 10-16"]}
   },
   {
     "id": "messiah-movements",
@@ -1418,7 +1458,8 @@ const PROMPTS = [
       {"name": "Joy to the World", "aliases": [], "reason": "That's Isaac Watts's carol. Its tune was once credited to Handel, but it isn't in Messiah."},
       {"name": "Silent Night", "aliases": [], "reason": "Not in Messiah."},
       {"name": "O Holy Night", "aliases": [], "reason": "Not in Messiah."}
-    ]
+    ],
+    "learn": {"text": "George Frideric Handel composed Messiah in about 24 days in 1741, and it premiered in Dublin in 1742. Charles Jennens compiled the words entirely from Scripture, mostly from the King James Bible. The custom of standing for the Hallelujah chorus is often traced to King George II, though that story is uncertain.", "refs": ["Isaiah 9:6", "Isaiah 40:1-5", "Job 19:25", "Revelation 19:6"]}
   },
   {
     "id": "christmas-story",
@@ -1449,7 +1490,8 @@ const PROMPTS = [
       {"name": "Little Drummer Boy", "aliases": ["Drummer Boy"], "reason": "He's from a 1941 Christmas song."},
       {"name": "Santa", "aliases": ["Santa Claus", "Saint Nicholas"], "reason": "Not in the Bible's Christmas story."},
       {"name": "Donkey", "aliases": [], "reason": "The donkey is tradition. Luke doesn't mention one."}
-    ]
+    ],
+    "learn": {"text": "Matthew and Luke tell Jesus' birth from different angles. Matthew follows Joseph, the Magi, and Herod. Luke follows Mary, Elizabeth and Zechariah, the shepherds, and Simeon and Anna at the temple. Neither mentions an innkeeper, and neither says there were three wise men, only three gifts.", "refs": ["Matthew 1:18-2:23", "Luke 1-2"]}
   },
   {
     "id": "church-fathers",
@@ -1511,7 +1553,8 @@ const PROMPTS = [
       {"name": "Thomas Aquinas", "aliases": ["Aquinas"], "reason": "Aquinas is medieval (1200s)."},
       {"name": "Martin Luther", "aliases": ["Luther"], "reason": "Luther is from the 1500s."},
       {"name": "Paul", "aliases": [], "reason": "Paul is an apostle, not a church father."}
-    ]
+    ],
+    "learn": {"text": "The church fathers were the leading teachers of the centuries after the apostles. The earliest, called the Apostolic Fathers, include Clement of Rome, Ignatius, and Polycarp, who may have known the apostles or their followers. Later fathers like Athanasius, the Cappadocians, and Augustine shaped the church's teaching on the Trinity and on grace.", "refs": []}
   },
   {
     "id": "great-awakening",
@@ -1556,7 +1599,8 @@ const PROMPTS = [
       {"name": "Billy Graham", "aliases": ["Graham"], "reason": "Billy Graham preached in the 1900s."},
       {"name": "Martin Luther", "aliases": ["Luther"], "reason": "Luther is from the 1500s."},
       {"name": "D.L. Moody", "aliases": ["Moody", "Dwight Moody"], "reason": "Moody came later, after the Civil War."}
-    ]
+    ],
+    "learn": {"text": "The First Great Awakening swept the American colonies in the 1730s and 1740s, with preaching by Jonathan Edwards, George Whitefield, and Gilbert Tennent. The Second Great Awakening, roughly the 1790s through the 1840s, brought camp meetings like Cane Ridge in Kentucky in 1801. Barton W. Stone helped lead Cane Ridge, which is one root of the Restoration Movement.", "refs": []}
   },
   {
     "id": "missionaries",
@@ -1621,7 +1665,8 @@ const PROMPTS = [
       {"name": "Goforth", "aliases": [], "reason": "Which Goforth? Jonathan or Rosalind?"},
       {"name": "Paul", "aliases": [], "reason": "Paul counts in spirit, but this prompt is about Protestant missionaries."},
       {"name": "Mother Teresa", "aliases": [], "reason": "Mother Teresa was Catholic."}
-    ]
+    ],
+    "learn": {"text": "The modern Protestant missions movement is often dated to William Carey's departure for India in 1793. Adoniram and Ann Judson were among the first American missionaries sent overseas, reaching Burma in 1813, and Hudson Taylor founded the China Inland Mission in 1865. In 1956, Jim Elliot, Nate Saint, Ed McCully, Pete Fleming, and Roger Youderian were killed in Ecuador while trying to reach the Waorani people.", "refs": []}
   },
   {
     "id": "early-heresies",
@@ -1663,7 +1708,8 @@ const PROMPTS = [
       {"name": "Calvinism", "aliases": [], "reason": "Calvinism is a Reformation-era theology, not an early heresy."},
       {"name": "Arminianism", "aliases": [], "reason": "Arminianism is from the 1600s, not the early church."},
       {"name": "Atheism", "aliases": [], "reason": "Not an early church heresy."}
-    ]
+    ],
+    "learn": {"text": "Many early heresies tried to explain how Jesus could be both God and man, or how God could be one and three. Church councils responded: Nicaea (325) rejected Arianism, and Chalcedon (451) affirmed that Christ is one person in two natures. Writers like Irenaeus were already opposing Gnosticism, which promised salvation through secret knowledge, in the second century.", "refs": ["1 John 4:1-3", "John 1:1-14"]}
   },
   {
     "id": "creeds-confessions",
@@ -1716,7 +1762,8 @@ const PROMPTS = [
       {"name": "Catechism", "aliases": [], "reason": "Which catechism?"},
       {"name": "Lord's Prayer", "aliases": [], "reason": "That's a prayer, not a creed."},
       {"name": "Ten Commandments", "aliases": [], "reason": "That's Scripture, not a creed."}
-    ]
+    ],
+    "learn": {"text": "Creeds are short summaries of core beliefs, and confessions are longer statements of a church's teaching. The Apostles' and Nicene Creeds are shared by most traditions, while Reformation churches wrote confessions like Augsburg (Lutheran, 1530) and Westminster (Presbyterian, 1646). The Restoration Movement's Declaration and Address (1809) argued that human creeds shouldn't be tests of fellowship.", "refs": []}
   },
   {
     "id": "seas-and-pools",
@@ -1749,7 +1796,8 @@ const PROMPTS = [
       {"name": "Jordan", "aliases": ["Jordan River"], "reason": "The Jordan is a river."},
       {"name": "Nile", "aliases": [], "reason": "The Nile is a river."},
       {"name": "Black Sea", "aliases": [], "reason": "The Black Sea isn't mentioned in the Bible."}
-    ]
+    ],
+    "learn": {"text": "Several bodies of water in the Bible have more than one name. The Sea of Galilee is also called the Sea of Tiberias, Gennesaret, and Kinnereth, and the Dead Sea is called the Salt Sea. Jerusalem's pools matter too: Jesus healed a man at the Pool of Bethesda, and sent a blind man to wash in the Pool of Siloam.", "refs": ["Numbers 34:3", "John 5:2-9", "John 9:7", "John 21:1"]}
   },
   {
     "id": "giants",
@@ -1777,7 +1825,8 @@ const PROMPTS = [
       {"name": "Samson", "aliases": [], "reason": "Samson was strong, but never called a giant."},
       {"name": "Saul", "aliases": [], "reason": "Saul was tall, but not a giant."},
       {"name": "Zacchaeus", "aliases": [], "reason": "Very much the opposite."}
-    ]
+    ],
+    "learn": {"text": "Several peoples in Scripture were remembered for their great size, including the Anakim, Rephaim, Emim, and Zamzummim. Og king of Bashan had an iron bed about 13 feet long. Goliath was one of several giants from Gath, and others were later killed by David's men.", "refs": ["Numbers 13:33", "Deuteronomy 2:10-11", "Deuteronomy 2:20-21", "Deuteronomy 3:11", "1 Samuel 17:4", "2 Samuel 21:15-22"]}
   },
   {
     "id": "psalm-writers",
@@ -1797,7 +1846,8 @@ const PROMPTS = [
       {"name": "Paul", "aliases": [], "reason": "Paul wrote letters, not psalms."},
       {"name": "Isaiah", "aliases": [], "reason": "Isaiah isn't credited with a psalm."},
       {"name": "Jonah", "aliases": [], "reason": "Jonah prays a psalm-like prayer, but it isn't in Psalms."}
-    ]
+    ],
+    "learn": {"text": "Psalm titles credit David with 73 psalms. Asaph and the sons of Korah, both families of temple musicians, are credited with twelve and eleven. Psalm 90 is credited to Moses, which would make it the oldest psalm, and Psalms 72 and 127 mention Solomon.", "refs": ["Psalm 90", "Psalm 73", "Psalm 42", "1 Chronicles 6:31-39"]}
   },
   {
     "id": "jobs-friends",
@@ -1812,7 +1862,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Satan", "aliases": [], "reason": "Satan accused Job, but wasn't his friend."},
       {"name": "Job's wife", "aliases": [], "reason": "She spoke to Job, but she's his wife."}
-    ]
+    ],
+    "learn": {"text": "Job's three friends, Eliphaz, Bildad, and Zophar, sat silently with him for seven days, then argued that his suffering must be punishment for sin. A younger man, Elihu, speaks later. At the end, God says the three friends hadn't spoken rightly about him, as Job had.", "refs": ["Job 2:11-13", "Job 32:1-5", "Job 42:7-9"]}
   },
   {
     "id": "high-priests",
@@ -1851,7 +1902,8 @@ const PROMPTS = [
       {"name": "Zechariah", "aliases": [], "reason": "Zechariah was a priest, but not the high priest."},
       {"name": "Ezra", "aliases": [], "reason": "Ezra was a priest and scribe, but not the high priest."},
       {"name": "Samuel", "aliases": [], "reason": "Samuel served at the tabernacle, but wasn't high priest."}
-    ]
+    ],
+    "learn": {"text": "Aaron was Israel's first high priest, and the office passed down through his descendants. Only the high priest entered the Most Holy Place, once a year on the Day of Atonement. By Jesus' time Rome appointed the high priests: Caiaphas held the office, while his father-in-law Annas still had great influence. Hebrews calls Jesus our great high priest.", "refs": ["Exodus 28:1", "Leviticus 16", "John 18:13", "Hebrews 4:14"]}
   },
   {
     "id": "hall-of-faith",
@@ -1881,7 +1933,8 @@ const PROMPTS = [
       {"name": "Elijah", "aliases": [], "reason": "Not named in Hebrews 11."},
       {"name": "Ruth", "aliases": [], "reason": "Not named in Hebrews 11."},
       {"name": "Esther", "aliases": [], "reason": "Not named in Hebrews 11."}
-    ]
+    ],
+    "learn": {"text": "Hebrews 11 names sixteen people who lived \"by faith,\" from Abel to Samuel. Then it describes others without naming them, like those who \"shut the mouths of lions.\" It ends by saying none of them received what was promised, \"since God had planned something better for us.\"", "refs": ["Hebrews 11", "Hebrews 12:1-2"]}
   },
   {
     "id": "seven-of-acts-6",
@@ -1900,7 +1953,8 @@ const PROMPTS = [
       {"name": "Barnabas", "aliases": [], "reason": "Barnabas wasn't one of the seven."},
       {"name": "Paul", "aliases": [], "reason": "Paul came later."},
       {"name": "Peter", "aliases": [], "reason": "Peter was one of the apostles who appointed them."}
-    ]
+    ],
+    "learn": {"text": "When Greek-speaking widows were being overlooked in the daily food distribution, the apostles had the church choose seven men \"full of the Spirit and wisdom\" to serve. Stephen became the first Christian martyr. Philip later preached in Samaria and baptized an Ethiopian official on the road to Gaza.", "refs": ["Acts 6:1-7", "Acts 7:54-60", "Acts 8:5-40"]}
   },
   {
     "id": "twelve-spies",
@@ -1924,7 +1978,8 @@ const PROMPTS = [
       {"name": "Rahab", "aliases": [], "reason": "Rahab hid the two spies Joshua sent later."},
       {"name": "Moses", "aliases": [], "reason": "Moses sent them."},
       {"name": "Aaron", "aliases": [], "reason": "Aaron didn't go."}
-    ]
+    ],
+    "learn": {"text": "Moses sent one leader from each tribe to scout out Canaan. Ten came back with a fearful report, and only Joshua and Caleb urged Israel to trust God. Because of that, the people wandered forty years, and only Joshua and Caleb from that adult generation entered the land.", "refs": ["Numbers 13:1-16", "Numbers 14:6-9", "Numbers 14:30"]}
   },
   {
     "id": "foreign-kings",
@@ -1994,7 +2049,8 @@ const PROMPTS = [
       {"name": "Queen of Sheba", "aliases": [], "reason": "She was a queen, and she's never named."},
       {"name": "Jezebel", "aliases": [], "reason": "Jezebel was a queen of Israel, by marriage."},
       {"name": "Goliath", "aliases": [], "reason": "Goliath was a warrior, not a king."}
-    ]
+    ],
+    "learn": {"text": "Foreign kings shape Israel's story: Pharaohs in Egypt, Sennacherib of Assyria, Nebuchadnezzar of Babylon, and Cyrus of Persia, whom Isaiah calls God's \"anointed\" for sending the exiles home. Genesis 14 opens with a war of four kings against five, which supplies rare names like Amraphel, Arioch, and Tidal.", "refs": ["Genesis 14:1-2", "2 Kings 18-19", "Isaiah 45:1", "Ezra 1:1-4"]}
   },
   {
     "id": "cities-of-refuge",
@@ -2013,7 +2069,8 @@ const PROMPTS = [
       {"name": "Bethlehem", "aliases": [], "reason": "Bethlehem wasn't one of the six."},
       {"name": "Jericho", "aliases": [], "reason": "Jericho wasn't one of the six."},
       {"name": "Shiloh", "aliases": [], "reason": "Shiloh held the tabernacle, but wasn't a city of refuge."}
-    ]
+    ],
+    "learn": {"text": "God commanded six cities of refuge, where someone who killed a person by accident could flee from an avenger. Three were west of the Jordan (Kedesh, Shechem, and Hebron) and three east (Bezer, Ramoth-gilead, and Golan). The person stayed there until the high priest died.", "refs": ["Numbers 35:9-28", "Joshua 20"]}
   },
   {
     "id": "ot-women",
@@ -2093,7 +2150,8 @@ const PROMPTS = [
       {"name": "Mary", "aliases": [], "reason": "Mary is in the New Testament."},
       {"name": "Queen of Sheba", "aliases": [], "reason": "She's never named."},
       {"name": "Witch of Endor", "aliases": ["Medium of Endor"], "reason": "She's never named."}
-    ]
+    ],
+    "learn": {"text": "Beyond Genesis, the Old Testament names many women with remarkable stories. Shiphrah and Puah were midwives who defied Pharaoh, Jael killed Sisera, Hannah prayed for Samuel, and Abigail kept David from bloodshed. Kings and Chronicles often name each king's mother, which is where rare names like Jedidah, Josiah's mother, come from.", "refs": ["Exodus 1:15-21", "Judges 4:17-22", "1 Samuel 1", "1 Samuel 25", "2 Kings 22:1"]}
   },
   {
     "id": "sayings-from-cross",
@@ -2111,7 +2169,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Not my will but yours", "aliases": ["Not my will"], "reason": "That was in Gethsemane, the night before."},
       {"name": "Why do you persecute me", "aliases": [], "reason": "That was to Saul on the Damascus road."}
-    ]
+    ],
+    "learn": {"text": "The seven sayings from the cross come from all four Gospels together; no single Gospel has all seven. Matthew and Mark record only one, \"My God, my God, why have you forsaken me?\", which quotes Psalm 22. \"It is finished\" translates a single Greek word, tetelestai.", "refs": ["Matthew 27:46", "Luke 23:34", "Luke 23:43", "Luke 23:46", "John 19:26-30", "Psalm 22:1"]}
   },
   {
     "id": "beatitudes",
@@ -2131,7 +2190,8 @@ const PROMPTS = [
     "reject": [
       {"name": "Blessed are the cheesemakers", "aliases": [], "reason": "That's Monty Python."},
       {"name": "Blessed are the rich", "aliases": [], "reason": "That's not one of them. Luke 6 even has a woe for the rich."}
-    ]
+    ],
+    "learn": {"text": "The Beatitudes open the Sermon on the Mount. \"Blessed\" describes people who are truly well off in God's eyes, often the opposite of what the world expects. Luke has a shorter version with four blessings followed by four woes.", "refs": ["Matthew 5:3-12", "Luke 6:20-26"]}
   },
   {
     "id": "armor-of-god",
@@ -2150,7 +2210,8 @@ const PROMPTS = [
       {"name": "Spear", "aliases": [], "reason": "There's no spear in Ephesians 6."},
       {"name": "Cloak", "aliases": [], "reason": "There's no cloak in Ephesians 6."},
       {"name": "Gauntlets", "aliases": [], "reason": "There are no gauntlets in Ephesians 6."}
-    ]
+    ],
+    "learn": {"text": "Paul describes the armor of God while writing as a prisoner, likely guarded by Roman soldiers. Most of the pieces are defensive; the sword of the Spirit, \"which is the word of God,\" is the only weapon. Right after the list, Paul calls believers to pray on all occasions.", "refs": ["Ephesians 6:10-18", "Isaiah 59:17"]}
   },
   {
     "id": "feasts-of-israel",
@@ -2177,7 +2238,8 @@ const PROMPTS = [
       {"name": "Christmas", "aliases": [], "reason": "Christmas is a Christian holiday, not one of Israel's feasts."},
       {"name": "Easter", "aliases": [], "reason": "Easter is a Christian holiday, not one of Israel's feasts."},
       {"name": "Lent", "aliases": [], "reason": "Lent is a Christian season, not one of Israel's feasts."}
-    ]
+    ],
+    "learn": {"text": "Leviticus 23 lays out Israel's appointed feasts: Passover, Unleavened Bread, Firstfruits, Weeks (Pentecost), Trumpets, the Day of Atonement, and Tabernacles. Purim was added in Esther's time, and the Feast of Dedication (Hanukkah) remembers the temple's rededication in 164 BC. Jesus was at the temple during Dedication in John 10.", "refs": ["Leviticus 23", "Esther 9:20-32", "John 10:22-23"]}
   },
   {
     "id": "tabernacle",
@@ -2225,7 +2287,8 @@ const PROMPTS = [
       {"name": "Bronze Serpent", "aliases": ["Nehushtan"], "reason": "It was made in the wilderness, but it wasn't part of the tabernacle."},
       {"name": "Baptismal font", "aliases": [], "reason": "That's from church buildings, not the tabernacle."},
       {"name": "Pews", "aliases": [], "reason": "No pews in the tabernacle."}
-    ]
+    ],
+    "learn": {"text": "The tabernacle was a portable tent sanctuary built at Sinai, so God could dwell among his people as they traveled. It had a courtyard, the Holy Place, and the Most Holy Place, where the ark of the covenant sat beneath the mercy seat. Hebrews reads its layout as a picture of Christ's work.", "refs": ["Exodus 25-31", "Exodus 35-40", "Hebrews 9:1-14"]}
   },
   {
     "id": "luther-hymns",
@@ -2262,7 +2325,8 @@ const PROMPTS = [
       {"name": "Amazing Grace", "aliases": [], "reason": "That's John Newton."},
       {"name": "Holy, Holy, Holy", "aliases": ["Holy Holy Holy"], "reason": "That's Reginald Heber."},
       {"name": "Silent Night", "aliases": [], "reason": "That's Joseph Mohr and Franz Gruber."}
-    ]
+    ],
+    "learn": {"text": "Martin Luther wrote about three dozen hymns and helped make congregational singing in the people's own language a mark of Protestant worship. \"A Mighty Fortress Is Our God\" is based on Psalm 46. \"Away in a Manger\" was long credited to Luther, but it first appeared in America in the 1880s.", "refs": ["Psalm 46"]}
   },
   {
     "id": "pilgrims-progress",
@@ -2335,7 +2399,8 @@ const PROMPTS = [
       {"name": "Aslan", "aliases": [], "reason": "That's Narnia."},
       {"name": "Bunyan", "aliases": ["John Bunyan"], "reason": "That's the author."},
       {"name": "Pilgrim", "aliases": [], "reason": "The pilgrim's name is Christian."}
-    ]
+    ],
+    "learn": {"text": "John Bunyan began The Pilgrim's Progress while in prison for preaching without a license, and Part 1 was published in 1678. It follows Christian from the City of Destruction to the Celestial City. Part 2 (1684) follows his wife Christiana and their children, guided by Mr. Great-heart.", "refs": []}
   },
   {
     "id": "bonhoeffer-books",
@@ -2365,7 +2430,8 @@ const PROMPTS = [
       {"name": "Bonhoeffer: Pastor, Martyr, Prophet, Spy", "aliases": ["Bonhoeffer Pastor Martyr Prophet Spy"], "reason": "That's Eric Metaxas's biography of Bonhoeffer."},
       {"name": "Mere Christianity", "aliases": [], "reason": "That's C.S. Lewis."},
       {"name": "The Hiding Place", "aliases": [], "reason": "That's Corrie ten Boom."}
-    ]
+    ],
+    "learn": {"text": "Dietrich Bonhoeffer was a German pastor and theologian who opposed the Nazi regime. He led an underground seminary, the experience behind Life Together, and wrote The Cost of Discipleship in 1937. He was executed in April 1945, weeks before the war in Europe ended, and Letters and Papers from Prison was published after his death.", "refs": []}
   },
   {
     "id": "end-times-views",
@@ -2397,7 +2463,8 @@ const PROMPTS = [
       {"name": "Rapture", "aliases": [], "reason": "Which rapture view? Pre-, mid-, or post-tribulation?"},
       {"name": "Calvinism", "aliases": [], "reason": "Calvinism is about salvation, not the end times."},
       {"name": "Millennialism", "aliases": ["Millennial"], "reason": "Which one? Pre-, post-, or amillennial?"}
-    ]
+    ],
+    "learn": {"text": "Christians agree that Christ will return but differ on the details. Views of the thousand years in Revelation 20 include premillennial (Christ returns before it), postmillennial (after it), and amillennial (the thousand years is the present church age). Rapture timing, before, during, or after the tribulation, is mostly debated among premillennialists.", "refs": ["Revelation 20:1-6", "1 Thessalonians 4:16-17", "Matthew 24:36"]}
   },
   {
     "id": "covenants",
@@ -2425,7 +2492,8 @@ const PROMPTS = [
     ],
     "reject": [
       {"name": "Ark of the Covenant", "aliases": [], "reason": "That's an object, not a covenant."}
-    ]
+    ],
+    "learn": {"text": "A covenant is a binding agreement, and God's covenants mark the storyline of Scripture: with Noah after the flood, with Abraham, with Israel at Sinai, and with David for an everlasting throne. Jeremiah promised a new covenant, and Jesus announced it at the Last Supper. Terms like \"covenant of works\" and \"covenant of grace\" are theologians' labels, not Bible phrases.", "refs": ["Genesis 9:8-17", "Genesis 15", "Exodus 24", "2 Samuel 7", "Jeremiah 31:31-34", "Luke 22:20"]}
   },
   {
     "id": "towns-jesus-visited",
@@ -2461,7 +2529,8 @@ const PROMPTS = [
       {"name": "Gethsemane", "aliases": [], "reason": "Gethsemane was a garden. Try a town."},
       {"name": "Rome", "aliases": [], "reason": "Jesus never went to Rome."},
       {"name": "Decapolis", "aliases": [], "reason": "The Decapolis is a region of ten cities. Try one town."}
-    ]
+    ],
+    "learn": {"text": "Most of Jesus' ministry happened in Galilee, with Capernaum as his home base. His hometown, Nazareth, rejected him. He traveled north to the region of Tyre and Sidon and to Caesarea Philippi, and south to Jerusalem, often staying with friends in Bethany. After the resurrection, he walked with two disciples to Emmaus.", "refs": ["Matthew 4:13", "Luke 4:16-30", "Mark 7:24-31", "Matthew 16:13", "Luke 24:13-35"]}
   },
   {
     "id": "adam-to-noah",
@@ -2486,7 +2555,8 @@ const PROMPTS = [
       {"name": "Ham", "aliases": [], "reason": "Noah's sons come after the line from Adam to Noah."},
       {"name": "Japheth", "aliases": [], "reason": "Noah's sons come after the line from Adam to Noah."},
       {"name": "Eve", "aliases": [], "reason": "Genesis 5 lists the fathers in the line."}
-    ]
+    ],
+    "learn": {"text": "Genesis 5 traces ten generations from Adam to Noah, with remarkably long lifespans. Methuselah lived 969 years, the longest in the Bible. Enoch breaks the chapter's refrain of \"and he died\": he \"walked faithfully with God; then he was no more, because God took him away.\"", "refs": ["Genesis 5", "Hebrews 11:5"]}
   },
   {
     "id": "wisdom-books",
@@ -2503,7 +2573,8 @@ const PROMPTS = [
       {"name": "Lamentations", "aliases": [], "reason": "Lamentations is poetry, but it's grouped with the prophets."},
       {"name": "Ruth", "aliases": [], "reason": "Ruth is grouped with the history books."},
       {"name": "James", "aliases": [], "reason": "James is a New Testament letter, though it's full of wisdom."}
-    ]
+    ],
+    "learn": {"text": "English Bibles group five books as poetry and wisdom: Job, Psalms, Proverbs, Ecclesiastes, and Song of Solomon. Hebrew poetry rhymes ideas rather than sounds. This is called parallelism: a second line restates, contrasts, or builds on the first.", "refs": ["Proverbs 1:7", "Psalm 19:1"]}
   },
   {
     "id": "dreamers",
@@ -2533,7 +2604,8 @@ const PROMPTS = [
       {"name": "Joseph", "aliases": [], "reason": "Which Joseph? Jacob's son or Mary's husband?"},
       {"name": "Peter", "aliases": [], "reason": "Peter's rooftop vision came in a trance, not a dream."},
       {"name": "Martin Luther King", "aliases": ["MLK"], "reason": "Not in the Bible."}
-    ]
+    ],
+    "learn": {"text": "God often spoke through dreams in Scripture. Joseph had dreams of his own and interpreted them for Pharaoh's cupbearer, baker, and Pharaoh himself, and Daniel interpreted Nebuchadnezzar's dreams. In Matthew, Mary's husband Joseph receives four dreams guiding him to protect Jesus, and Pilate's wife warns her husband after a dream.", "refs": ["Genesis 28:12", "Genesis 37:5-11", "Genesis 40-41", "Daniel 2", "Matthew 1:20", "Matthew 2:13-22", "Matthew 27:19"]}
   },
   {
     "id": "nt-not-paul",
@@ -2570,7 +2642,8 @@ const PROMPTS = [
       {"name": "Titus", "aliases": [], "reason": "Paul wrote Titus."},
       {"name": "Philemon", "aliases": [], "reason": "Paul wrote Philemon."},
       {"name": "Peter", "aliases": [], "reason": "Which one? Add a 1 or 2."}
-    ]
+    ],
+    "learn": {"text": "Thirteen of the New Testament's 27 books name Paul as author. Luke wrote both his Gospel and Acts, which together make up more of the New Testament by word count than Paul's letters. James and Jude are traditionally identified as brothers of Jesus, and Hebrews doesn't name its author.", "refs": ["Luke 1:1-4", "Acts 1:1-2"]}
   },
   {
     "id": "signs-in-john",
@@ -2590,7 +2663,8 @@ const PROMPTS = [
       {"name": "Feeding the 4000", "aliases": [], "reason": "That's in Matthew and Mark, not John."},
       {"name": "Calming the Storm", "aliases": [], "reason": "That's in Matthew, Mark, and Luke, not John."},
       {"name": "Transfiguration", "aliases": [], "reason": "The Transfiguration isn't in John."}
-    ]
+    ],
+    "learn": {"text": "John's Gospel is built around seven signs that reveal Jesus' glory, starting with water into wine at Cana, which John calls \"the first of the signs.\" John says he wrote them down so that readers \"may believe that Jesus is the Messiah.\" Some count the catch of 153 fish in John 21 as an eighth.", "refs": ["John 2:11", "John 20:30-31", "John 21:1-14"]}
   },
   {
     "id": "bible-translations",
@@ -2657,6 +2731,1055 @@ const PROMPTS = [
       {"name": "Vulgate", "aliases": [], "reason": "The Vulgate is in Latin."},
       {"name": "Septuagint", "aliases": ["LXX"], "reason": "The Septuagint is in Greek."},
       {"name": "New World Translation", "aliases": ["NWT"], "reason": "That's the Jehovah's Witnesses' translation. This prompt sticks to Bibles used in Protestant and Catholic churches."}
-    ]
+    ],
+    "learn": {"text": "The King James Version (1611) shaped the English language for centuries. Modern translations fall along a spectrum: word-for-word (like the NASB and ESV), thought-for-thought (like the NIV and NLT), and paraphrase (like The Message). William Tyndale's earlier translation was so foundational that much of the KJV New Testament follows his wording.", "refs": []}
+  },
+  {
+    "id": "tribes-with-land",
+    "category": "Bible: People",
+    "text": "Name a tribe of Israel that received a land allotment",
+    "answers": [
+      {"name": "Judah", "tier": "flock", "aliases": []},
+      {"name": "Benjamin", "tier": "flock", "aliases": []},
+      {"name": "Ephraim", "tier": "fold", "aliases": []},
+      {"name": "Manasseh", "tier": "fold", "aliases": ["Half-tribe of Manasseh"]},
+      {"name": "Dan", "tier": "fold", "aliases": []},
+      {"name": "Reuben", "tier": "field", "aliases": []},
+      {"name": "Simeon", "tier": "field", "aliases": []},
+      {"name": "Gad", "tier": "field", "aliases": []},
+      {"name": "Asher", "tier": "field", "aliases": []},
+      {"name": "Naphtali", "tier": "hills", "aliases": []},
+      {"name": "Issachar", "tier": "hills", "aliases": []},
+      {"name": "Zebulun", "tier": "hills", "aliases": ["Zebulon"]}
+    ],
+    "reject": [
+      {"name": "Levi", "aliases": [], "reason": "Levi received cities to live in, not a land allotment."},
+      {"name": "Joseph", "aliases": [], "reason": "Joseph's share went to his sons, Ephraim and Manasseh."}
+    ],
+    "learn": {"text": "Joshua divided Canaan among the tribes by lot. The Levites received no territory, because \"the LORD is their inheritance,\" but they got 48 towns spread through the land. Joseph's descendants received two shares, through Ephraim and Manasseh, which keeps the total at twelve.", "refs": ["Joshua 13:33", "Joshua 13-19", "Joshua 21:41"]}
+  },
+  {
+    "id": "noahs-grandsons",
+    "category": "Bible: People",
+    "text": "Name a grandson of Noah (Genesis 10)",
+    "answers": [
+      {"name": "Canaan", "tier": "fold", "aliases": []},
+      {"name": "Cush", "tier": "fold", "aliases": []},
+      {"name": "Mizraim", "tier": "field", "aliases": []},
+      {"name": "Magog", "tier": "field", "aliases": []},
+      {"name": "Elam", "tier": "field", "aliases": []},
+      {"name": "Aram", "tier": "field", "aliases": []},
+      {"name": "Asshur", "tier": "field", "aliases": []},
+      {"name": "Gomer", "tier": "hills", "aliases": []},
+      {"name": "Javan", "tier": "hills", "aliases": []},
+      {"name": "Put", "tier": "hills", "aliases": ["Phut"]},
+      {"name": "Arphaxad", "tier": "hills", "aliases": ["Arpachshad"]},
+      {"name": "Madai", "tier": "wilderness", "aliases": []},
+      {"name": "Tubal", "tier": "wilderness", "aliases": []},
+      {"name": "Meshech", "tier": "wilderness", "aliases": []},
+      {"name": "Tiras", "tier": "wilderness", "aliases": []},
+      {"name": "Lud", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Shem", "aliases": [], "reason": "Shem is Noah's son."},
+      {"name": "Ham", "aliases": [], "reason": "Ham is Noah's son."},
+      {"name": "Japheth", "aliases": [], "reason": "Japheth is Noah's son."},
+      {"name": "Nimrod", "aliases": [], "reason": "Nimrod is a great-grandson (Cush's son)."},
+      {"name": "Abraham", "aliases": [], "reason": "Abraham came many generations later."}
+    ],
+    "learn": {"text": "Genesis 10, the Table of Nations, traces peoples back to Noah's three sons. Japheth's line includes Gomer, Magog, and Javan; Ham's includes Cush, Mizraim (Egypt), Put, and Canaan; and Shem's includes Elam, Asshur, Arphaxad, Lud, and Aram. Abraham descends from Shem through Arphaxad.", "refs": ["Genesis 10", "Genesis 11:10-26"]}
+  },
+  {
+    "id": "davids-mighty-men",
+    "category": "Bible: People",
+    "text": "Name one of David's mighty men (2 Samuel 23)",
+    "answers": [
+      {"name": "Uriah the Hittite", "tier": "flock", "aliases": ["Uriah"]},
+      {"name": "Abishai", "tier": "fold", "aliases": []},
+      {"name": "Benaiah", "tier": "fold", "aliases": ["Benaiah son of Jehoiada"]},
+      {"name": "Asahel", "tier": "fold", "aliases": []},
+      {"name": "Josheb-Basshebeth", "tier": "field", "aliases": ["Jashobeam", "Adino", "Adino the Eznite"]},
+      {"name": "Eleazar son of Dodo", "tier": "field", "aliases": ["Eleazar", "Eleazar son of Dodai"]},
+      {"name": "Shammah", "tier": "field", "aliases": ["Shammah son of Agee", "Shammah the Harodite"]},
+      {"name": "Elhanan", "tier": "hills", "aliases": ["Elhanan son of Dodo"]},
+      {"name": "Eliam", "tier": "hills", "aliases": ["Eliam son of Ahithophel"]},
+      {"name": "Ittai", "tier": "hills", "aliases": ["Ittai son of Ribai"]},
+      {"name": "Zelek", "tier": "hills", "aliases": ["Zelek the Ammonite"]},
+      {"name": "Ira", "tier": "hills", "aliases": ["Ira son of Ikkesh", "Ira the Ithrite"]},
+      {"name": "Igal", "tier": "hills", "aliases": ["Igal son of Nathan"]},
+      {"name": "Helez", "tier": "wilderness", "aliases": []},
+      {"name": "Abiezer", "tier": "wilderness", "aliases": []},
+      {"name": "Mebunnai", "tier": "wilderness", "aliases": ["Sibbecai", "Sibbechai"]},
+      {"name": "Zalmon", "tier": "wilderness", "aliases": ["Ilai"]},
+      {"name": "Maharai", "tier": "wilderness", "aliases": []},
+      {"name": "Heleb", "tier": "wilderness", "aliases": ["Heled"]},
+      {"name": "Hiddai", "tier": "wilderness", "aliases": ["Hurai"]},
+      {"name": "Abi-albon", "tier": "wilderness", "aliases": ["Abiel"]},
+      {"name": "Azmaveth", "tier": "wilderness", "aliases": []},
+      {"name": "Eliahba", "tier": "wilderness", "aliases": []},
+      {"name": "Jonathan son of Shammah", "tier": "wilderness", "aliases": ["Jonathan son of Shagee"]},
+      {"name": "Ahiam", "tier": "wilderness", "aliases": []},
+      {"name": "Eliphelet son of Ahasbai", "tier": "wilderness", "aliases": ["Eliphelet", "Eliphal"]},
+      {"name": "Hezro", "tier": "wilderness", "aliases": ["Hezrai"]},
+      {"name": "Paarai", "tier": "wilderness", "aliases": ["Naarai"]},
+      {"name": "Bani", "tier": "wilderness", "aliases": []},
+      {"name": "Naharai", "tier": "wilderness", "aliases": []},
+      {"name": "Gareb", "tier": "wilderness", "aliases": []},
+      {"name": "Elika", "tier": "wilderness", "aliases": []},
+      {"name": "Benaiah the Pirathonite", "tier": "one", "aliases": []},
+      {"name": "Sons of Jashen", "tier": "one", "aliases": ["Jashen"]}
+    ],
+    "reject": [
+      {"name": "Joab", "aliases": [], "reason": "Joab commanded David's army, but he isn't in the list of the Thirty."},
+      {"name": "Goliath", "aliases": [], "reason": "Goliath fought against David."},
+      {"name": "Jonathan", "aliases": [], "reason": "Which Jonathan? Saul's son wasn't one of the mighty men."}
+    ],
+    "learn": {"text": "2 Samuel 23 lists David's elite warriors: \"the Three,\" led by Josheb-Basshebeth, who killed 800 men in one battle, and then \"the Thirty.\" Three of them broke through Philistine lines to bring David water from Bethlehem's well, and he poured it out as an offering. The list ends with Uriah the Hittite, Bathsheba's husband.", "refs": ["2 Samuel 23:8-39", "1 Chronicles 11:10-47"]}
+  },
+  {
+    "id": "acts-healings",
+    "category": "Bible: People",
+    "text": "Name someone healed, raised, or freed from a spirit in Acts",
+    "answers": [
+      {"name": "Lame man at the Beautiful Gate", "tier": "flock", "aliases": ["Lame man at the temple", "Beggar at the Beautiful Gate", "Lame beggar"]},
+      {"name": "Tabitha", "tier": "fold", "aliases": ["Dorcas"]},
+      {"name": "Eutychus", "tier": "fold", "aliases": []},
+      {"name": "Saul", "tier": "field", "aliases": ["Paul", "Saul's blindness", "Paul's eyes", "Apostle Paul"]},
+      {"name": "Aeneas", "tier": "hills", "aliases": []},
+      {"name": "Lame man at Lystra", "tier": "hills", "aliases": ["Crippled man at Lystra", "Man lame from birth at Lystra"]},
+      {"name": "Slave girl at Philippi", "tier": "hills", "aliases": ["Slave girl", "Fortune-telling girl", "Possessed slave girl"]},
+      {"name": "Publius's father", "tier": "wilderness", "aliases": ["Father of Publius"]},
+      {"name": "Sick on Malta", "tier": "wilderness", "aliases": ["Islanders on Malta"]}
+    ],
+    "reject": [
+      {"name": "Ananias", "aliases": [], "reason": "Ananias was struck dead, not healed."},
+      {"name": "Peter", "aliases": [], "reason": "Peter was freed from prison, not healed."},
+      {"name": "Lazarus", "aliases": [], "reason": "Lazarus was raised in John's Gospel, not Acts."}
+    ],
+    "learn": {"text": "Acts shows the risen Jesus continuing his work through the apostles. Peter heals a man lame from birth at the temple's Beautiful Gate, heals Aeneas, and raises Tabitha. Paul heals a lame man at Lystra, frees a slave girl from a spirit at Philippi, and raises Eutychus, who fell from a window during Paul's long sermon.", "refs": ["Acts 3:1-10", "Acts 9:17-18", "Acts 9:32-42", "Acts 14:8-10", "Acts 16:16-18", "Acts 20:7-12", "Acts 28:7-9"]}
+  },
+  {
+    "id": "davids-wives",
+    "category": "Bible: People",
+    "text": "Name one of David's wives",
+    "answers": [
+      {"name": "Bathsheba", "tier": "flock", "aliases": []},
+      {"name": "Michal", "tier": "fold", "aliases": []},
+      {"name": "Abigail", "tier": "fold", "aliases": []},
+      {"name": "Ahinoam", "tier": "field", "aliases": []},
+      {"name": "Maacah", "tier": "hills", "aliases": ["Maachah"]},
+      {"name": "Haggith", "tier": "wilderness", "aliases": []},
+      {"name": "Abital", "tier": "wilderness", "aliases": []},
+      {"name": "Eglah", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Abishag", "aliases": [], "reason": "Abishag cared for David in old age, but she isn't counted as his wife."},
+      {"name": "Merab", "aliases": [], "reason": "Merab was promised to David, then given to someone else."},
+      {"name": "Tamar", "aliases": [], "reason": "Tamar was David's daughter."}
+    ],
+    "learn": {"text": "David had at least eight named wives. Michal was King Saul's daughter, Abigail was the widow of Nabal, and Bathsheba became the mother of Solomon. During his seven years as king in Hebron, six sons were born to him by six different wives.", "refs": ["1 Samuel 18:27", "1 Samuel 25:39-42", "2 Samuel 3:2-5", "2 Samuel 11-12"]}
+  },
+  {
+    "id": "apocrypha",
+    "category": "Bible: Books",
+    "text": "Name a book of the Apocrypha (not in Protestant Bibles)",
+    "answers": [
+      {"name": "Tobit", "tier": "flock", "aliases": []},
+      {"name": "Judith", "tier": "flock", "aliases": []},
+      {"name": "1 Maccabees", "tier": "fold", "aliases": []},
+      {"name": "2 Maccabees", "tier": "fold", "aliases": []},
+      {"name": "Wisdom of Solomon", "tier": "field", "aliases": ["Wisdom"]},
+      {"name": "Sirach", "tier": "field", "aliases": ["Ecclesiasticus", "Ben Sira", "Wisdom of Sirach"]},
+      {"name": "Baruch", "tier": "field", "aliases": []},
+      {"name": "Susanna", "tier": "hills", "aliases": []},
+      {"name": "Bel and the Dragon", "tier": "hills", "aliases": []},
+      {"name": "1 Esdras", "tier": "hills", "aliases": []},
+      {"name": "2 Esdras", "tier": "hills", "aliases": []},
+      {"name": "Prayer of Manasseh", "tier": "hills", "aliases": ["Prayer of Manasses"]},
+      {"name": "Letter of Jeremiah", "tier": "wilderness", "aliases": ["Epistle of Jeremiah", "Epistle of Jeremy"]},
+      {"name": "Additions to Esther", "tier": "wilderness", "aliases": ["Rest of Esther"]},
+      {"name": "Prayer of Azariah", "tier": "wilderness", "aliases": ["Song of the Three Young Men", "Song of the Three Holy Children", "Song of the Three Jews"]},
+      {"name": "3 Maccabees", "tier": "wilderness", "aliases": []},
+      {"name": "4 Maccabees", "tier": "wilderness", "aliases": []},
+      {"name": "Psalm 151", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Maccabees", "aliases": [], "reason": "Which one? Add a number."},
+      {"name": "Esdras", "aliases": [], "reason": "Which one? Add a 1 or 2."},
+      {"name": "Enoch", "aliases": ["Book of Enoch"], "reason": "Enoch isn't in the Apocrypha. It's in the Ethiopian Bible."},
+      {"name": "Gospel of Thomas", "aliases": [], "reason": "That's a gnostic text, not part of the Apocrypha."}
+    ],
+    "learn": {"text": "The Apocrypha are Jewish writings from roughly the last few centuries before Christ that appear in Catholic and Orthodox Bibles but not Protestant ones. Luther placed them between the Testaments as useful reading but not Scripture, and the 1611 King James Version originally included them the same way. 1 Maccabees tells the story behind Hanukkah.", "refs": []}
+  },
+  {
+    "id": "lost-books",
+    "category": "Bible: Books",
+    "text": "Name a lost book that the Bible mentions",
+    "answers": [
+      {"name": "Book of Jashar", "tier": "flock", "aliases": ["Jashar", "Book of Jasher", "Jasher"]},
+      {"name": "Book of the Wars of the Lord", "tier": "fold", "aliases": ["Wars of the Lord"]},
+      {"name": "Chronicles of the Kings of Israel", "tier": "field", "aliases": ["Book of the Chronicles of the Kings of Israel"]},
+      {"name": "Chronicles of the Kings of Judah", "tier": "field", "aliases": ["Book of the Chronicles of the Kings of Judah"]},
+      {"name": "Acts of Solomon", "tier": "hills", "aliases": ["Book of the Acts of Solomon"]},
+      {"name": "Records of Nathan the prophet", "tier": "hills", "aliases": ["Book of Nathan"]},
+      {"name": "Records of Gad the seer", "tier": "hills", "aliases": ["Book of Gad"]},
+      {"name": "Records of Samuel the seer", "tier": "hills", "aliases": ["Book of Samuel the seer"]},
+      {"name": "Letter to the Laodiceans", "tier": "hills", "aliases": ["Epistle to the Laodiceans", "Laodiceans"]},
+      {"name": "Earlier letter to the Corinthians", "tier": "hills", "aliases": ["Previous letter to the Corinthians", "Lost letter to the Corinthians"]},
+      {"name": "Visions of Iddo the seer", "tier": "wilderness", "aliases": ["Iddo"]},
+      {"name": "Records of Shemaiah the prophet", "tier": "wilderness", "aliases": ["Shemaiah"]},
+      {"name": "Annals of Jehu son of Hanani", "tier": "wilderness", "aliases": ["Jehu son of Hanani"]},
+      {"name": "Prophecy of Ahijah the Shilonite", "tier": "wilderness", "aliases": ["Ahijah"]},
+      {"name": "Annals of King David", "tier": "wilderness", "aliases": ["Chronicles of King David"]},
+      {"name": "Book of the Kings of Israel and Judah", "tier": "wilderness", "aliases": []},
+      {"name": "Midrash of the prophet Iddo", "tier": "wilderness", "aliases": ["Midrash of Iddo"]},
+      {"name": "Laments for Josiah", "tier": "wilderness", "aliases": ["Laments"]},
+      {"name": "Records of the seers", "tier": "wilderness", "aliases": ["Sayings of the Seers", "Hozai"]},
+      {"name": "Annals of the Kings of Media and Persia", "tier": "wilderness", "aliases": ["Book of the Chronicles of the Kings of Media and Persia"]},
+      {"name": "Acts of Uzziah by Isaiah", "tier": "one", "aliases": ["Isaiah's account of Uzziah"]},
+      {"name": "Rights of the kingship", "tier": "one", "aliases": ["Manner of the kingdom"]},
+      {"name": "Book of Remembrance", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Book of Mormon", "aliases": [], "reason": "Not mentioned in the Bible."},
+      {"name": "Gospel of Judas", "aliases": [], "reason": "Not mentioned in the Bible."},
+      {"name": "Tobit", "aliases": [], "reason": "Tobit survives. It's in the Apocrypha."},
+      {"name": "Book of Enoch", "aliases": ["Enoch"], "reason": "Jude quotes Enoch, but the book isn't lost. It survives in the Ethiopian Bible."}
+    ],
+    "learn": {"text": "The Old Testament cites earlier sources that no longer survive, like the Book of Jashar, which records the sun standing still and David's lament for Saul. Chronicles points to records kept by prophets like Nathan, Gad, and Iddo. Paul mentions a letter to Laodicea, and 1 Corinthians refers to an earlier letter he'd sent them.", "refs": ["Joshua 10:13", "2 Samuel 1:18", "Numbers 21:14", "1 Chronicles 29:29", "Colossians 4:16", "1 Corinthians 5:9"]}
+  },
+  {
+    "id": "abraham-places",
+    "category": "Bible: Places",
+    "text": "Name a place Abraham lived in or traveled to",
+    "answers": [
+      {"name": "Ur", "tier": "flock", "aliases": ["Ur of the Chaldeans"]},
+      {"name": "Canaan", "tier": "flock", "aliases": []},
+      {"name": "Egypt", "tier": "flock", "aliases": []},
+      {"name": "Haran", "tier": "fold", "aliases": []},
+      {"name": "Hebron", "tier": "fold", "aliases": ["Mamre", "Oaks of Mamre"]},
+      {"name": "Moriah", "tier": "fold", "aliases": ["Mount Moriah"]},
+      {"name": "Bethel", "tier": "field", "aliases": []},
+      {"name": "Beersheba", "tier": "field", "aliases": []},
+      {"name": "Shechem", "tier": "field", "aliases": ["Oak of Moreh"]},
+      {"name": "Gerar", "tier": "field", "aliases": []},
+      {"name": "Ai", "tier": "hills", "aliases": []},
+      {"name": "Negev", "tier": "hills", "aliases": ["Negeb"]},
+      {"name": "Salem", "tier": "hills", "aliases": ["Jerusalem"]},
+      {"name": "Dan", "tier": "hills", "aliases": []},
+      {"name": "Hobah", "tier": "wilderness", "aliases": []},
+      {"name": "Valley of Shaveh", "tier": "wilderness", "aliases": ["King's Valley"]},
+      {"name": "Cave of Machpelah", "tier": "wilderness", "aliases": ["Machpelah"]},
+      {"name": "Kadesh", "tier": "wilderness", "aliases": []},
+      {"name": "Shur", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Sodom", "aliases": [], "reason": "Lot lived in Sodom. Abraham watched it burn from a distance."},
+      {"name": "Nineveh", "aliases": [], "reason": "Abraham never went to Nineveh."},
+      {"name": "Babylon", "aliases": [], "reason": "Abraham never went to Babylon."}
+    ],
+    "learn": {"text": "God called Abram out of Ur of the Chaldeans, and he traveled with his family to Haran, then into Canaan. He camped at Shechem, Bethel, and Hebron, went down to Egypt during a famine, and dug a well at Beersheba. He bought the cave of Machpelah at Hebron to bury Sarah, and he was buried there too.", "refs": ["Genesis 11:31-12:10", "Genesis 13:18", "Genesis 21:31-33", "Genesis 23", "Genesis 25:9"]}
+  },
+  {
+    "id": "wilderness-camps",
+    "category": "Bible: Places",
+    "text": "Name a place Israel camped during the wilderness journey",
+    "answers": [
+      {"name": "Sinai", "tier": "flock", "aliases": ["Mount Sinai", "Wilderness of Sinai"]},
+      {"name": "Marah", "tier": "fold", "aliases": []},
+      {"name": "Kadesh", "tier": "fold", "aliases": ["Kadesh-barnea", "Kadesh Barnea"]},
+      {"name": "Rephidim", "tier": "fold", "aliases": ["Massah", "Meribah"]},
+      {"name": "Elim", "tier": "fold", "aliases": []},
+      {"name": "Succoth", "tier": "field", "aliases": []},
+      {"name": "Rameses", "tier": "field", "aliases": ["Raamses"]},
+      {"name": "Pi-hahiroth", "tier": "field", "aliases": ["Pihahiroth"]},
+      {"name": "Wilderness of Sin", "tier": "field", "aliases": ["Desert of Sin"]},
+      {"name": "Mount Hor", "tier": "field", "aliases": ["Hor"]},
+      {"name": "Plains of Moab", "tier": "field", "aliases": ["Moab"]},
+      {"name": "Kibroth-hattaavah", "tier": "field", "aliases": ["Kibroth Hattaavah"]},
+      {"name": "Hazeroth", "tier": "field", "aliases": []},
+      {"name": "Taberah", "tier": "field", "aliases": []},
+      {"name": "Ezion-geber", "tier": "field", "aliases": ["Eziongeber"]},
+      {"name": "Etham", "tier": "hills", "aliases": []},
+      {"name": "Dophkah", "tier": "hills", "aliases": []},
+      {"name": "Alush", "tier": "hills", "aliases": []},
+      {"name": "Zalmonah", "tier": "hills", "aliases": []},
+      {"name": "Punon", "tier": "hills", "aliases": []},
+      {"name": "Oboth", "tier": "hills", "aliases": []},
+      {"name": "Iye-abarim", "tier": "hills", "aliases": ["Ije-abarim", "Iyim"]},
+      {"name": "Dibon-gad", "tier": "hills", "aliases": []},
+      {"name": "Mountains of Abarim", "tier": "hills", "aliases": ["Abarim"]},
+      {"name": "Rithmah", "tier": "wilderness", "aliases": []},
+      {"name": "Rimmon-perez", "tier": "wilderness", "aliases": []},
+      {"name": "Libnah", "tier": "wilderness", "aliases": []},
+      {"name": "Rissah", "tier": "wilderness", "aliases": []},
+      {"name": "Kehelathah", "tier": "wilderness", "aliases": []},
+      {"name": "Mount Shepher", "tier": "wilderness", "aliases": ["Shepher"]},
+      {"name": "Haradah", "tier": "wilderness", "aliases": []},
+      {"name": "Hashmonah", "tier": "wilderness", "aliases": []},
+      {"name": "Moseroth", "tier": "wilderness", "aliases": ["Moserah"]},
+      {"name": "Hor-haggidgad", "tier": "wilderness", "aliases": ["Gudgodah"]},
+      {"name": "Jotbathah", "tier": "wilderness", "aliases": []},
+      {"name": "Beer", "tier": "wilderness", "aliases": []},
+      {"name": "Mattanah", "tier": "wilderness", "aliases": []},
+      {"name": "Nahaliel", "tier": "wilderness", "aliases": []},
+      {"name": "Bamoth", "tier": "wilderness", "aliases": []},
+      {"name": "Makheloth", "tier": "one", "aliases": []},
+      {"name": "Tahath", "tier": "one", "aliases": []},
+      {"name": "Terah", "tier": "one", "aliases": []},
+      {"name": "Mithkah", "tier": "one", "aliases": []},
+      {"name": "Bene-jaakan", "tier": "one", "aliases": []},
+      {"name": "Abronah", "tier": "one", "aliases": []},
+      {"name": "Almon-diblathaim", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Jericho", "aliases": [], "reason": "Jericho came after they crossed the Jordan."},
+      {"name": "Egypt", "aliases": [], "reason": "That's where they started."},
+      {"name": "Jerusalem", "aliases": [], "reason": "Jerusalem came much later."}
+    ],
+    "learn": {"text": "Numbers 33 lists about forty stops on Israel's journey from Egypt to the plains of Moab. Many of these places appear only in that chapter, so their locations are uncertain. Others are famous: Marah, where bitter water turned sweet; Elim, with twelve springs and seventy palm trees; and Kadesh, where the spies reported back.", "refs": ["Numbers 33", "Exodus 15:22-27", "Numbers 13:26"]}
+  },
+  {
+    "id": "cities-of-the-plain",
+    "category": "Bible: Places",
+    "text": "Name one of the five cities of the plain (Genesis 14)",
+    "answers": [
+      {"name": "Sodom", "tier": "flock", "aliases": []},
+      {"name": "Gomorrah", "tier": "fold", "aliases": []},
+      {"name": "Zoar", "tier": "hills", "aliases": ["Bela"]},
+      {"name": "Admah", "tier": "wilderness", "aliases": []},
+      {"name": "Zeboiim", "tier": "wilderness", "aliases": ["Zeboim"]}
+    ],
+    "reject": [
+      {"name": "Nineveh", "aliases": [], "reason": "Nineveh was in Assyria."},
+      {"name": "Jericho", "aliases": [], "reason": "Jericho wasn't one of the five."},
+      {"name": "Babylon", "aliases": [], "reason": "Babylon wasn't one of the five."}
+    ],
+    "learn": {"text": "Genesis 14 names five cities near the Dead Sea: Sodom, Gomorrah, Admah, Zeboiim, and Bela, also called Zoar. When God destroyed the region, Lot begged to flee to Zoar, and it was spared. Later Scripture, including Jesus himself, recalls the destruction as a warning.", "refs": ["Genesis 14:2", "Genesis 19:20-25", "Deuteronomy 29:23", "Hosea 11:8", "Matthew 10:15"]}
+  },
+  {
+    "id": "philistine-cities",
+    "category": "Bible: Places",
+    "text": "Name one of the five main Philistine cities",
+    "answers": [
+      {"name": "Gath", "tier": "flock", "aliases": []},
+      {"name": "Gaza", "tier": "fold", "aliases": []},
+      {"name": "Ashdod", "tier": "field", "aliases": []},
+      {"name": "Ekron", "tier": "hills", "aliases": []},
+      {"name": "Ashkelon", "tier": "hills", "aliases": ["Askelon", "Ascalon"]}
+    ],
+    "reject": [
+      {"name": "Philistia", "aliases": [], "reason": "That's the region. Name a city."},
+      {"name": "Ziklag", "aliases": [], "reason": "Ziklag was a Philistine town given to David, but not one of the five main cities."},
+      {"name": "Timnah", "aliases": [], "reason": "Timnah wasn't one of the five main cities."},
+      {"name": "Jerusalem", "aliases": [], "reason": "Jerusalem was Israel's capital."}
+    ],
+    "learn": {"text": "The Philistines were organized around five cities, each with its own ruler: Gaza, Ashdod, Ashkelon, Gath, and Ekron. When they captured the ark, they moved it from Ashdod to Gath to Ekron as each city was struck with tumors. Goliath came from Gath.", "refs": ["Joshua 13:3", "1 Samuel 5", "1 Samuel 6:17", "1 Samuel 17:4"]}
+  },
+  {
+    "id": "revelation-animals",
+    "category": "Bible: Things",
+    "text": "Name an animal (real or symbolic) in Revelation",
+    "answers": [
+      {"name": "Lamb", "tier": "flock", "aliases": []},
+      {"name": "Dragon", "tier": "flock", "aliases": []},
+      {"name": "Beast", "tier": "flock", "aliases": []},
+      {"name": "Lion", "tier": "fold", "aliases": ["Lion of the Tribe of Judah"]},
+      {"name": "Horse", "tier": "fold", "aliases": ["Horses", "White Horse", "Red Horse", "Black Horse", "Pale Horse"]},
+      {"name": "Eagle", "tier": "fold", "aliases": []},
+      {"name": "Locusts", "tier": "fold", "aliases": ["Locust"]},
+      {"name": "Serpent", "tier": "field", "aliases": ["Ancient Serpent", "Snake"]},
+      {"name": "Frogs", "tier": "field", "aliases": ["Frog"]},
+      {"name": "Scorpions", "tier": "field", "aliases": ["Scorpion"]},
+      {"name": "Calf", "tier": "field", "aliases": ["Ox", "Bull"]},
+      {"name": "Leopard", "tier": "hills", "aliases": []},
+      {"name": "Bear", "tier": "hills", "aliases": []},
+      {"name": "Birds", "tier": "hills", "aliases": ["Vultures", "Fowls"]},
+      {"name": "Dogs", "tier": "hills", "aliases": ["Dog"]},
+      {"name": "Sea creatures", "tier": "wilderness", "aliases": ["Creatures in the sea", "Fish"]},
+      {"name": "Sheep", "tier": "wilderness", "aliases": []},
+      {"name": "Cattle", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Unicorn", "aliases": [], "reason": "No unicorns in Revelation."},
+      {"name": "Dove", "aliases": [], "reason": "No dove in Revelation."}
+    ],
+    "learn": {"text": "Revelation uses animals as symbols. Jesus appears as both the Lion of the tribe of Judah and a Lamb that looks as if it had been slain. The four living creatures around the throne look like a lion, an ox, a man, and an eagle, and the beast of Revelation 13 combines a leopard, a bear, and a lion, echoing Daniel 7.", "refs": ["Revelation 4:6-7", "Revelation 5:5-6", "Revelation 6:1-8", "Revelation 13:1-2", "Daniel 7:2-7"]}
+  },
+  {
+    "id": "offerings",
+    "category": "Bible: Things",
+    "text": "Name a type of offering in the Old Testament law",
+    "answers": [
+      {"name": "Burnt offering", "tier": "flock", "aliases": ["Burnt"]},
+      {"name": "Sin offering", "tier": "flock", "aliases": ["Purification offering"]},
+      {"name": "Peace offering", "tier": "fold", "aliases": ["Fellowship offering", "Peace"]},
+      {"name": "Grain offering", "tier": "fold", "aliases": ["Meal offering", "Meat offering", "Grain"]},
+      {"name": "Guilt offering", "tier": "fold", "aliases": ["Trespass offering", "Reparation offering"]},
+      {"name": "Drink offering", "tier": "field", "aliases": ["Libation"]},
+      {"name": "Wave offering", "tier": "field", "aliases": []},
+      {"name": "Thank offering", "tier": "field", "aliases": ["Thanksgiving offering"]},
+      {"name": "Heave offering", "tier": "hills", "aliases": ["Contribution offering"]},
+      {"name": "Freewill offering", "tier": "hills", "aliases": []},
+      {"name": "Firstfruits offering", "tier": "hills", "aliases": ["Firstfruits"]},
+      {"name": "Tithe", "tier": "hills", "aliases": ["Tithes"]},
+      {"name": "Vow offering", "tier": "wilderness", "aliases": ["Votive offering"]},
+      {"name": "Ordination offering", "tier": "wilderness", "aliases": []},
+      {"name": "Incense offering", "tier": "wilderness", "aliases": []},
+      {"name": "Red heifer", "tier": "wilderness", "aliases": ["Ashes of the red heifer"]},
+      {"name": "Scapegoat", "tier": "wilderness", "aliases": []},
+      {"name": "Wood offering", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Offering plate", "aliases": [], "reason": "Nice try."},
+      {"name": "Human sacrifice", "aliases": [], "reason": "The law forbids it."}
+    ],
+    "learn": {"text": "Leviticus 1-7 describes five main offerings: burnt, grain, peace (fellowship), sin (purification), and guilt (reparation). Each had its own purpose, from complete dedication to God to making restitution for a wrong. Hebrews teaches that Christ's single sacrifice fulfills what these offerings pointed to.", "refs": ["Leviticus 1-7", "Hebrews 10:1-14"]}
+  },
+  {
+    "id": "new-jerusalem-stones",
+    "category": "Bible: Things",
+    "text": "Name a precious stone in the New Jerusalem (Revelation 21)",
+    "answers": [
+      {"name": "Jasper", "tier": "flock", "aliases": []},
+      {"name": "Pearl", "tier": "flock", "aliases": ["Pearls", "Gates of pearl"]},
+      {"name": "Sapphire", "tier": "fold", "aliases": []},
+      {"name": "Emerald", "tier": "fold", "aliases": []},
+      {"name": "Amethyst", "tier": "fold", "aliases": []},
+      {"name": "Topaz", "tier": "fold", "aliases": []},
+      {"name": "Beryl", "tier": "field", "aliases": []},
+      {"name": "Onyx", "tier": "field", "aliases": ["Sardonyx"]},
+      {"name": "Chalcedony", "tier": "field", "aliases": ["Agate"]},
+      {"name": "Carnelian", "tier": "hills", "aliases": ["Sardius"]},
+      {"name": "Chrysolite", "tier": "hills", "aliases": ["Peridot"]},
+      {"name": "Jacinth", "tier": "wilderness", "aliases": ["Hyacinth"]},
+      {"name": "Chrysoprase", "tier": "wilderness", "aliases": ["Chrysoprasus"]}
+    ],
+    "reject": [
+      {"name": "Diamond", "aliases": [], "reason": "Diamond isn't in Revelation 21."},
+      {"name": "Ruby", "aliases": [], "reason": "Ruby isn't in Revelation 21."},
+      {"name": "Gold", "aliases": [], "reason": "The street is gold, but gold is a metal, not a stone."}
+    ],
+    "learn": {"text": "Revelation 21 describes the New Jerusalem with twelve foundations, each decorated with a precious stone, and twelve gates, each made from a single pearl. The list echoes the twelve stones on the high priest's breastpiece. Some ancient stone names don't match modern ones exactly, so translations vary.", "refs": ["Revelation 21:18-21", "Exodus 28:17-21"]}
+  },
+  {
+    "id": "church-year",
+    "category": "Church History",
+    "text": "Name a season or holy day of the Christian church year",
+    "answers": [
+      {"name": "Christmas", "tier": "flock", "aliases": ["Christmas Day"]},
+      {"name": "Easter", "tier": "flock", "aliases": ["Easter Sunday", "Resurrection Sunday"]},
+      {"name": "Good Friday", "tier": "fold", "aliases": []},
+      {"name": "Lent", "tier": "fold", "aliases": []},
+      {"name": "Advent", "tier": "fold", "aliases": []},
+      {"name": "Palm Sunday", "tier": "fold", "aliases": []},
+      {"name": "Pentecost", "tier": "fold", "aliases": ["Whitsunday", "Whitsun"]},
+      {"name": "Ash Wednesday", "tier": "field", "aliases": []},
+      {"name": "Maundy Thursday", "tier": "field", "aliases": ["Holy Thursday"]},
+      {"name": "Holy Week", "tier": "field", "aliases": []},
+      {"name": "Epiphany", "tier": "field", "aliases": []},
+      {"name": "Holy Saturday", "tier": "field", "aliases": []},
+      {"name": "Ascension", "tier": "hills", "aliases": ["Ascension Day", "Ascension Thursday"]},
+      {"name": "Trinity Sunday", "tier": "hills", "aliases": []},
+      {"name": "Reformation Day", "tier": "hills", "aliases": ["Reformation Sunday"]},
+      {"name": "All Saints' Day", "tier": "hills", "aliases": ["All Saints", "All Hallows"]},
+      {"name": "Christmas Eve", "tier": "hills", "aliases": []},
+      {"name": "Ordinary Time", "tier": "hills", "aliases": []},
+      {"name": "Shrove Tuesday", "tier": "hills", "aliases": ["Fat Tuesday", "Pancake Day", "Mardi Gras"]},
+      {"name": "Christ the King Sunday", "tier": "wilderness", "aliases": ["Christ the King", "Reign of Christ"]},
+      {"name": "Transfiguration Sunday", "tier": "wilderness", "aliases": ["Transfiguration"]},
+      {"name": "Eastertide", "tier": "wilderness", "aliases": ["Easter Season", "Great Fifty Days"]},
+      {"name": "Christmastide", "tier": "wilderness", "aliases": ["Twelve Days of Christmas", "Christmas Season"]},
+      {"name": "Candlemas", "tier": "wilderness", "aliases": ["Presentation of the Lord", "Presentation of Christ"]},
+      {"name": "Annunciation", "tier": "wilderness", "aliases": ["Lady Day"]},
+      {"name": "Baptism of the Lord", "tier": "wilderness", "aliases": []},
+      {"name": "Holy Innocents", "tier": "wilderness", "aliases": ["Childermas"]},
+      {"name": "Rogation Days", "tier": "one", "aliases": ["Rogation Sunday"]},
+      {"name": "Ember Days", "tier": "one", "aliases": []},
+      {"name": "Lammas", "tier": "one", "aliases": []},
+      {"name": "Michaelmas", "tier": "one", "aliases": []},
+      {"name": "Septuagesima", "tier": "one", "aliases": []},
+      {"name": "Laetare Sunday", "tier": "one", "aliases": []},
+      {"name": "Gaudete Sunday", "tier": "one", "aliases": []},
+      {"name": "Tenebrae", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Thanksgiving", "aliases": [], "reason": "Thanksgiving is a national holiday, not part of the church year."},
+      {"name": "Passover", "aliases": [], "reason": "Passover is one of Israel's feasts."},
+      {"name": "Halloween", "aliases": [], "reason": "Halloween isn't a church holy day itself. All Saints' Day is."}
+    ],
+    "learn": {"text": "Many churches follow a yearly calendar that retells the life of Christ. Advent prepares for Christmas, Lent prepares for Easter, and Pentecost celebrates the coming of the Spirit. The rest of the year is often called Ordinary Time. Some traditions, including many Restoration Movement churches, observe only a few of these days.", "refs": ["Acts 2:1-4"]}
+  },
+  {
+    "id": "protestant-traditions",
+    "category": "Church History",
+    "text": "Name a Protestant denomination or tradition",
+    "answers": [
+      {"name": "Baptist", "tier": "flock", "aliases": ["Baptists"]},
+      {"name": "Methodist", "tier": "flock", "aliases": ["Methodists", "Methodism"]},
+      {"name": "Lutheran", "tier": "flock", "aliases": ["Lutherans", "Lutheranism"]},
+      {"name": "Presbyterian", "tier": "flock", "aliases": ["Presbyterians"]},
+      {"name": "Pentecostal", "tier": "fold", "aliases": ["Pentecostals", "Pentecostalism"]},
+      {"name": "Anglican", "tier": "fold", "aliases": ["Anglicans", "Church of England"]},
+      {"name": "Episcopal", "tier": "fold", "aliases": ["Episcopalian", "Episcopal Church"]},
+      {"name": "Nondenominational", "tier": "fold", "aliases": ["Non-denominational"]},
+      {"name": "Southern Baptist", "tier": "fold", "aliases": ["SBC", "Southern Baptist Convention"]},
+      {"name": "Reformed", "tier": "field", "aliases": []},
+      {"name": "Assemblies of God", "tier": "field", "aliases": ["Assembly of God"]},
+      {"name": "Churches of Christ", "tier": "field", "aliases": ["Church of Christ"]},
+      {"name": "Christian Churches", "tier": "field", "aliases": ["Christian Church", "Independent Christian Churches"]},
+      {"name": "Disciples of Christ", "tier": "field", "aliases": []},
+      {"name": "Mennonite", "tier": "field", "aliases": ["Mennonites"]},
+      {"name": "Amish", "tier": "field", "aliases": []},
+      {"name": "Quaker", "tier": "field", "aliases": ["Quakers", "Society of Friends"]},
+      {"name": "Nazarene", "tier": "field", "aliases": ["Church of the Nazarene"]},
+      {"name": "Wesleyan", "tier": "field", "aliases": ["Wesleyan Church"]},
+      {"name": "Anabaptist", "tier": "field", "aliases": ["Anabaptists"]},
+      {"name": "Congregationalist", "tier": "field", "aliases": ["Congregational", "Congregationalists"]},
+      {"name": "Charismatic", "tier": "field", "aliases": []},
+      {"name": "Moravian", "tier": "hills", "aliases": ["Moravians", "Moravian Church"]},
+      {"name": "Salvation Army", "tier": "hills", "aliases": []},
+      {"name": "Church of God", "tier": "hills", "aliases": []},
+      {"name": "Christian and Missionary Alliance", "tier": "hills", "aliases": ["C&MA", "CMA"]},
+      {"name": "Evangelical Free Church", "tier": "hills", "aliases": ["EFCA", "Evangelical Free"]},
+      {"name": "Free Will Baptist", "tier": "hills", "aliases": ["Free Will Baptists"]},
+      {"name": "Calvary Chapel", "tier": "hills", "aliases": []},
+      {"name": "Vineyard", "tier": "hills", "aliases": ["Vineyard Church", "Vineyard USA"]},
+      {"name": "Holiness", "tier": "hills", "aliases": ["Holiness Movement"]},
+      {"name": "Plymouth Brethren", "tier": "hills", "aliases": ["Brethren"]},
+      {"name": "Hutterite", "tier": "hills", "aliases": ["Hutterites"]},
+      {"name": "Evangelical Covenant Church", "tier": "hills", "aliases": ["Covenant Church", "Evangelical Covenant"]},
+      {"name": "United Methodist", "tier": "hills", "aliases": ["UMC", "United Methodist Church"]},
+      {"name": "Foursquare", "tier": "hills", "aliases": ["Foursquare Church"]},
+      {"name": "Church of God in Christ", "tier": "hills", "aliases": ["COGIC"]},
+      {"name": "African Methodist Episcopal", "tier": "hills", "aliases": ["AME", "AME Church"]},
+      {"name": "Presbyterian Church in America", "tier": "wilderness", "aliases": ["PCA"]},
+      {"name": "Presbyterian Church USA", "tier": "wilderness", "aliases": ["PCUSA"]},
+      {"name": "Lutheran Church Missouri Synod", "tier": "wilderness", "aliases": ["LCMS", "Missouri Synod"]},
+      {"name": "Evangelical Lutheran Church in America", "tier": "wilderness", "aliases": ["ELCA"]},
+      {"name": "Church of the Brethren", "tier": "wilderness", "aliases": []},
+      {"name": "Christian Reformed Church", "tier": "wilderness", "aliases": ["CRC"]},
+      {"name": "Reformed Church in America", "tier": "wilderness", "aliases": ["RCA"]},
+      {"name": "Free Methodist", "tier": "wilderness", "aliases": ["Free Methodists"]},
+      {"name": "Primitive Baptist", "tier": "wilderness", "aliases": ["Primitive Baptists"]},
+      {"name": "American Baptist", "tier": "wilderness", "aliases": ["American Baptists"]},
+      {"name": "National Baptist", "tier": "wilderness", "aliases": ["National Baptist Convention"]},
+      {"name": "United Church of Christ", "tier": "wilderness", "aliases": ["UCC"]},
+      {"name": "Cumberland Presbyterian", "tier": "wilderness", "aliases": []},
+      {"name": "Waldensian", "tier": "wilderness", "aliases": ["Waldensians"]},
+      {"name": "Huguenot", "tier": "wilderness", "aliases": ["Huguenots"]},
+      {"name": "Puritan", "tier": "wilderness", "aliases": ["Puritans"]},
+      {"name": "Pietist", "tier": "wilderness", "aliases": ["Pietism", "Pietists"]},
+      {"name": "Evangelical Presbyterian Church", "tier": "wilderness", "aliases": ["EPC"]},
+      {"name": "Orthodox Presbyterian Church", "tier": "wilderness", "aliases": ["OPC"]},
+      {"name": "Missionary Church", "tier": "wilderness", "aliases": []},
+      {"name": "Seventh-day Adventist", "tier": "wilderness", "aliases": ["Adventist", "SDA"]},
+      {"name": "Seventh Day Baptist", "tier": "wilderness", "aliases": ["Seventh Day Baptists"]},
+      {"name": "Schwenkfelder", "tier": "one", "aliases": ["Schwenkfelders"]},
+      {"name": "Bruderhof", "tier": "one", "aliases": []},
+      {"name": "Particular Baptist", "tier": "one", "aliases": ["Particular Baptists", "Strict Baptist"]},
+      {"name": "General Baptist", "tier": "one", "aliases": ["General Baptists"]},
+      {"name": "Wisconsin Synod", "tier": "one", "aliases": ["WELS"]},
+      {"name": "Church of Scotland", "tier": "one", "aliases": ["Kirk"]},
+      {"name": "Brethren in Christ", "tier": "one", "aliases": []},
+      {"name": "Mennonite Brethren", "tier": "one", "aliases": []},
+      {"name": "Grace Brethren", "tier": "one", "aliases": []},
+      {"name": "Associate Reformed Presbyterian", "tier": "one", "aliases": ["ARP"]},
+      {"name": "Christian Methodist Episcopal", "tier": "one", "aliases": ["CME"]},
+      {"name": "AME Zion", "tier": "one", "aliases": ["African Methodist Episcopal Zion"]}
+    ],
+    "reject": [
+      {"name": "Catholic", "aliases": ["Roman Catholic"], "reason": "Catholics aren't Protestant."},
+      {"name": "Orthodox", "aliases": ["Eastern Orthodox"], "reason": "The Orthodox aren't Protestant."},
+      {"name": "Mormon", "aliases": ["LDS", "Latter-day Saints"], "reason": "The LDS Church doesn't consider itself Protestant."},
+      {"name": "Jehovah's Witnesses", "aliases": [], "reason": "Jehovah's Witnesses aren't usually classed as Protestant."}
+    ],
+    "learn": {"text": "Protestant churches grew from several Reformation streams: Lutheran, Reformed (Presbyterian and Congregational), Anglican, and Anabaptist. Later movements added more branches: Baptists in the 1600s, Methodists in the 1700s, the Restoration Movement in the 1800s, and Pentecostals in the 1900s.", "refs": []}
+  },
+  {
+    "id": "early-martyrs",
+    "category": "Church History",
+    "text": "Name a Christian martyr from the first four centuries",
+    "answers": [
+      {"name": "Stephen", "tier": "flock", "aliases": []},
+      {"name": "Peter", "tier": "flock", "aliases": ["Apostle Peter", "The apostle Peter"]},
+      {"name": "Paul", "tier": "flock", "aliases": ["Apostle Paul", "The apostle Paul"]},
+      {"name": "Polycarp", "tier": "fold", "aliases": []},
+      {"name": "Ignatius", "tier": "fold", "aliases": ["Ignatius of Antioch"]},
+      {"name": "Justin Martyr", "tier": "fold", "aliases": ["Justin"]},
+      {"name": "James son of Zebedee", "tier": "fold", "aliases": ["James"]},
+      {"name": "Perpetua", "tier": "field", "aliases": []},
+      {"name": "Felicity", "tier": "field", "aliases": ["Felicitas"]},
+      {"name": "Cyprian", "tier": "field", "aliases": []},
+      {"name": "Blandina", "tier": "field", "aliases": []},
+      {"name": "Lawrence", "tier": "field", "aliases": ["Laurence"]},
+      {"name": "Antipas", "tier": "field", "aliases": []},
+      {"name": "James the Just", "tier": "field", "aliases": ["James brother of Jesus"]},
+      {"name": "Agnes", "tier": "hills", "aliases": []},
+      {"name": "Sebastian", "tier": "hills", "aliases": []},
+      {"name": "Alban", "tier": "hills", "aliases": []},
+      {"name": "Hippolytus", "tier": "hills", "aliases": []},
+      {"name": "Valentine", "tier": "hills", "aliases": []},
+      {"name": "Sixtus II", "tier": "hills", "aliases": ["Sixtus", "Xystus"]},
+      {"name": "Agatha", "tier": "wilderness", "aliases": []},
+      {"name": "Lucy", "tier": "wilderness", "aliases": ["Lucia"]},
+      {"name": "Pothinus", "tier": "wilderness", "aliases": []},
+      {"name": "Apollonia", "tier": "wilderness", "aliases": []},
+      {"name": "Fructuosus", "tier": "wilderness", "aliases": []},
+      {"name": "Pionius", "tier": "wilderness", "aliases": []},
+      {"name": "Carpus", "tier": "wilderness", "aliases": []},
+      {"name": "Papylus", "tier": "wilderness", "aliases": []},
+      {"name": "Agathonice", "tier": "wilderness", "aliases": []},
+      {"name": "Cecilia", "tier": "wilderness", "aliases": []},
+      {"name": "George", "tier": "wilderness", "aliases": []},
+      {"name": "Pancras", "tier": "wilderness", "aliases": []},
+      {"name": "Vincent of Saragossa", "tier": "wilderness", "aliases": ["Vincent"]},
+      {"name": "Maurice", "tier": "wilderness", "aliases": ["Theban Legion"]},
+      {"name": "Afra", "tier": "wilderness", "aliases": []},
+      {"name": "Eulalia", "tier": "wilderness", "aliases": []},
+      {"name": "Forty Martyrs of Sebaste", "tier": "wilderness", "aliases": []},
+      {"name": "Scillitan Martyrs", "tier": "wilderness", "aliases": []},
+      {"name": "Ptolemaeus", "tier": "one", "aliases": []},
+      {"name": "Speratus", "tier": "one", "aliases": []},
+      {"name": "Saturus", "tier": "one", "aliases": []},
+      {"name": "Revocatus", "tier": "one", "aliases": []},
+      {"name": "Attalus", "tier": "one", "aliases": []},
+      {"name": "Sanctus", "tier": "one", "aliases": []},
+      {"name": "Maturus", "tier": "one", "aliases": []},
+      {"name": "Ponticus", "tier": "one", "aliases": []},
+      {"name": "Germanicus", "tier": "one", "aliases": []},
+      {"name": "Marcellus", "tier": "one", "aliases": []},
+      {"name": "Nereus", "tier": "one", "aliases": []},
+      {"name": "Achilleus", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "William Tyndale", "aliases": ["Tyndale"], "reason": "Tyndale was martyred in 1536."},
+      {"name": "Thomas Cranmer", "aliases": ["Cranmer"], "reason": "Cranmer was martyred in 1556."},
+      {"name": "Dietrich Bonhoeffer", "aliases": ["Bonhoeffer"], "reason": "Bonhoeffer was killed in 1945."},
+      {"name": "Jim Elliot", "aliases": [], "reason": "Jim Elliot was killed in 1956."},
+      {"name": "John the Baptist", "aliases": [], "reason": "John the Baptist died before the church began."}
+    ],
+    "learn": {"text": "\"Martyr\" comes from the Greek word for \"witness.\" Stephen is the first Christian martyr in Scripture, and James son of Zebedee is the first apostle killed. The account of Polycarp's death, around AD 155, is one of the earliest martyr stories outside the Bible, and Perpetua's prison diary (AD 203) is one of the earliest surviving writings by a Christian woman.", "refs": ["Acts 7:54-60", "Acts 12:1-2", "Revelation 2:13"]}
+  },
+  {
+    "id": "narnia-characters",
+    "category": "Books & Authors",
+    "text": "Name a character in The Chronicles of Narnia",
+    "answers": [
+      {"name": "Aslan", "tier": "flock", "aliases": []},
+      {"name": "Lucy", "tier": "flock", "aliases": ["Lucy Pevensie"]},
+      {"name": "Edmund", "tier": "flock", "aliases": ["Edmund Pevensie"]},
+      {"name": "Peter", "tier": "flock", "aliases": ["Peter Pevensie"]},
+      {"name": "Susan", "tier": "flock", "aliases": ["Susan Pevensie"]},
+      {"name": "White Witch", "tier": "fold", "aliases": ["Jadis"]},
+      {"name": "Mr. Tumnus", "tier": "fold", "aliases": ["Tumnus"]},
+      {"name": "Caspian", "tier": "fold", "aliases": ["Prince Caspian", "King Caspian"]},
+      {"name": "Reepicheep", "tier": "fold", "aliases": []},
+      {"name": "Eustace", "tier": "fold", "aliases": ["Eustace Scrubb", "Eustace Clarence Scrubb"]},
+      {"name": "Mr. Beaver", "tier": "field", "aliases": []},
+      {"name": "Mrs. Beaver", "tier": "field", "aliases": []},
+      {"name": "Jill", "tier": "field", "aliases": ["Jill Pole"]},
+      {"name": "Puddleglum", "tier": "field", "aliases": []},
+      {"name": "Digory", "tier": "field", "aliases": ["Digory Kirke", "Professor Kirke", "The Professor"]},
+      {"name": "Polly", "tier": "field", "aliases": ["Polly Plummer"]},
+      {"name": "Shasta", "tier": "field", "aliases": ["Cor", "Prince Cor"]},
+      {"name": "Aravis", "tier": "field", "aliases": []},
+      {"name": "Bree", "tier": "field", "aliases": []},
+      {"name": "Trumpkin", "tier": "field", "aliases": []},
+      {"name": "Uncle Andrew", "tier": "field", "aliases": ["Andrew Ketterley"]},
+      {"name": "Father Christmas", "tier": "field", "aliases": []},
+      {"name": "Hwin", "tier": "hills", "aliases": []},
+      {"name": "Trufflehunter", "tier": "hills", "aliases": []},
+      {"name": "Nikabrik", "tier": "hills", "aliases": []},
+      {"name": "Maugrim", "tier": "hills", "aliases": ["Fenris Ulf"]},
+      {"name": "Tash", "tier": "hills", "aliases": []},
+      {"name": "Shift", "tier": "hills", "aliases": []},
+      {"name": "Puzzle", "tier": "hills", "aliases": []},
+      {"name": "Tirian", "tier": "hills", "aliases": ["King Tirian"]},
+      {"name": "Jewel", "tier": "hills", "aliases": []},
+      {"name": "Rilian", "tier": "hills", "aliases": ["Prince Rilian"]},
+      {"name": "Lady of the Green Kirtle", "tier": "hills", "aliases": ["Green Witch", "Queen of Underland"]},
+      {"name": "Miraz", "tier": "hills", "aliases": ["King Miraz"]},
+      {"name": "Doctor Cornelius", "tier": "hills", "aliases": ["Dr. Cornelius", "Cornelius"]},
+      {"name": "Rabadash", "tier": "hills", "aliases": ["Prince Rabadash"]},
+      {"name": "Corin", "tier": "hills", "aliases": ["Prince Corin"]},
+      {"name": "Ramandu", "tier": "hills", "aliases": []},
+      {"name": "Coriakin", "tier": "hills", "aliases": []},
+      {"name": "Dufflepuds", "tier": "hills", "aliases": ["Monopods"]},
+      {"name": "Drinian", "tier": "hills", "aliases": []},
+      {"name": "Emeth", "tier": "hills", "aliases": []},
+      {"name": "Ginger", "tier": "hills", "aliases": ["Ginger the Cat"]},
+      {"name": "Frank the Cabby", "tier": "hills", "aliases": ["King Frank"]},
+      {"name": "Strawberry", "tier": "hills", "aliases": ["Fledge"]},
+      {"name": "Glenstorm", "tier": "wilderness", "aliases": []},
+      {"name": "Pattertwig", "tier": "wilderness", "aliases": []},
+      {"name": "Wimbleweather", "tier": "wilderness", "aliases": []},
+      {"name": "Glimfeather", "tier": "wilderness", "aliases": []},
+      {"name": "Golg", "tier": "wilderness", "aliases": []},
+      {"name": "Lune", "tier": "wilderness", "aliases": ["King Lune"]},
+      {"name": "Lasaraleen", "tier": "wilderness", "aliases": []},
+      {"name": "Ahoshta", "tier": "wilderness", "aliases": []},
+      {"name": "Rishda", "tier": "wilderness", "aliases": ["Rishda Tarkaan"]},
+      {"name": "Poggin", "tier": "wilderness", "aliases": []},
+      {"name": "Roonwit", "tier": "wilderness", "aliases": []},
+      {"name": "Farsight", "tier": "wilderness", "aliases": []},
+      {"name": "Rumblebuffin", "tier": "wilderness", "aliases": ["Giant Rumblebuffin"]},
+      {"name": "Bacchus", "tier": "wilderness", "aliases": []},
+      {"name": "Silenus", "tier": "wilderness", "aliases": []},
+      {"name": "Prunaprismia", "tier": "wilderness", "aliases": []},
+      {"name": "Queen Helen", "tier": "wilderness", "aliases": ["Helen"]},
+      {"name": "Ramandu's Daughter", "tier": "wilderness", "aliases": []},
+      {"name": "Lord Bern", "tier": "wilderness", "aliases": ["Bern"]},
+      {"name": "Gumpas", "tier": "wilderness", "aliases": ["Governor Gumpas"]},
+      {"name": "Glozelle", "tier": "wilderness", "aliases": ["Lord Glozelle"]},
+      {"name": "Sopespian", "tier": "wilderness", "aliases": ["Lord Sopespian"]},
+      {"name": "The Tisroc", "tier": "wilderness", "aliases": ["Tisroc"]},
+      {"name": "Lord Rhoop", "tier": "one", "aliases": ["Rhoop"]},
+      {"name": "Lord Octesian", "tier": "one", "aliases": ["Octesian"]},
+      {"name": "Lord Restimar", "tier": "one", "aliases": ["Restimar"]},
+      {"name": "Lord Argoz", "tier": "one", "aliases": ["Argoz"]},
+      {"name": "Lord Mavramorn", "tier": "one", "aliases": ["Mavramorn"]},
+      {"name": "Lord Revilian", "tier": "one", "aliases": ["Revilian"]},
+      {"name": "Peepiceek", "tier": "one", "aliases": []},
+      {"name": "Moonwood the Hare", "tier": "one", "aliases": ["Moonwood"]},
+      {"name": "Mrs. Macready", "tier": "one", "aliases": ["Macready"]},
+      {"name": "Clodsley Shovel", "tier": "one", "aliases": []},
+      {"name": "Camillo the Hare", "tier": "one", "aliases": ["Camillo"]},
+      {"name": "Ginarrbrik", "tier": "one", "aliases": []},
+      {"name": "Griffle", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Gandalf", "aliases": [], "reason": "That's Tolkien."},
+      {"name": "Frodo", "aliases": [], "reason": "That's Tolkien."},
+      {"name": "Narnia", "aliases": [], "reason": "That's the land. Name a character."},
+      {"name": "C.S. Lewis", "aliases": ["Lewis"], "reason": "That's the author."}
+    ],
+    "learn": {"text": "The Chronicles of Narnia follow several sets of children: the four Pevensies, their cousin Eustace, his schoolmate Jill, and Digory and Polly, who watch Narnia's creation. Aslan, the great lion, appears in all seven books. Lewis described him as his answer to what Christ might be like if there were a world like Narnia.", "refs": []}
+  },
+  {
+    "id": "screwtape-characters",
+    "category": "Books & Authors",
+    "text": "Name a character in The Screwtape Letters",
+    "answers": [
+      {"name": "Screwtape", "tier": "flock", "aliases": ["Uncle Screwtape"]},
+      {"name": "Wormwood", "tier": "flock", "aliases": []},
+      {"name": "The Patient", "tier": "fold", "aliases": ["Patient"]},
+      {"name": "Our Father Below", "tier": "field", "aliases": ["Father Below", "Satan", "Devil"]},
+      {"name": "The Enemy", "tier": "field", "aliases": ["Enemy", "God"]},
+      {"name": "The patient's mother", "tier": "field", "aliases": ["Patient's mother"]},
+      {"name": "The girl", "tier": "field", "aliases": ["The patient's girlfriend", "Girlfriend"]},
+      {"name": "Slubgob", "tier": "hills", "aliases": []},
+      {"name": "Glubose", "tier": "hills", "aliases": []},
+      {"name": "Toadpipe", "tier": "hills", "aliases": []},
+      {"name": "Triptweeze", "tier": "wilderness", "aliases": []},
+      {"name": "Scabtree", "tier": "wilderness", "aliases": []},
+      {"name": "Slumtrimpet", "tier": "wilderness", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Aslan", "aliases": [], "reason": "That's Narnia."},
+      {"name": "Christian", "aliases": [], "reason": "That's The Pilgrim's Progress."}
+    ],
+    "learn": {"text": "The Screwtape Letters (1942) are letters from a senior devil, Screwtape, to his nephew Wormwood, a junior tempter assigned to a young man called \"the Patient.\" Everything is reversed: God is \"the Enemy\" and Satan is \"Our Father Below.\" Lewis said writing from that viewpoint was so unpleasant that he didn't want to do it again, though he later added \"Screwtape Proposes a Toast.\"", "refs": ["Ephesians 6:11-12", "1 Peter 5:8"]}
+  },
+  {
+    "id": "edwards-works",
+    "category": "Books & Authors",
+    "text": "Name a work by Jonathan Edwards",
+    "answers": [
+      {"name": "Sinners in the Hands of an Angry God", "tier": "flock", "aliases": ["Sinners in the Hands"]},
+      {"name": "Religious Affections", "tier": "fold", "aliases": ["A Treatise Concerning Religious Affections"]},
+      {"name": "Freedom of the Will", "tier": "fold", "aliases": ["The Freedom of the Will"]},
+      {"name": "The Life of David Brainerd", "tier": "field", "aliases": ["Life of David Brainerd", "Life and Diary of David Brainerd"]},
+      {"name": "A Faithful Narrative", "tier": "field", "aliases": ["Faithful Narrative of the Surprising Work of God"]},
+      {"name": "Resolutions", "tier": "field", "aliases": ["The Resolutions"]},
+      {"name": "The End for Which God Created the World", "tier": "hills", "aliases": ["End for Which God Created the World"]},
+      {"name": "The Nature of True Virtue", "tier": "hills", "aliases": ["Nature of True Virtue"]},
+      {"name": "Original Sin", "tier": "hills", "aliases": []},
+      {"name": "A History of the Work of Redemption", "tier": "hills", "aliases": ["History of Redemption", "History of the Work of Redemption"]},
+      {"name": "Charity and Its Fruits", "tier": "hills", "aliases": []},
+      {"name": "Personal Narrative", "tier": "hills", "aliases": []},
+      {"name": "The Distinguishing Marks of a Work of the Spirit of God", "tier": "wilderness", "aliases": ["Distinguishing Marks"]},
+      {"name": "Some Thoughts Concerning the Present Revival", "tier": "wilderness", "aliases": ["Some Thoughts Concerning the Revival"]},
+      {"name": "An Humble Attempt", "tier": "wilderness", "aliases": ["Humble Attempt"]},
+      {"name": "The Miscellanies", "tier": "wilderness", "aliases": ["Miscellanies"]},
+      {"name": "Diary", "tier": "wilderness", "aliases": []},
+      {"name": "A Divine and Supernatural Light", "tier": "wilderness", "aliases": ["Divine and Supernatural Light"]},
+      {"name": "Heaven Is a World of Love", "tier": "wilderness", "aliases": []},
+      {"name": "Justification by Faith Alone", "tier": "wilderness", "aliases": []},
+      {"name": "Farewell Sermon", "tier": "wilderness", "aliases": []},
+      {"name": "Images of Divine Things", "tier": "wilderness", "aliases": ["Images or Shadows of Divine Things"]},
+      {"name": "Spider Letter", "tier": "wilderness", "aliases": ["Of Insects", "The Flying Spider"]},
+      {"name": "Notes on the Mind", "tier": "wilderness", "aliases": []},
+      {"name": "Discourse on the Trinity", "tier": "wilderness", "aliases": []},
+      {"name": "An Humble Inquiry", "tier": "one", "aliases": ["Humble Inquiry"]},
+      {"name": "Treatise on Grace", "tier": "one", "aliases": []},
+      {"name": "God Glorified in Man's Dependence", "tier": "one", "aliases": []},
+      {"name": "The Excellency of Christ", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "The Pilgrim's Progress", "aliases": [], "reason": "That's John Bunyan."},
+      {"name": "Mere Christianity", "aliases": [], "reason": "That's C.S. Lewis."}
+    ],
+    "learn": {"text": "Jonathan Edwards (1703-1758) was a pastor in Northampton, Massachusetts, and is often called America's greatest theologian. His 1741 sermon \"Sinners in the Hands of an Angry God\" is the most famous, but scholars usually point to Religious Affections and Freedom of the Will as his most important works. As a young man, he wrote seventy Resolutions.", "refs": []}
+  },
+  {
+    "id": "augustine-works",
+    "category": "Books & Authors",
+    "text": "Name a work by Augustine",
+    "answers": [
+      {"name": "Confessions", "tier": "flock", "aliases": ["The Confessions"]},
+      {"name": "City of God", "tier": "fold", "aliases": ["The City of God", "De Civitate Dei"]},
+      {"name": "On the Trinity", "tier": "field", "aliases": ["De Trinitate"]},
+      {"name": "On Christian Doctrine", "tier": "field", "aliases": ["On Christian Teaching", "De Doctrina Christiana"]},
+      {"name": "Enchiridion", "tier": "field", "aliases": ["Handbook on Faith Hope and Love", "Enchiridion on Faith Hope and Love"]},
+      {"name": "Retractations", "tier": "hills", "aliases": ["Reconsiderations", "Retractationes"]},
+      {"name": "On Free Will", "tier": "hills", "aliases": ["On the Free Choice of the Will", "De Libero Arbitrio", "On Free Choice of the Will"]},
+      {"name": "Soliloquies", "tier": "hills", "aliases": []},
+      {"name": "The Literal Meaning of Genesis", "tier": "hills", "aliases": ["On the Literal Interpretation of Genesis", "De Genesi ad Litteram"]},
+      {"name": "On Nature and Grace", "tier": "hills", "aliases": []},
+      {"name": "On the Spirit and the Letter", "tier": "hills", "aliases": ["The Spirit and the Letter"]},
+      {"name": "Tractates on the Gospel of John", "tier": "hills", "aliases": ["Homilies on John", "Tractates on John"]},
+      {"name": "Expositions of the Psalms", "tier": "hills", "aliases": ["Expositions on the Psalms", "Enarrations on the Psalms", "Enarrationes in Psalmos"]},
+      {"name": "Rule of Saint Augustine", "tier": "hills", "aliases": ["Rule of Augustine"]},
+      {"name": "The Teacher", "tier": "wilderness", "aliases": ["De Magistro", "On the Teacher"]},
+      {"name": "On Lying", "tier": "wilderness", "aliases": ["De Mendacio"]},
+      {"name": "Against Faustus", "tier": "wilderness", "aliases": ["Contra Faustum", "Reply to Faustus"]},
+      {"name": "On the Good of Marriage", "tier": "wilderness", "aliases": []},
+      {"name": "On the Predestination of the Saints", "tier": "wilderness", "aliases": []},
+      {"name": "On Grace and Free Will", "tier": "wilderness", "aliases": []},
+      {"name": "On the Catechising of the Uninstructed", "tier": "wilderness", "aliases": ["Instructing Beginners in Faith", "De Catechizandis Rudibus"]},
+      {"name": "On the Sermon on the Mount", "tier": "wilderness", "aliases": ["Our Lord's Sermon on the Mount"]},
+      {"name": "On the Happy Life", "tier": "wilderness", "aliases": ["De Beata Vita"]},
+      {"name": "Against the Academicians", "tier": "wilderness", "aliases": ["Contra Academicos"]},
+      {"name": "On Order", "tier": "wilderness", "aliases": ["De Ordine"]},
+      {"name": "On the Gift of Perseverance", "tier": "wilderness", "aliases": []},
+      {"name": "On Care for the Dead", "tier": "wilderness", "aliases": ["On the Care to Be Had for the Dead"]},
+      {"name": "Letters", "tier": "wilderness", "aliases": ["Epistles"]},
+      {"name": "Sermons", "tier": "wilderness", "aliases": []},
+      {"name": "On the Morals of the Catholic Church", "tier": "one", "aliases": []},
+      {"name": "On the Immortality of the Soul", "tier": "one", "aliases": []},
+      {"name": "On the Magnitude of the Soul", "tier": "one", "aliases": ["On the Greatness of the Soul"]},
+      {"name": "On Music", "tier": "one", "aliases": ["De Musica"]},
+      {"name": "On Faith and the Creed", "tier": "one", "aliases": ["De Fide et Symbolo"]},
+      {"name": "On the Usefulness of Believing", "tier": "one", "aliases": ["On the Profit of Believing"]},
+      {"name": "Harmony of the Gospels", "tier": "one", "aliases": ["On the Consensus of the Evangelists", "De Consensu Evangelistarum"]},
+      {"name": "On Patience", "tier": "one", "aliases": []},
+      {"name": "On Continence", "tier": "one", "aliases": []}
+    ],
+    "reject": [
+      {"name": "Summa Theologica", "aliases": ["Summa Theologiae"], "reason": "That's Thomas Aquinas."},
+      {"name": "Institutes", "aliases": ["Institutes of the Christian Religion"], "reason": "That's John Calvin."}
+    ],
+    "learn": {"text": "Augustine of Hippo (354-430) wrote an enormous amount. Confessions tells the story of his conversion as a prayer addressed to God, and The City of God answered pagans who blamed Christianity for the sack of Rome in 410. Near the end of his life, he reviewed all his own writings in the Retractations.", "refs": []}
+  },
+  {
+    "id": "nt-marys",
+    "category": "Bible: People",
+    "text": "Name a specific Mary in the New Testament",
+    "answers": [
+      {"name": "Mary the mother of Jesus", "tier": "flock", "aliases": ["Mother of Jesus", "Virgin Mary", "Mary of Nazareth"]},
+      {"name": "Mary Magdalene", "tier": "fold", "aliases": ["Magdalene", "Mary of Magdala"]},
+      {"name": "Mary of Bethany", "tier": "field", "aliases": ["Mary sister of Martha", "Sister of Martha", "Mary sister of Lazarus"]},
+      {"name": "Mary the wife of Clopas", "tier": "hills", "aliases": ["Mary of Clopas", "Wife of Clopas", "Mary of Cleophas", "Mary wife of Cleophas"]},
+      {"name": "Mary the mother of James", "tier": "hills", "aliases": ["Mary mother of James and Joses", "Mother of James and Joses", "The other Mary"]},
+      {"name": "Mary the mother of John Mark", "tier": "wilderness", "aliases": ["Mary mother of Mark", "Mother of John Mark"]},
+      {"name": "Mary of Rome", "tier": "one", "aliases": ["Mary in Romans 16"]}
+    ],
+    "reject": [
+      {"name": "Mary", "aliases": [], "reason": "Which Mary? Add who she is, like Mary Magdalene."},
+      {"name": "Martha", "aliases": [], "reason": "Martha is Mary of Bethany's sister."}
+    ],
+    "learn": {"text": "Mary was one of the most common names for Jewish women in Jesus' day, so the Gospels have to tell them apart. Mary Magdalene is named for her hometown, Magdala. Another Mary, the mother of John Mark, hosted the church in Jerusalem, and Peter went to her house after an angel freed him from prison.", "refs": ["Luke 8:2", "John 19:25", "Acts 12:12", "Romans 16:6"]}
+  },
+  {
+    "id": "nt-johns",
+    "category": "Bible: People",
+    "text": "Name a specific John in the New Testament",
+    "answers": [
+      {"name": "John the Baptist", "tier": "flock", "aliases": ["John the Baptizer"]},
+      {"name": "John the apostle", "tier": "fold", "aliases": ["John son of Zebedee", "Beloved disciple", "John the Beloved", "John of Patmos", "John the Revelator", "Apostle John", "The apostle John", "John the Apostle"]},
+      {"name": "John Mark", "tier": "field", "aliases": []},
+      {"name": "John the father of Peter", "tier": "hills", "aliases": ["Father of Peter", "Simon son of John"]},
+      {"name": "John of the high priest's family", "tier": "wilderness", "aliases": ["John in Acts 4"]}
+    ],
+    "reject": [
+      {"name": "John", "aliases": [], "reason": "Which John? Add who he is, like John the Baptist."},
+      {"name": "John Calvin", "aliases": ["Calvin"], "reason": "Not in the New Testament."},
+      {"name": "John Wesley", "aliases": ["Wesley"], "reason": "Not in the New Testament."}
+    ],
+    "learn": {"text": "Several Johns appear in the New Testament. John the Baptist prepared the way for Jesus, and John son of Zebedee was one of the Twelve; tradition credits him with the Fourth Gospel, three letters, and Revelation. John Mark wrote the Gospel of Mark, and John's Gospel calls Peter \"Simon son of John.\"", "refs": ["Mark 1:4-8", "Mark 3:17", "Acts 12:12", "John 1:42", "Acts 4:6"]}
+  },
+  {
+    "id": "psalm-terms",
+    "category": "Worship & Music",
+    "text": "Name a musical or title term from the Psalms (like Selah)",
+    "answers": [
+      {"name": "Selah", "tier": "flock", "aliases": []},
+      {"name": "Hallelujah", "tier": "fold", "aliases": ["Alleluia", "Praise the Lord"]},
+      {"name": "Maskil", "tier": "field", "aliases": ["Maschil"]},
+      {"name": "Miktam", "tier": "field", "aliases": ["Michtam"]},
+      {"name": "Shiggaion", "tier": "field", "aliases": []},
+      {"name": "Higgaion", "tier": "field", "aliases": []},
+      {"name": "To the Choirmaster", "tier": "field", "aliases": ["To the Chief Musician", "Chief Musician", "Choirmaster"]},
+      {"name": "Song of Ascents", "tier": "field", "aliases": ["Song of Degrees", "Ascents"]},
+      {"name": "Gittith", "tier": "hills", "aliases": []},
+      {"name": "Sheminith", "tier": "hills", "aliases": []},
+      {"name": "Alamoth", "tier": "hills", "aliases": []},
+      {"name": "Neginoth", "tier": "hills", "aliases": ["Neginah", "Stringed Instruments"]},
+      {"name": "Nehiloth", "tier": "hills", "aliases": ["Flutes"]},
+      {"name": "Shoshannim", "tier": "hills", "aliases": ["Lilies", "Shushan Eduth"]},
+      {"name": "Mahalath", "tier": "hills", "aliases": ["Mahalath Leannoth"]},
+      {"name": "Muth-labben", "tier": "wilderness", "aliases": ["Muthlabben", "Death of the Son"]},
+      {"name": "Jonath-elem-rechokim", "tier": "wilderness", "aliases": ["Jonath elem rechokim", "Dove on Far-off Terebinths"]},
+      {"name": "Aijeleth Shahar", "tier": "wilderness", "aliases": ["Aijeleth Hashahar", "Doe of the Dawn", "Hind of the Morning"]},
+      {"name": "Al-taschith", "tier": "wilderness", "aliases": ["Altaschith", "Do Not Destroy"]},
+      {"name": "Mizmor", "tier": "one", "aliases": []},
+      {"name": "Tehillim", "tier": "one", "aliases": ["Tehillah"]},
+      {"name": "Song of Loves", "tier": "one", "aliases": ["Love Song"]}
+    ],
+    "reject": [
+      {"name": "Amen", "aliases": [], "reason": "Amen appears in Psalms, but it isn't a title or musical term."},
+      {"name": "Hosanna", "aliases": [], "reason": "Hosanna isn't a psalm title term."}
+    ],
+    "learn": {"text": "Many psalms open with titles naming an author, an occasion, or musical directions, like \"for the director of music\" or \"according to gittith.\" The meaning of many of these Hebrew terms, including Selah, is uncertain. Selah appears 71 times in the Psalms and 3 times in Habakkuk.", "refs": ["Psalm 46", "Habakkuk 3"]}
+  },
+  {
+    "id": "bible-trees",
+    "category": "Bible: Things",
+    "text": "Name a tree mentioned in the Bible",
+    "answers": [
+      {"name": "Fig", "tier": "flock", "aliases": ["Fig tree"]},
+      {"name": "Olive", "tier": "flock", "aliases": ["Olive tree"]},
+      {"name": "Cedar", "tier": "fold", "aliases": ["Cedar of Lebanon", "Cedars of Lebanon"]},
+      {"name": "Palm", "tier": "fold", "aliases": ["Palm tree", "Date palm"]},
+      {"name": "Sycamore", "tier": "fold", "aliases": ["Sycamore-fig", "Sycomore"]},
+      {"name": "Oak", "tier": "field", "aliases": ["Oak tree"]},
+      {"name": "Acacia", "tier": "field", "aliases": ["Shittim", "Shittim wood", "Acacia wood"]},
+      {"name": "Almond", "tier": "field", "aliases": ["Almond tree"]},
+      {"name": "Tree of Life", "tier": "field", "aliases": []},
+      {"name": "Tree of the Knowledge of Good and Evil", "tier": "field", "aliases": ["Tree of Knowledge", "Tree of the Knowledge"]},
+      {"name": "Terebinth", "tier": "hills", "aliases": []},
+      {"name": "Willow", "tier": "hills", "aliases": ["Willows"]},
+      {"name": "Cypress", "tier": "hills", "aliases": ["Fir"]},
+      {"name": "Pomegranate", "tier": "hills", "aliases": []},
+      {"name": "Tamarisk", "tier": "hills", "aliases": []},
+      {"name": "Broom tree", "tier": "hills", "aliases": ["Broom", "Juniper"]},
+      {"name": "Mustard", "tier": "hills", "aliases": ["Mustard tree", "Mustard plant"]},
+      {"name": "Poplar", "tier": "wilderness", "aliases": []},
+      {"name": "Myrtle", "tier": "wilderness", "aliases": []},
+      {"name": "Pine", "tier": "wilderness", "aliases": []},
+      {"name": "Apple", "tier": "wilderness", "aliases": ["Apple tree"]},
+      {"name": "Plane tree", "tier": "wilderness", "aliases": ["Plane", "Chestnut"]},
+      {"name": "Algum", "tier": "wilderness", "aliases": ["Almug", "Almug wood", "Algum wood"]},
+      {"name": "Gopher wood", "tier": "wilderness", "aliases": ["Gopher"]},
+      {"name": "Box tree", "tier": "wilderness", "aliases": ["Boxwood"]},
+      {"name": "Thornbush", "tier": "wilderness", "aliases": ["Bramble"]},
+      {"name": "Ebony", "tier": "wilderness", "aliases": []},
+      {"name": "Carob", "tier": "one", "aliases": []},
+      {"name": "Balsam tree", "tier": "one", "aliases": ["Mulberry tree", "Baca"]},
+      {"name": "Holm oak", "tier": "one", "aliases": ["Holm"]},
+      {"name": "Citron wood", "tier": "one", "aliases": ["Thyine wood"]},
+      {"name": "Pistachio", "tier": "one", "aliases": []},
+      {"name": "Walnut", "tier": "one", "aliases": ["Nut tree"]}
+    ],
+    "reject": [
+      {"name": "Christmas tree", "aliases": [], "reason": "Not in the Bible."},
+      {"name": "Maple", "aliases": [], "reason": "Not in the Bible."},
+      {"name": "Redwood", "aliases": [], "reason": "Not in the Bible."}
+    ],
+    "learn": {"text": "Trees run from Genesis to Revelation: the tree of life in Eden, Israel pictured as an olive tree, and Zacchaeus climbing a sycamore-fig to see Jesus. The tree of life returns in Revelation 22, with leaves \"for the healing of the nations.\" Noah's ark was built of \"gopher wood,\" a word whose meaning is uncertain.", "refs": ["Genesis 2:9", "Genesis 6:14", "Romans 11:17-24", "Luke 19:4", "Revelation 22:2"]}
+  },
+  {
+    "id": "bible-weapons",
+    "category": "Bible: Things",
+    "text": "Name a weapon (or improvised weapon) from a Bible fight or battle",
+    "answers": [
+      {"name": "Sling", "tier": "flock", "aliases": ["Slingshot", "Sling and stone", "Stone"]},
+      {"name": "Sword", "tier": "flock", "aliases": []},
+      {"name": "Jawbone", "tier": "fold", "aliases": ["Jawbone of a donkey", "Donkey's jawbone", "Jawbone of an ass"]},
+      {"name": "Spear", "tier": "fold", "aliases": []},
+      {"name": "Bow and arrow", "tier": "fold", "aliases": ["Bow", "Arrows", "Arrow"]},
+      {"name": "Tent peg", "tier": "fold", "aliases": ["Tent stake", "Hammer and tent peg"]},
+      {"name": "Ox goad", "tier": "field", "aliases": ["Oxgoad", "Goad"]},
+      {"name": "Trumpets and jars", "tier": "field", "aliases": ["Torches and jars", "Jars", "Pitchers", "Torches"]},
+      {"name": "Millstone", "tier": "field", "aliases": ["Upper millstone"]},
+      {"name": "Dagger", "tier": "field", "aliases": ["Ehud's dagger", "Short sword"]},
+      {"name": "Javelin", "tier": "field", "aliases": ["Darts"]},
+      {"name": "Shield", "tier": "field", "aliases": []},
+      {"name": "Chariots", "tier": "hills", "aliases": ["Chariot", "Iron chariots"]},
+      {"name": "Battering ram", "tier": "hills", "aliases": ["Battering rams", "Siege ramps"]},
+      {"name": "Club", "tier": "hills", "aliases": ["Mace", "War club", "Staff"]},
+      {"name": "Axe", "tier": "hills", "aliases": ["Battle axe"]},
+      {"name": "Hailstones", "tier": "hills", "aliases": ["Hail", "Large hailstones"]},
+      {"name": "Foxes with torches", "tier": "hills", "aliases": ["Foxes", "Burning foxes"]},
+      {"name": "Catapults", "tier": "wilderness", "aliases": ["Machines for shooting arrows and stones"]}
+    ],
+    "reject": [
+      {"name": "Gun", "aliases": [], "reason": "No guns in the Bible."},
+      {"name": "Plowshares", "aliases": [], "reason": "Swords get beaten INTO plowshares (Isaiah 2:4)."}
+    ],
+    "learn": {"text": "Some of Scripture's most famous victories came with unlikely weapons: Shamgar's ox goad, Samson's donkey jawbone, Jael's tent peg, Gideon's trumpets and jars, and David's sling. The point is usually that the victory came from God, not the weapon. As David told Goliath, \"the battle is the LORD's.\"", "refs": ["Judges 3:31", "Judges 4:21", "Judges 7:16-22", "Judges 15:15", "1 Samuel 17:47"]}
+  },
+  {
+    "id": "inklings",
+    "category": "Books & Authors",
+    "text": "Name a member of the Inklings (C.S. Lewis's writing group)",
+    "answers": [
+      {"name": "C.S. Lewis", "tier": "flock", "aliases": ["Lewis", "Jack Lewis"]},
+      {"name": "J.R.R. Tolkien", "tier": "flock", "aliases": ["Tolkien"]},
+      {"name": "Charles Williams", "tier": "fold", "aliases": ["Williams"]},
+      {"name": "Owen Barfield", "tier": "fold", "aliases": ["Barfield"]},
+      {"name": "Warren Lewis", "tier": "field", "aliases": ["Warnie", "Warnie Lewis", "W.H. Lewis"]},
+      {"name": "Hugo Dyson", "tier": "field", "aliases": ["Dyson"]},
+      {"name": "Christopher Tolkien", "tier": "hills", "aliases": []},
+      {"name": "Nevill Coghill", "tier": "hills", "aliases": ["Coghill"]},
+      {"name": "Robert Havard", "tier": "hills", "aliases": ["Humphrey Havard", "Havard"]},
+      {"name": "Lord David Cecil", "tier": "wilderness", "aliases": ["David Cecil"]},
+      {"name": "Adam Fox", "tier": "wilderness", "aliases": []},
+      {"name": "Colin Hardie", "tier": "wilderness", "aliases": ["Hardie"]},
+      {"name": "John Wain", "tier": "wilderness", "aliases": ["Wain"]},
+      {"name": "Gervase Mathew", "tier": "wilderness", "aliases": []},
+      {"name": "Charles Wrenn", "tier": "wilderness", "aliases": ["C.L. Wrenn", "Wrenn"]},
+      {"name": "James Dundas-Grant", "tier": "wilderness", "aliases": ["Dundas-Grant"]},
+      {"name": "R.B. McCallum", "tier": "wilderness", "aliases": ["McCallum"]},
+      {"name": "Roger Lancelyn Green", "tier": "wilderness", "aliases": ["Lancelyn Green"]}
+    ],
+    "reject": [
+      {"name": "Dorothy Sayers", "aliases": ["Dorothy L. Sayers"], "reason": "She was Lewis's friend, but the Inklings were all men."},
+      {"name": "G.K. Chesterton", "aliases": ["Chesterton"], "reason": "He influenced Lewis, but wasn't an Inkling."},
+      {"name": "George MacDonald", "aliases": ["MacDonald"], "reason": "He influenced Lewis, but died in 1905."}
+    ],
+    "learn": {"text": "The Inklings were a circle of friends who met in Oxford from the 1930s into the late 1940s to read their writing aloud, in Lewis's college rooms and at the Eagle and Child pub. Tolkien read early drafts of The Lord of the Rings to the group. Charles Williams joined when his publisher moved to Oxford during World War II.", "refs": []}
+  },
+  {
+    "id": "passion-week-places",
+    "category": "Bible: Places",
+    "text": "Name a place in the story of Jesus' last week",
+    "answers": [
+      {"name": "Golgotha", "tier": "flock", "aliases": ["Calvary", "Place of the Skull"]},
+      {"name": "Gethsemane", "tier": "flock", "aliases": ["Garden of Gethsemane"]},
+      {"name": "Upper Room", "tier": "fold", "aliases": ["Large upper room"]},
+      {"name": "Temple", "tier": "fold", "aliases": []},
+      {"name": "Mount of Olives", "tier": "fold", "aliases": ["Olivet"]},
+      {"name": "Tomb", "tier": "fold", "aliases": ["Garden Tomb", "Empty Tomb", "Joseph's Tomb"]},
+      {"name": "Bethany", "tier": "field", "aliases": []},
+      {"name": "Praetorium", "tier": "field", "aliases": ["Pilate's Headquarters", "Pilate's palace", "Governor's headquarters"]},
+      {"name": "High Priest's Courtyard", "tier": "field", "aliases": ["Caiaphas's House", "House of Caiaphas", "High Priest's house"]},
+      {"name": "Kidron Valley", "tier": "field", "aliases": ["Kidron", "Brook Kidron"]},
+      {"name": "Bethphage", "tier": "hills", "aliases": []},
+      {"name": "Gabbatha", "tier": "hills", "aliases": ["The Pavement", "Stone Pavement"]},
+      {"name": "Herod's palace", "tier": "hills", "aliases": []},
+      {"name": "Field of Blood", "tier": "hills", "aliases": ["Akeldama", "Aceldama", "Potter's Field"]},
+      {"name": "Emmaus", "tier": "hills", "aliases": ["Road to Emmaus"]},
+      {"name": "House of Annas", "tier": "wilderness", "aliases": ["Annas's house"]},
+      {"name": "House of Simon the Leper", "tier": "wilderness", "aliases": ["Simon the leper's house"]},
+      {"name": "Antonia Fortress", "tier": "one", "aliases": ["Fortress of Antonia"]}
+    ],
+    "reject": [
+      {"name": "Bethlehem", "aliases": [], "reason": "That's where the story starts, not where it ends."},
+      {"name": "Nazareth", "aliases": [], "reason": "Not part of the last week."},
+      {"name": "Cana", "aliases": [], "reason": "Not part of the last week."}
+    ],
+    "learn": {"text": "Jesus' last week moves through a small area in and around Jerusalem. It runs from Bethany and Bethphage at the triumphal entry, to the temple, the upper room, and Gethsemane on the Mount of Olives. Then it moves to the high priest's house, Pilate's headquarters, Golgotha, and the tomb. The Field of Blood was bought with the thirty silver coins Judas threw back.", "refs": ["Mark 11:1-11", "Mark 14:12-72", "Matthew 27:3-8", "John 18-19", "John 20:1-18"]}
   }
 ];

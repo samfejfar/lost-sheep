@@ -11,7 +11,8 @@ What it does:
   2. Checks every prompt for mistakes that would break the game
      or confuse players.
   3. Checks schedule.js (the Daily Walk schedule), if it exists.
-  4. Writes answer_key.txt, a readable list of every prompt and
+  4. Checks each prompt's Learn section (the short explainer).
+  5. Writes answer_key.txt, a readable list of every prompt and
      answer by tier, so you can review tiers in Notepad.
 
 It uses the SAME matching rules as the game (index.html). If you
@@ -56,7 +57,7 @@ NUMBER_WORDS = {
 }
 LEADING_FILLERS = re.compile(
     r"^(the gospel according to|the book of|book of|the gospel of|gospel of|"
-    r"the parable of|parable of|saint|st|king|queen|prophet|prophetess|apostle|mount|mt|river|brook|the|a|an)\s+(?=\S)"
+    r"the parable of|parable of|saint|st|king|queen|prophet|prophetess|mount|mt|river|brook|the|a|an)\s+(?=\S)"
 )
 TRAILING_FILLERS = re.compile(r"\s+(river|brook|mountain)$")
 
@@ -140,6 +141,7 @@ def load_prompts():
 def check(prompts):
     errors, warnings, notes = [], [], []
     close_pairs = []
+    missing_learn = []
     seen_ids = set()
     seen_texts = set()
 
@@ -210,6 +212,15 @@ def check(prompts):
                 if could_typo_match(k1, k2):
                     close_pairs.append(f"{where} \"{k1}\" and \"{k2}\" ({o1} / {o2})")
 
+        # Learn section (optional, but every prompt should have one)
+        learn = p.get("learn")
+        if learn is None:
+            missing_learn.append(pid)
+        elif not isinstance(learn, dict) or not str(learn.get("text", "")).strip():
+            errors.append(f"{where} \"learn\" needs a \"text\" field with the explainer.")
+        elif not isinstance(learn.get("refs", []), list):
+            errors.append(f"{where} \"learn\" refs must be a list, like [\"John 3:16\"].")
+
         # Shape of the prompt
         tiers_used = {a["tier"] for a in p["answers"] if a.get("tier") in TIER_ORDER}
         if len(p["answers"]) < 5:
@@ -217,6 +228,9 @@ def check(prompts):
         if "one" not in tiers_used and len(p["answers"]) >= 15:
             notes.append(f"{where} has {len(p['answers'])} answers but none in The One.")
 
+    if missing_learn:
+        notes.append(f"{len(missing_learn)} prompts don't have a Learn section yet: " + ", ".join(missing_learn[:5])
+                     + (" ..." if len(missing_learn) > 5 else ""))
     return errors, warnings, notes, close_pairs
 
 
@@ -278,6 +292,11 @@ def write_answer_key(prompts):
             for a in answers:
                 alias = f"   (also: {', '.join(a['aliases'])})" if a["aliases"] else ""
                 lines.append(f"      - {a['name']}{alias}")
+        learn = p.get("learn")
+        if isinstance(learn, dict) and learn.get("text"):
+            lines.append(f"   Learn: {learn['text']}")
+            if learn.get("refs"):
+                lines.append(f"   Read: {' / '.join(learn['refs'])}")
         rejects = p.get("reject", [])
         if rejects:
             lines.append("   Rejected")

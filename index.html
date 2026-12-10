@@ -130,6 +130,18 @@
   .reveal .chip { font-size: 1rem; padding: 4px 14px; }
   .reveal .gotaway { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
 
+  /* Learn section */
+  .learn-btn { margin-top: 14px; padding: 8px 14px; font-size: 0.92rem; background: transparent; color: var(--accent); min-height: 40px; }
+  .learn-box {
+    text-align: left; margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: #f6efdf; border: 1px solid var(--line); font-size: 0.96rem; line-height: 1.5;
+  }
+  .learn-box p { margin: 0; }
+  .learn-box .refs, .learn-d .refs { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+  .learn-d { margin-top: 6px; font-size: 0.9rem; line-height: 1.5; }
+  .learn-d summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+  .learn-d p { margin: 6px 0 0; }
+
 
   /* Shepherd trail animation */
   .trail { position: relative; height: 116px; border-radius: 12px; overflow: hidden; margin: 2px 0 0; border: 1px solid var(--line); }
@@ -315,6 +327,8 @@
         <div class="big" id="revealAnswer"></div>
         <div class="pts" id="revealPts"></div>
         <div class="gotaway" id="revealRare"></div>
+        <button class="learn-btn" id="learnBtn" type="button" aria-expanded="false">Learn more</button>
+        <div class="learn-box hidden" id="learnBox"></div>
       </div>
       <div style="margin-top:16px"><button id="nextBtn">Next</button></div>
     </div>
@@ -391,7 +405,7 @@ const NUMBER_WORDS = {
   "third": "3", "3rd": "3", "iii": "3",
 };
 
-const LEADING_FILLERS = /^(the gospel according to|the book of|book of|the gospel of|gospel of|the parable of|parable of|saint|st|king|queen|prophet|prophetess|apostle|mount|mt|river|brook|the|a|an)\s+(?=\S)/;
+const LEADING_FILLERS = /^(the gospel according to|the book of|book of|the gospel of|gospel of|the parable of|parable of|saint|st|king|queen|prophet|prophetess|mount|mt|river|brook|the|a|an)\s+(?=\S)/;
 const TRAILING_FILLERS = /\s+(river|brook|mountain)$/;
 
 function normalize(text) {
@@ -662,6 +676,7 @@ function finishPrompt(answer, typed) {
     $("revealPts").textContent = "+0 steps";
   }
   $("revealRare").textContent = rareLine(result);
+  showLearn(prompt);
   $("nextBtn").textContent = state.current + 1 < state.prompts.length ? "Next" : "See results";
   walkShepherd(answer ? answer.tier : null);
   renderPath();
@@ -710,6 +725,28 @@ function finishWalk() {
   shep.style.transition = "none";
   shep.classList.remove("walking");
   $("revealAfter").classList.add("show");
+}
+
+// Learn section: a short explainer for each prompt (prompt.learn = { text, refs })
+function refsHtml(learn) {
+  return learn.refs && learn.refs.length
+    ? `<p class="refs">Read: ${learn.refs.map(escapeHtml).join(" · ")}</p>` : "";
+}
+function showLearn(prompt) {
+  const btn = $("learnBtn"), box = $("learnBox");
+  const learn = prompt && prompt.learn;
+  box.classList.add("hidden");
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = "Learn more";
+  if (!learn || !learn.text) { btn.classList.add("hidden"); return; }
+  btn.classList.remove("hidden");
+  box.innerHTML = `<p>${escapeHtml(learn.text)}</p>${refsHtml(learn)}`;
+}
+function toggleLearn() {
+  const box = $("learnBox"), btn = $("learnBtn");
+  const open = box.classList.toggle("hidden") === false;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = open ? "Hide" : "Learn more";
 }
 
 // Text for the "one that got away" line
@@ -775,8 +812,11 @@ function showResults(snap) {
       ? `<span class="chip t-${r.tier}">${TIERS[r.tier].emoji} ${r.points}</span>`
       : `<span class="chip t-miss">${MISS_EMOJI} 0</span>`;
     const rare = r.rareExample ? `<div class="rare">${escapeHtml(rareLine(r))}</div>` : "";
+    const learn = p && p.learn && p.learn.text
+      ? `<details class="learn-d"><summary>Learn</summary><p>${escapeHtml(p.learn.text)}</p>${refsHtml(p.learn)}</details>`
+      : "";
     return `<li><div class="q">${escapeHtml(p ? p.text : "")}</div>
-      <div class="a"><span>${r.answerName ? escapeHtml(r.answerName) : "<em>No answer</em>"}</span>${chip}</div>${rare}</li>`;
+      <div class="a"><span>${r.answerName ? escapeHtml(r.answerName) : "<em>No answer</em>"}</span>${chip}</div>${rare}${learn}</li>`;
   }).join("");
 
   $("shareBox").classList.add("hidden");
@@ -833,6 +873,7 @@ $("againBtn").onclick = () => startGame("endless");
 $("homeBtn").onclick = setupHome;
 $("answerForm").addEventListener("submit", submitAnswer);
 $("nextBtn").onclick = nextPrompt;
+$("learnBtn").onclick = toggleLearn;
 
 // Exposed for the checker script
 window.LostSheep = { normalize, matchAnswer, buildIndex };
