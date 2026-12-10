@@ -83,6 +83,23 @@
   .mode-btn span { font-size: 0.9rem; opacity: 0.9; line-height: 1.35; }
   .mode-btn.ghost { background: #fffaf0; }
 
+  /* Theme packs */
+  .packs-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .packs-head h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; margin: 0; }
+  .packs-intro { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+  .pack-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .pack-card {
+    text-align: left; background: #fffaf0; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-height: 44px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .pack-card:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(70,45,15,0.15); }
+  .pack-card .ptitle { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; font-weight: 600; color: var(--accent); }
+  .pack-card .pdesc { font-size: 0.9rem; line-height: 1.4; }
+  .pack-card .pmeta { font-size: 0.8rem; color: var(--muted); }
+  .pack-card .soon { font-size: 0.78rem; color: var(--bad); font-weight: 600; }
+  .small-btn { padding: 8px 14px; font-size: 0.9rem; min-height: 40px; }
+
   /* Home demo trail */
   .demo { margin-bottom: 4px; }
   .demo .shepherd { animation: demoWalk 9s ease-in-out infinite alternate; }
@@ -264,6 +281,11 @@
         <div><strong>Endless Pasture</strong>
         <span>Random prompts. Play as many rounds as you like.</span></div>
       </button>
+      <button class="mode-btn ghost" id="packsBtn">
+        <svg class="icon" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="6" width="20" height="24" rx="2" fill="#c9a37a"/><rect x="9" y="3" width="20" height="24" rx="2" fill="#e8d6a8" stroke="#8c5a3c" stroke-width="1.6"/><line x1="13" y1="10" x2="25" y2="10" stroke="#8c5a3c" stroke-width="1.6"/><line x1="13" y1="15" x2="25" y2="15" stroke="#8c5a3c" stroke-width="1.6"/><line x1="13" y1="20" x2="21" y2="20" stroke="#8c5a3c" stroke-width="1.6"/></svg>
+        <div><strong>Theme Packs</strong>
+        <span>Pick a topic and play prompts made for it.</span></div>
+      </button>
     </div>
     <details class="how">
       <summary>How to play</summary>
@@ -275,6 +297,16 @@
       </ul>
       <table class="tier-table" id="tierTable"></table>
     </details>
+  </section>
+
+  <!-- THEME PACKS -->
+  <section id="packs" class="card hidden">
+    <div class="packs-head">
+      <h2>Theme Packs</h2>
+      <button class="ghost small-btn" id="packsHomeBtn">Home</button>
+    </div>
+    <p class="packs-intro">Each round picks 7 prompts from the pack, so you can play a pack again and again.</p>
+    <div class="pack-grid" id="packGrid"></div>
   </section>
 
   <!-- GAME -->
@@ -358,6 +390,7 @@
 
 <script src="prompts.js"></script>
 <script src="schedule.js"></script>
+<script src="packs.js"></script>
 <script>
 // =============================================================
 // Settings
@@ -550,8 +583,38 @@ function dailyPrompts(date) {
   return pickPrompts(seededRandom("lost-sheep-" + date));
 }
 
+// Prompts marked "packOnly" appear only inside their theme pack,
+// never in the Daily Walk or Endless Pasture.
 function pickPrompts(rand) {
-  return shuffle(PROMPTS, rand).slice(0, Math.min(ROUND_SIZE, PROMPTS.length));
+  const pool = PROMPTS.filter(p => !p.packOnly);
+  return shuffle(pool, rand).slice(0, Math.min(ROUND_SIZE, pool.length));
+}
+
+// ---------------- Theme packs ----------------
+function allPacks() { return typeof PACKS !== "undefined" && Array.isArray(PACKS) ? PACKS : []; }
+function packById(id) { return allPacks().find(p => p.id === id); }
+function packPrompts(pack) { return pack.prompts.map(promptById).filter(Boolean); }
+function packBest(id) { const all = store.get("lostsheep-pack-best") || {}; return all[id] || 0; }
+function setPackBest(id, score) {
+  const all = store.get("lostsheep-pack-best") || {};
+  if (score > (all[id] || 0)) { all[id] = score; store.set("lostsheep-pack-best", all); }
+}
+function showPacks() {
+  const grid = $("packGrid");
+  grid.innerHTML = allPacks().map(pack => {
+    const count = packPrompts(pack).length;
+    const best = packBest(pack.id);
+    const meta = `${count} prompts` + (best ? ` · Best: ${best}` : "");
+    const soon = pack.premium ? `<span class="soon">Coming soon</span>` : "";
+    return `<button class="pack-card" data-pack="${escapeHtml(pack.id)}"${pack.premium ? " disabled" : ""}>
+      <span class="ptitle">${escapeHtml(pack.title)}</span>
+      <span class="pdesc">${escapeHtml(pack.description || "")}</span>
+      <span class="pmeta">${escapeHtml(meta)}</span>${soon}</button>`;
+  }).join("") || `<p class="packs-intro">No packs yet.</p>`;
+  grid.querySelectorAll(".pack-card").forEach(btn => {
+    btn.onclick = () => startGame("pack", btn.dataset.pack);
+  });
+  show("packs");
 }
 
 // =============================================================
@@ -563,26 +626,39 @@ let timerHandle = null;
 const $ = id => document.getElementById(id);
 
 function show(section) {
-  for (const id of ["home", "game", "results"]) $(id).classList.toggle("hidden", id !== section);
+  for (const id of ["home", "packs", "game", "results"]) $(id).classList.toggle("hidden", id !== section);
 }
 
-function startGame(mode) {
+function startGame(mode, packId) {
   const date = todayString();
   if (mode === "daily") {
     const saved = store.get("lostsheep-daily");
     if (saved && saved.date === date) { showResults(saved.state); return; }
   }
-  const prompts = mode === "daily" ? dailyPrompts(date) : pickPrompts(Math.random);
+  let prompts;
+  const pack = mode === "pack" ? packById(packId) : null;
+  if (mode === "pack") {
+    if (!pack) { showPacks(); return; }
+    prompts = shuffle(packPrompts(pack), Math.random).slice(0, ROUND_SIZE);
+  } else {
+    prompts = mode === "daily" ? dailyPrompts(date) : pickPrompts(Math.random);
+  }
   state = {
-    mode, date,
+    mode, date, packId: pack ? pack.id : null,
     day: dayNumber(date),
     prompts: prompts.map(p => p.id),
     current: 0,
     results: [], // { answerName, typed, tier, points }
   };
   show("game");
-  $("modeLabel").textContent = mode === "daily" ? `Daily Walk #${state.day}` : "Endless Pasture";
+  $("modeLabel").textContent = modeTitle(state);
   askPrompt();
+}
+
+function modeTitle(snap) {
+  if (snap.mode === "daily") return `Daily Walk #${snap.day}`;
+  if (snap.mode === "pack") { const pk = packById(snap.packId); return pk ? pk.title : "Theme Pack"; }
+  return "Endless Pasture";
 }
 
 function promptById(id) { return PROMPTS.find(p => p.id === id); }
@@ -767,10 +843,11 @@ function nextPrompt() {
 
 function endGame() {
   const snapshot = {
-    mode: state.mode, date: state.date, day: state.day,
+    mode: state.mode, date: state.date, day: state.day, packId: state.packId,
     prompts: state.prompts, results: state.results,
   };
   if (state.mode === "daily") store.set("lostsheep-daily", { date: state.date, state: snapshot });
+  if (state.mode === "pack") setPackBest(state.packId, snapshot.results.reduce((s, r) => s + r.points, 0));
   const best = store.get("lostsheep-best") || 0;
   const total = snapshot.results.reduce((s, r) => s + r.points, 0);
   if (total > best) store.set("lostsheep-best", total);
@@ -790,7 +867,8 @@ function shareText(snap) {
   const total = snap.results.reduce((s, r) => s + r.points, 0);
   const max = snap.prompts.length * 100;
   const grid = snap.results.map(r => r.tier ? TIERS[r.tier].emoji : MISS_EMOJI).join("");
-  const title = snap.mode === "daily" ? `The Lost Sheep #${snap.day}` : "The Lost Sheep (Endless)";
+  const title = snap.mode === "daily" ? `The Lost Sheep #${snap.day}`
+    : snap.mode === "pack" ? `The Lost Sheep: ${modeTitle(snap)}` : "The Lost Sheep (Endless)";
   return `${title}\n${grid}\n${total}/${max} steps\n${GAME_URL}`;
 }
 
@@ -800,7 +878,7 @@ function showResults(snap) {
   show("results");
   const total = snap.results.reduce((s, r) => s + r.points, 0);
   const max = snap.prompts.length * 100;
-  $("resultsMode").textContent = snap.mode === "daily" ? `Daily Walk #${snap.day}` : "Endless Pasture";
+  $("resultsMode").textContent = modeTitle(snap);
   $("scoreBig").textContent = total;
   $("scoreSub").textContent = `You walked ${total} of ${max} steps`;
   $("verdict").textContent = verdictFor(total, max);
@@ -833,7 +911,15 @@ function showResults(snap) {
       navigator.clipboard.writeText(text).then(() => { $("shareBtn").textContent = "Copied!"; }, fallback);
     } catch (e) { fallback(); }
   };
-  $("dailyNote").textContent = snap.mode === "daily" ? "Come back tomorrow for a new Daily Walk." : "";
+  $("dailyNote").textContent = snap.mode === "daily" ? "Come back tomorrow for a new Daily Walk."
+    : snap.mode === "pack" ? `Your best in this pack: ${packBest(snap.packId)} steps` : "";
+  if (snap.mode === "pack") {
+    $("againBtn").textContent = "Play this pack again";
+    $("againBtn").onclick = () => startGame("pack", snap.packId);
+  } else {
+    $("againBtn").textContent = "Play Endless Pasture";
+    $("againBtn").onclick = () => startGame("endless");
+  }
 }
 
 function escapeHtml(s) {
@@ -854,6 +940,7 @@ function setupDemo() {
 
 function setupHome() {
   setupDemo();
+  $("packsBtn").classList.toggle("hidden", allPacks().length === 0);
   $("tierTable").innerHTML = TIER_ORDER.map(t =>
     `<tr><td><span class="chip t-${t}">${TIERS[t].emoji} ${TIERS[t].label}</span></td><td>${TIERS[t].blurb}</td><td>${TIERS[t].points}</td></tr>`
   ).join("");
@@ -869,8 +956,9 @@ function setupHome() {
 
 $("dailyBtn").onclick = () => startGame("daily");
 $("endlessBtn").onclick = () => startGame("endless");
-$("againBtn").onclick = () => startGame("endless");
 $("homeBtn").onclick = setupHome;
+$("packsBtn").onclick = showPacks;
+$("packsHomeBtn").onclick = setupHome;
 $("answerForm").addEventListener("submit", submitAnswer);
 $("nextBtn").onclick = nextPrompt;
 $("learnBtn").onclick = toggleLearn;

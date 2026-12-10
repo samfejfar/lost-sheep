@@ -12,7 +12,8 @@ What it does:
      or confuse players.
   3. Checks schedule.js (the Daily Walk schedule), if it exists.
   4. Checks each prompt's Learn section (the short explainer).
-  5. Writes answer_key.txt, a readable list of every prompt and
+  5. Checks packs.js (the theme packs), if it exists.
+  6. Writes answer_key.txt, a readable list of every prompt and
      answer by tier, so you can review tiers in Notepad.
 
 It uses the SAME matching rules as the game (index.html). If you
@@ -35,6 +36,8 @@ HERE = Path(__file__).resolve().parent
 PROMPTS_FILE = HERE / "prompts.js"
 ANSWER_KEY_FILE = HERE / "answer_key.txt"
 SCHEDULE_FILE = HERE / "schedule.js"
+PACKS_FILE = HERE / "packs.js"
+ROUND_SIZE = 7
 MIN_DAYS_AHEAD = 7
 
 TIER_ORDER = ["flock", "fold", "field", "hills", "wilderness", "one"]
@@ -251,12 +254,17 @@ def check_schedule(prompts):
         return errors, warnings, notes
 
     known = {p["id"] for p in prompts}
+    pack_only = {p["id"] for p in prompts if p.get("packOnly")}
     for i, day in enumerate(days, start=1):
         d = (start_date + timedelta(days=i - 1)).isoformat()
         for pid in day:
             if pid not in known:
                 errors.append(f"[schedule] Day {i} ({d}) uses \"{pid}\", which isn't in prompts.js. "
                               "Did you rename or delete a prompt? Put it back, or that day breaks.")
+        for pid in day:
+            if pid in pack_only:
+                errors.append(f"[schedule] Day {i} ({d}) uses \"{pid}\", which is pack-only. "
+                              "Pack-only prompts shouldn't be in the Daily Walk.")
         if len(set(day)) != len(day):
             errors.append(f"[schedule] Day {i} ({d}) uses the same prompt twice.")
         if len(day) != 7:
@@ -273,17 +281,62 @@ def check_schedule(prompts):
         notes.append(f"[schedule] Daily Walks are locked in through {last_date.isoformat()} ({ahead} days from today).")
 
     used = {pid for day in days for pid in day}
-    unused = known - used
+    unused = known - used - pack_only
     if unused:
         notes.append(f"[schedule] {len(unused)} prompts aren't scheduled yet. "
                      "They'll be used first the next time you run schedule_prompts.py.")
     return errors, warnings, notes
 
 
+def check_packs(prompts):
+    errors, warnings, notes = [], [], []
+    pack_only = {p["id"] for p in prompts if p.get("packOnly")}
+    if not PACKS_FILE.exists():
+        if pack_only:
+            warnings.append("Some prompts are pack-only, but there's no packs.js file.")
+        return errors, warnings, notes
+    text = PACKS_FILE.read_text(encoding="utf-8")
+    marker = "const PACKS = "
+    start, end = text.find(marker), text.rfind(";")
+    try:
+        packs = json.loads(text[start + len(marker): end])
+    except ValueError as e:
+        errors.append(f"packs.js has a formatting mistake ({e}). Check for a missing comma or quote.")
+        return errors, warnings, notes
+    known = {p["id"] for p in prompts}
+    seen_packs, in_a_pack = set(), set()
+    for pack in packs:
+        pid = pack.get("id", "(no id)")
+        where = f"[pack {pid}]"
+        for field in ("id", "title", "prompts"):
+            if field not in pack:
+                errors.append(f"{where} is missing \"{field}\".")
+        if pid in seen_packs:
+            errors.append(f"{where} uses the same id as another pack.")
+        seen_packs.add(pid)
+        ids = pack.get("prompts", [])
+        if len(set(ids)) != len(ids):
+            errors.append(f"{where} lists the same prompt twice.")
+        for qid in ids:
+            if qid not in known:
+                errors.append(f"{where} uses \"{qid}\", which isn't in prompts.js.")
+            in_a_pack.add(qid)
+        valid = [q for q in set(ids) if q in known]
+        if len(valid) < ROUND_SIZE:
+            errors.append(f"{where} has only {len(valid)} prompts. A pack needs at least {ROUND_SIZE} to fill a round.")
+        elif len(valid) < 12:
+            notes.append(f"{where} has {len(valid)} prompts. 12 or more keeps replays from feeling repetitive.")
+    for qid in sorted(pack_only - in_a_pack):
+        warnings.append(f"\"{qid}\" is pack-only but isn't in any pack, so players will never see it.")
+    notes.append(f"{len(packs)} theme packs, {len(pack_only)} pack-only prompts.")
+    return errors, warnings, notes
+
+
 def write_answer_key(prompts):
     lines = ["THE LOST SHEEP - ANSWER KEY", f"{len(prompts)} prompts", "=" * 60, ""]
     for n, p in enumerate(prompts, start=1):
-        lines.append(f"{n}. {p['text']}   [{p['category']}]  id: {p['id']}")
+        tag = "  (PACK ONLY)" if p.get("packOnly") else ""
+        lines.append(f"{n}. {p['text']}   [{p['category']}]  id: {p['id']}{tag}")
         for tier in TIER_ORDER:
             answers = [a for a in p["answers"] if a["tier"] == tier]
             if not answers:
@@ -316,6 +369,10 @@ def main():
     errors += s_errors
     warnings += s_warnings
     notes += s_notes
+    k_errors, k_warnings, k_notes = check_packs(prompts)
+    errors += k_errors
+    warnings += k_warnings
+    notes += k_notes
     show_details = "--details" in sys.argv
     if close_pairs:
         if show_details:

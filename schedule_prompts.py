@@ -14,6 +14,7 @@ Rules it follows:
     (prompts that were never used come first). New prompts you add show
     up in the next days it adds.
   - At most 2 prompts from the same category on one day, when possible.
+  - Prompts marked "packOnly" are skipped. They only appear in theme packs.
   - The result is the same every time you run it with the same files.
 
 Run check_prompts.py afterward to make sure everything is valid.
@@ -94,6 +95,8 @@ def main():
     args = parser.parse_args()
 
     prompts = read_js_value(PROMPTS_FILE, "PROMPTS")
+    # Pack-only prompts belong to theme packs and never appear in the Daily Walk
+    prompts = [p for p in prompts if not p.get("packOnly")]
     if len(prompts) < PER_DAY:
         print(f"ERROR: Need at least {PER_DAY} prompts to make a schedule.")
         sys.exit(1)
