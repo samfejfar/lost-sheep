@@ -3,7 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Lost Sheep</title>
+<title>The Lost Sheep: Bible Trivia Game Where Rare Answers Win</title>
+<meta name="description" content="A free Bible and church history trivia game where rare answers score higher. Name an obscure judge, prophet, or Reformer, and watch the shepherd walk farther to find the lost sheep. Daily puzzle, endless mode, and theme packs.">
+<link rel="canonical" href="https://samfejfar.github.io/lost-sheep/">
+<meta name="theme-color" content="#6b4f2a">
+<!-- Link previews (texts, Discord, social media) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Lost Sheep">
+<meta property="og:title" content="The Lost Sheep: Bible Trivia Where Rare Answers Win">
+<meta property="og:description" content="A free Bible and church history trivia game where rare answers score higher. Name an obscure judge, prophet, or Reformer, and watch the shepherd walk farther to find the lost sheep. Daily puzzle, endless mode, and theme packs.">
+<meta property="og:url" content="https://samfejfar.github.io/lost-sheep/">
+<meta property="og:image" content="https://samfejfar.github.io/lost-sheep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shepherd walking across golden hills toward a lost sheep, with the title The Lost Sheep">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Lost Sheep: Bible Trivia Where Rare Answers Win">
+<meta name="twitter:description" content="A free Bible and church history trivia game where rare answers score higher. Name an obscure judge, prophet, or Reformer, and watch the shepherd walk farther to find the lost sheep. Daily puzzle, endless mode, and theme packs.">
+<meta name="twitter:image" content="https://samfejfar.github.io/lost-sheep/preview.png">
+<!-- Google Search Console verification tag goes here -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "The Lost Sheep",
+ "url": "https://samfejfar.github.io/lost-sheep/", "applicationCategory": "GameApplication", "operatingSystem": "Any",
+ "description": "A free Bible and church history trivia game where rare answers score higher. Name an obscure judge, prophet, or Reformer, and watch the shepherd walk farther to find the lost sheep. Daily puzzle, endless mode, and theme packs.", "author": {"@type": "Person", "name": "Sam Fejfar"},
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
 <meta name="claude:search" content="A Bible and church-history trivia game where rare answers score more than obvious ones. Players get seven open-ended prompts, 25 seconds each, and earn points by answer rarity from The Flock up to The One. Includes a Daily Walk shared by everyone and an unlimited Endless Pasture mode. Similar to Krillion or Pointless.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +68,7 @@
     position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
     background: linear-gradient(180deg, #9ec8dc 0%, #cfe2dc 30%, #f5e2b4 56%, #f3cf98 72%, #eebd85 100%);
   }
-  .backdrop svg { position: absolute; left: 0; width: 100%; display: block; }
+  .backdrop svg { position: absolute; left: 0; width: 100%; display: block; overflow: visible; }
   .backdrop .sky { top: 0; height: 46vh; }
   .backdrop .land-bg { bottom: 0; height: 44vh; min-height: 230px; }
   .backdrop .clouds { animation: drift 90s linear infinite alternate; }
@@ -212,6 +236,13 @@
   .actions { display: grid; gap: 10px; margin-top: 18px; }
   .share-box { width: 100%; font-family: inherit; font-size: 0.95rem; padding: 10px; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; resize: none; }
   .note { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  .about {
+    margin-top: 18px; padding: 16px 18px; border-radius: 14px; font-size: 0.92rem; line-height: 1.55;
+    background: rgba(251, 246, 236, 0.92); border: 1px solid rgba(160, 130, 90, 0.25);
+  }
+  .about h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; margin: 0 0 6px; }
+  .about p { margin: 0 0 8px; }
+  .about p:last-child { margin-bottom: 0; }
   footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 22px; font-style: italic; }
 </style>
 </head>
@@ -385,6 +416,12 @@
     <div class="note" id="dailyNote"></div>
   </section>
 
+  <section class="about" id="about">
+    <h2>About The Lost Sheep</h2>
+    <p>The Lost Sheep is a free Bible trivia game where the rarest correct answer wins. Instead of one right answer, each prompt has dozens: name a book of the Bible, a judge of Israel, a parable of Jesus, a Protestant Reformer, or a C.S. Lewis book. Obvious answers like Moses or Genesis keep you near the flock. Deep cuts like Shamgar, Obadiah, or Huldah take you all the way to The One.</p>
+    <p>Play the Daily Walk, the same seven prompts for everyone each day, or keep going in Endless Pasture. Theme packs cover the life of Jesus, church history and the Restoration Movement, and C.S. Lewis and classic Christian books. After every answer, a short Learn section explains the prompt with Scripture references, so it works as a Bible study game for youth groups, small groups, and Bible college students as well as a daily puzzle.</p>
+    <p>Inspired by Jesus' parable in Luke 15: the shepherd leaves the ninety-nine to find the one.</p>
+  </section>
   <footer>"…until he finds it." Luke 15:4</footer>
 </div>
 
@@ -627,6 +664,7 @@ const $ = id => document.getElementById(id);
 
 function show(section) {
   for (const id of ["home", "packs", "game", "results"]) $(id).classList.toggle("hidden", id !== section);
+  $("about").classList.toggle("hidden", section !== "home");
 }
 
 function startGame(mode, packId) {
