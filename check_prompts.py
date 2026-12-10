@@ -18,6 +18,8 @@ What it does:
 
 It uses the SAME matching rules as the game (index.html). If you
 ever change the matching rules in the game, change them here too.
+(The game also has a "real-name guard": a name that exists anywhere
+in the game is never typo-corrected into a different answer.)
 
 Problems are labeled:
   ERROR   - must fix (the game may score something wrong)
@@ -86,11 +88,19 @@ def normalize(text):
 
 
 def allowed_typos(length):
-    if length < 5:
+    if length < 4:
         return 0
-    if length < 9:
+    if length < 7:
         return 1
-    return 2
+    if length < 11:
+        return 2
+    return 3
+
+
+def compact(key):
+    """Looser form used for typo matching: no spaces, no final 's'."""
+    key = key.replace(" ", "")
+    return key[:-1] if key.endswith("s") else key
 
 
 def edit_distance(a, b):
@@ -108,6 +118,9 @@ def edit_distance(a, b):
 
 def could_typo_match(a, b):
     """True if a typo of one could be accepted as the other."""
+    a, b = compact(a), compact(b)
+    if a == b:
+        return True
     limit = min(allowed_typos(len(a)), allowed_typos(len(b)))
     if limit == 0 or abs(len(a) - len(b)) > limit:
         return False
@@ -212,7 +225,10 @@ def check(prompts):
                 (k1, o1), (k2, o2) = unique[i], unique[j]
                 if o1 == o2 or k1 == k2:
                     continue
-                if could_typo_match(k1, k2):
+                if compact(k1) == compact(k2):
+                    notes.append(f"{where} \"{k1}\" and \"{k2}\" look alike once spaces and a final 's' "
+                                 f"are ignored ({o1} / {o2}). Both still work when typed exactly.")
+                elif could_typo_match(k1, k2):
                     close_pairs.append(f"{where} \"{k1}\" and \"{k2}\" ({o1} / {o2})")
 
         # Learn section (optional, but every prompt should have one)

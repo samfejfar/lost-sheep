@@ -325,6 +325,7 @@
         <li>Obvious answers keep you near the flock. Rare answers take you into the wilderness.</li>
         <li>If your answer isn't on the list, keep trying until time runs out.</li>
         <li>If the timer runs out, that prompt scores 0.</li>
+        <li id="reportNote" class="hidden">Answers the game doesn't recognize are sent anonymously (just the prompt and what you typed) so missing answers can be added.</li>
       </ul>
       <table class="tier-table" id="tierTable"></table>
     </details>
@@ -437,6 +438,36 @@ const SECONDS_PER_PROMPT = 25;
 const LAUNCH_DATE = "2026-12-09"; // Daily Walk #1
 const GAME_URL = "samfejfar.github.io/lost-sheep"; // shown at the end of shared results
 
+// -------------------------------------------------------------
+// Answer reports: answers the game doesn't recognize are sent to
+// a Google Form you own, so you can review them in a Google Sheet.
+// Leave "url" empty to switch reporting off.
+// -------------------------------------------------------------
+const REPORT_FORM = {
+  url: "",        // https://docs.google.com/forms/d/e/.../formResponse
+  prompt: "",     // entry.123... for the "Prompt" question
+  answer: "",     // entry.456... for the "Answer" question
+  mode: "",       // entry.789... for the "Mode" question
+};
+const REPORT_LIMIT = 40;          // most reports one visit can send
+const reportedThisVisit = new Set();
+
+function reportMiss(promptId, typed, why) {
+  if (!REPORT_FORM.url || !REPORT_FORM.prompt || !REPORT_FORM.answer) return;
+  const text = String(typed).trim().slice(0, 80);
+  if (text.length < 2) return;
+  const key = promptId + "|" + normalize(text);
+  if (reportedThisVisit.has(key) || reportedThisVisit.size >= REPORT_LIMIT) return;
+  reportedThisVisit.add(key);
+  const body = new URLSearchParams();
+  body.append(REPORT_FORM.prompt, promptId);
+  body.append(REPORT_FORM.answer, text);
+  if (REPORT_FORM.mode) body.append(REPORT_FORM.mode, (state && state.mode ? state.mode : "") + (why ? " / " + why : ""));
+  try {
+    fetch(REPORT_FORM.url, { method: "POST", mode: "no-cors", body }).catch(() => {});
+  } catch (e) { /* reporting is best-effort; never interrupt the game */ }
+}
+
 const TIERS = {
   flock:      { label: "The Flock",      points: 5,   emoji: "🐑", blurb: "Everyone says it" },
   fold:       { label: "The Fold",       points: 15,  emoji: "🏡", blurb: "Very familiar" },
@@ -517,10 +548,19 @@ function editDistance(a, b) {
   return prev[b.length];
 }
 
+// How many typos to forgive, based on the answer's length
+// (counted without spaces). Very short names stay exact (Asa vs Ada).
 function allowedTypos(length) {
-  if (length < 5) return 0;   // short names must be exact (Asa vs Ada)
-  if (length < 9) return 1;
-  return 2;
+  if (length < 4) return 0;
+  if (length < 7) return 1;
+  if (length < 11) return 2;
+  return 3;
+}
+
+// A looser form used for typo matching: no spaces or hyphens, and no
+// final "s", so "self control", "selfcontrol", "Psalm" and "Psalms" line up.
+function compact(key) {
+  return key.replace(/ /g, "").replace(/s$/, "");
 }
 
 // Build a lookup table for each prompt once.
@@ -529,7 +569,7 @@ function buildIndex(prompt) {
   const entries = [];
   const add = (text, kind, target) => {
     const key = normalize(text);
-    if (key && !entries.some(e => e.key === key)) entries.push({ key, kind, target });
+    if (key && !entries.some(e => e.key === key)) entries.push({ key, compact: compact(key), kind, target });
   };
   for (const ans of prompt.answers) {
     for (const k of [ans.name, ...ans.aliases]) add(k, "answer", ans);
@@ -539,6 +579,23 @@ function buildIndex(prompt) {
   }
   return entries;
 }
+
+// Every name and title in the whole game (answers, aliases, rejects),
+// built once. Used by the real-name guard in matchAnswer.
+let KNOWN_KEYS = null, KNOWN_COMPACTS = null;
+function buildKnown() {
+  KNOWN_KEYS = new Set(); KNOWN_COMPACTS = new Set();
+  for (const q of PROMPTS) {
+    for (const a of [...q.answers, ...(q.reject || [])]) {
+      for (const k of [a.name, ...(a.aliases || [])]) {
+        const key = normalize(k);
+        if (key) { KNOWN_KEYS.add(key); KNOWN_COMPACTS.add(compact(key)); }
+      }
+    }
+  }
+}
+function knownKeys() { if (!KNOWN_KEYS) buildKnown(); return KNOWN_KEYS; }
+function knownCompacts() { if (!KNOWN_COMPACTS) buildKnown(); return KNOWN_COMPACTS; }
 
 // Returns one of:
 //   { kind: "answer", answer }    a valid answer
@@ -554,14 +611,26 @@ function matchAnswer(input, index) {
   // 1. Exact match wins
   const exact = index.find(e => e.key === guess);
   if (exact) return result(exact);
-  // 2. Typo match, but only if it points to exactly one thing
+  // 2. Same once spaces, hyphens and a final "s" are ignored
+  //    (skipped for real names, so "Annas" never becomes "Anna")
+  const g = compact(guess);
+  const isKnown = knownKeys().has(guess);
+  const loose = isKnown ? [] : index.filter(e => e.compact === g);
+  const looseTargets = [...new Set(loose.map(e => e.target))];
+  if (looseTargets.length === 1) return result(loose[0]);
+  if (looseTargets.length > 1) return { kind: "ambiguous" };
+  // 3. Typo match, but only if it points to exactly one thing.
+  //    Real-name guard: if the player typed a name or title that exists
+  //    somewhere in the game (like "Rahab" or "Simeon"), it's a different
+  //    answer, not a typo, so don't correct it into something else.
+  if (isKnown || knownCompacts().has(g)) return null;
   let best = Infinity;
   let hits = [];
   for (const e of index) {
-    const limit = Math.min(allowedTypos(e.key.length), allowedTypos(guess.length));
+    const limit = Math.min(allowedTypos(e.compact.length), allowedTypos(g.length));
     if (limit === 0) continue;
-    if (Math.abs(e.key.length - guess.length) > limit) continue;
-    const d = editDistance(guess, e.key);
+    if (Math.abs(e.compact.length - g.length) > limit) continue;
+    const d = editDistance(g, e.compact);
     if (d > limit) continue;
     if (d < best) { best = d; hits = [e]; }
     else if (d === best && !hits.some(h => h.target === e.target)) hits.push(e);
@@ -746,6 +815,8 @@ function submitAnswer(e) {
   if (!typed) return;
   const match = matchAnswer(typed, state.index);
   if (!match || match.kind !== "answer") {
+    if (!match) reportMiss(state.prompts[state.current], typed, "not on list");
+    else if (match.kind === "ambiguous") reportMiss(state.prompts[state.current], typed, "be more specific");
     let msg = `"${typed}" isn't on the list. Try again.`;
     if (match && match.kind === "ambiguous") msg = `"${typed}" is close to more than one answer. Be more specific.`;
     if (match && match.kind === "reject") msg = (match.reason ? match.reason + " " : `"${typed}" doesn't count. `) + "Try again.";
@@ -978,6 +1049,7 @@ function setupDemo() {
 
 function setupHome() {
   setupDemo();
+  $("reportNote").classList.toggle("hidden", !REPORT_FORM.url);
   $("packsBtn").classList.toggle("hidden", allPacks().length === 0);
   $("tierTable").innerHTML = TIER_ORDER.map(t =>
     `<tr><td><span class="chip t-${t}">${TIERS[t].emoji} ${TIERS[t].label}</span></td><td>${TIERS[t].blurb}</td><td>${TIERS[t].points}</td></tr>`

@@ -752,7 +752,7 @@ const PROMPTS = [
     "text": "Name a mountain or hill in the Bible",
     "answers": [
       {"name": "Sinai", "tier": "flock", "aliases": []},
-      {"name": "Mount of Olives", "tier": "flock", "aliases": ["Olivet", "Olives"]},
+      {"name": "Mount of Olives", "tier": "flock", "aliases": ["Olivet", "Olives", "Olive", "Mount of Olive"]},
       {"name": "Zion", "tier": "flock", "aliases": ["Sion"]},
       {"name": "Ararat", "tier": "fold", "aliases": []},
       {"name": "Carmel", "tier": "fold", "aliases": []},
@@ -824,7 +824,7 @@ const PROMPTS = [
       {"name": "Eshcol", "tier": "one", "aliases": []},
       {"name": "Sorek", "tier": "one", "aliases": []},
       {"name": "Shihor", "tier": "one", "aliases": ["Sihor"]},
-      {"name": "Brook of the Willows", "tier": "one", "aliases": ["Willows"]}
+      {"name": "Brook of the Willows", "tier": "one", "aliases": ["Willows", "Willow", "Brook of the Willow"]}
     ],
     "reject": [
       {"name": "Red Sea", "aliases": [], "reason": "That's a sea, not a river."}
@@ -909,7 +909,7 @@ const PROMPTS = [
       {"name": "Interpretation of Tongues", "tier": "hills", "aliases": ["Interpretation", "Interpreting Tongues"]},
       {"name": "Apostle", "tier": "hills", "aliases": ["Apostles", "Apostleship"]},
       {"name": "Administration", "tier": "hills", "aliases": ["Governments", "Guidance", "Administrating"]},
-      {"name": "Helps", "tier": "hills", "aliases": ["Helping", "Helping Others"]},
+      {"name": "Helps", "tier": "hills", "aliases": ["Helping", "Helping Others", "Help"]},
       {"name": "Speaking", "tier": "wilderness", "aliases": ["Speaking God's Words"]},
       {"name": "Hospitality", "tier": "wilderness", "aliases": []},
       {"name": "Celibacy", "tier": "one", "aliases": ["Singleness", "Being Single"]}
@@ -1042,7 +1042,7 @@ const PROMPTS = [
       {"name": "Solitude", "tier": "field", "aliases": []},
       {"name": "Simplicity", "tier": "field", "aliases": []},
       {"name": "Service", "tier": "field", "aliases": []},
-      {"name": "Confession", "tier": "field", "aliases": []},
+      {"name": "Confession", "tier": "field", "aliases": ["Confessions"]},
       {"name": "Submission", "tier": "hills", "aliases": []},
       {"name": "Celebration", "tier": "hills", "aliases": []},
       {"name": "Guidance", "tier": "hills", "aliases": []}
@@ -2224,7 +2224,7 @@ const PROMPTS = [
       {"name": "Day of Atonement", "tier": "fold", "aliases": ["Atonement", "Yom Kippur"]},
       {"name": "Feast of Unleavened Bread", "tier": "field", "aliases": ["Unleavened Bread"]},
       {"name": "Purim", "tier": "field", "aliases": []},
-      {"name": "Feast of Trumpets", "tier": "field", "aliases": ["Trumpets", "Rosh Hashanah", "Rosh Hashana"]},
+      {"name": "Feast of Trumpets", "tier": "field", "aliases": ["Trumpets", "Rosh Hashanah", "Rosh Hashana", "Trumpet", "Feast of Trumpet"]},
       {"name": "Firstfruits", "tier": "hills", "aliases": ["First Fruits", "Feast of Firstfruits"]},
       {"name": "Feast of Dedication", "tier": "hills", "aliases": ["Dedication", "Hanukkah", "Chanukah", "Festival of Lights"]},
       {"name": "Sabbath", "tier": "hills", "aliases": ["Shabbat"]},
@@ -2264,7 +2264,7 @@ const PROMPTS = [
       {"name": "Urim and Thummim", "tier": "wilderness", "aliases": ["Urim", "Thummim"]},
       {"name": "Jar of Manna", "tier": "wilderness", "aliases": ["Pot of Manna", "Manna"]},
       {"name": "Aaron's Rod", "tier": "wilderness", "aliases": ["Aaron's Staff", "Aaron's Rod That Budded"]},
-      {"name": "Tent pegs", "tier": "wilderness", "aliases": ["Pegs"]},
+      {"name": "Tent pegs", "tier": "wilderness", "aliases": ["Pegs", "Tent peg"]},
       {"name": "Frames", "tier": "wilderness", "aliases": ["Boards", "Planks"]},
       {"name": "Coverings", "tier": "wilderness", "aliases": ["Covering", "Goat hair curtains", "Rams' skins"]},
       {"name": "Wick trimmers", "tier": "wilderness", "aliases": ["Snuffers"]},
@@ -3699,7 +3699,7 @@ const PROMPTS = [
       {"name": "Jawbone", "tier": "fold", "aliases": ["Jawbone of a donkey", "Donkey's jawbone", "Jawbone of an ass"]},
       {"name": "Spear", "tier": "fold", "aliases": []},
       {"name": "Bow and arrow", "tier": "fold", "aliases": ["Bow", "Arrows", "Arrow"]},
-      {"name": "Tent peg", "tier": "fold", "aliases": ["Tent stake", "Hammer and tent peg"]},
+      {"name": "Tent peg", "tier": "fold", "aliases": ["Tent stake", "Hammer and tent peg", "Tent pegs"]},
       {"name": "Ox goad", "tier": "field", "aliases": ["Oxgoad", "Goad"]},
       {"name": "Trumpets and jars", "tier": "field", "aliases": ["Torches and jars", "Jars", "Pitchers", "Torches"]},
       {"name": "Millstone", "tier": "field", "aliases": ["Upper millstone"]},
@@ -4418,7 +4418,7 @@ const PROMPTS = [
       {"name": "Mary Magdalene", "tier": "flock", "aliases": []},
       {"name": "Thomas", "tier": "flock", "aliases": ["Doubting Thomas"]},
       {"name": "Peter", "tier": "flock", "aliases": ["Simon Peter", "Cephas"]},
-      {"name": "The disciples", "tier": "flock", "aliases": ["The Eleven", "Disciples", "Apostles"]},
+      {"name": "The disciples", "tier": "flock", "aliases": ["The Eleven", "Disciples", "Apostles", "Apostle", "The apostles"]},
       {"name": "Two disciples on the road to Emmaus", "tier": "fold", "aliases": ["Emmaus disciples", "Disciples on the road to Emmaus", "Emmaus"]},
       {"name": "Paul", "tier": "fold", "aliases": ["Saul"]},
       {"name": "Cleopas", "tier": "fold", "aliases": []},
