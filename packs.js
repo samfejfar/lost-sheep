@@ -38,5 +38,26 @@ const PACKS = [
       "pilgrims-progress",
       "bonhoeffer-books"
     ]
+  },
+  {
+    "id": "life-of-jesus",
+    "title": "Life of Jesus",
+    "description": "The people he met, his titles, his teaching, his last week, and the empty tomb.",
+    "premium": false,
+    "prompts": [
+      "people-who-met-jesus",
+      "titles-of-jesus",
+      "jesus-genealogy",
+      "sermon-on-the-mount",
+      "resurrection-appearances",
+      "holy-week-events",
+      "women-and-jesus",
+      "parables-of-jesus",
+      "miracles-of-jesus",
+      "i-am-statements",
+      "sayings-from-cross",
+      "christmas-story",
+      "passion-week-places"
+    ]
   }
 ];
